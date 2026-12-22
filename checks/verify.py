@@ -2,7 +2,6 @@
 """End-to-end checks of the same PE that runs interactively on Windows."""
 import argparse
 import hashlib
-import json
 from itertools import groupby
 from pathlib import Path
 import struct
@@ -10,54 +9,34 @@ import subprocess
 import tempfile
 from time import perf_counter
 
-from engine.replay import fields as FIELDS
+from .image import check_image, require
+from .protocol import fields as FIELDS
 from .play import (BUILD, EXE, STATE, CAPTURE, LOG, SAMPLE, W, H, BACK, FORWARD,
-                   RIGHT, LEFT, ENTER, ESC, SAVE, LOAD, PAUSE, MAPKEY, FIRE, RUN,
+                   RIGHT, LEFT, STRAFE_L, STRAFE_R, ENTER, ESC, SAVE, LOAD, PAUSE, MAPKEY, FIRE, RUN,
                    RESTART, MUTE, ARSENAL, W1, W2, W3, W4, W5, NIGHTMARE, MONSTER,
                    RESPAWN, hold, play, route,
                    save_frame)
 
 
-def require(condition, message):
-    if not condition:
-        raise AssertionError(message)
-
-
-def check_image():
-    """Read back the on-disk PE and check an actual player instruction."""
-    raw = EXE.read_bytes()
-    info = json.loads((BUILD/'DOOM.map.json').read_text())
-    require(hashlib.sha256(raw).hexdigest() == info['sha256'], 'Stale binary or symbol map')
-    pe, = struct.unpack_from('<I',raw,60)
-    signature,machine,n = struct.unpack_from('<4sHH',raw,pe)
-    require(raw[:2] == b'MZ' and signature == b'PE\0\0' and machine == 0x14c, 'Expected x86 PE')
-    opt = pe+24
-    entry, = struct.unpack_from('<I',raw,opt+16)
-    base, = struct.unpack_from('<I',raw,opt+28)
-    require(entry+base == int(info['functions']['entry'],16), 'Invalid entry point')
-    size, = struct.unpack_from('<H',raw,pe+20)
-    sections = {}
-    for i in range(n):
-        name,_,rva,count,file_offset,flags = struct.unpack_from('<8sIIII12xI',raw,opt+size+40*i)
-        sections[name.rstrip(b'\0')] = (rva,file_offset,count,flags)
-    require([k for k,v in sections.items() if v[3]&0x20000000] == [b'.text'],
-            'Unexpected executable section')
-    rva,offset,count,flags = sections[b'.text']
-    require(not flags & 0x80000000 and count >= info['instruction_bytes'], 'Invalid code section')
-    code = raw[offset:offset+info['instruction_bytes']]
-    require(hashlib.sha256(code).hexdigest() == info['code_sha256'], 'Code mismatch')
-    for name,addr in info['functions'].items():
-        index = int(addr,16)-base-rva
-        require(0 <= index < len(code) and offset+index == int(info['file_offsets'][name],16),
-                f'Wrong address for {name}')
-    # C7 /0 id, direct dword address. Find the MOV that grants 100 health.
-    health = b'\xc7\x05'+struct.pack('<II',int(info['variables']['hp'],16),100)
-    begin = int(info['file_offsets']['new_game'],16)
-    end = int(info['file_offsets']['load_level'],16)
-    at = raw.find(health,begin,end)
-    require(at >= 0, 'Missing starting health instruction')
-    print(f"{EXE.name} SHA256 {info['sha256']}")
-    print(f'{len(code):,} instruction bytes, initial health at file offset {at:#x}: {health.hex(" ")}')
+# SHA-256 of all state records, all mixed PCM blocks and all BGRA frames,
+# respectively, measured by playing each input recording through v1.0.0.
+REFERENCE = {
+    'e1m1': (
+        '9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8',
+        'c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e',
+        '4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5',
+    ),
+    'episode': (
+        '900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539',
+        'dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd',
+        '63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b',
+    ),
+    'secret': (
+        'eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da',
+        'cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65',
+        'b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c',
+    ),
+}
 
 
 def picture(state, name):
@@ -87,7 +66,14 @@ def campaign(name, levels, skill, captures):
     if name == 'episode':
         for i in CLOCKS:
             mark(commands, i, CAPTURE)
-    states = play(commands, levels[0], skill)
+    states = play([(mask | SAMPLE, turn) for mask, turn in commands], levels[0], skill)
+    records, pcm = hashlib.sha256(), hashlib.sha256()
+    for s in states:
+        records.update(STATE.pack(*(getattr(s, key) for key in FIELDS)))
+        pcm.update(s.samples)
+        del s.samples
+    require(records.hexdigest() == REFERENCE[name][0], f'{name} state differs from v1.0.0')
+    require(pcm.hexdigest() == REFERENCE[name][1], f'{name} audio differs from v1.0.0')
     for i, image in captures.items():
         picture(states[i], image)
     require(all(s.hp > 0 and s.skill == skill and s.menu == 0 for s in states),
@@ -166,6 +152,9 @@ def controls_check():
     require((seq[-1].level,seq[-1].skill,seq[-1].menu) == (2,0,0), 'Menu selection')
     seq = play(hold(1,FORWARD|RUN)+hold(10)+hold(1,RESTART))
     require(seq[-1].tic == 0 and seq[-1].y == -3616, 'Restart')
+    for key, delta in [(STRAFE_L,-0.75), (STRAFE_R,0.75), (STRAFE_L|RUN,-1.25), (STRAFE_R|RUN,1.25)]:
+        s = play(hold(1,key))[0]
+        require((s.x, s.y) == (1056+delta, -3616), f'Strafe direction or speed for {key:#x}')
     counts = []
     for skill in [0,1,2,4,NIGHTMARE]:
         s = play(hold(1,CAPTURE), 1, skill)[0]
@@ -229,7 +218,9 @@ def nightmare_check():
 def stream_check():
     header = struct.pack('<4sII',b'IDMO',1,2)
     packet = struct.pack('<Ii',FORWARD|LOG,0)
-    for data,expected in [(header+packet,0),(header+packet[:5],2),(b'bad',2)]:
+    cases = [(header+packet,0), (header+packet[:5],2), (b'bad',2),
+             (struct.pack('<4sII',b'IDMO',10,2),2), (struct.pack('<4sII',b'IDMO',1,3),2)]
+    for data,expected in cases:
         proc = subprocess.run([EXE,'-stream'],input=data,capture_output=True,timeout=10)
         require(proc.returncode == expected, 'Unexpected status on pipe close')
         if expected == 0:
@@ -274,6 +265,7 @@ def render_all(name, level, skill, expected):
         finally:
             if p.poll() is None:
                 p.kill()
+    require(digest.hexdigest() == REFERENCE[name][2], f'{name} picture differs from v1.0.0')
     print(f'{name} rendered {len(expected):,} frames in {perf_counter()-start:.1f}s, '
           f'SHA256 {digest.hexdigest()}', flush=True)
 
@@ -285,6 +277,10 @@ def main():
     args.add_argument('--window',action='store_true',help='exercise a hidden, muted game window')
     opts = args.parse_args()
     check_image()
+    with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
+        subprocess.run([EXE, '-selftest'], cwd=tmp, timeout=10, check=True)
+        require(not list(Path(tmp).iterdir()), 'The self-test created unexpected files')
+    print('Standalone self-test passed')
     stream_check()
     checks = [
         ('e1m1',[1,2],2,{0:'hangar',415:'shoot',1559:'exit',1590:'destination',1603:'next'}),
@@ -297,6 +293,7 @@ def main():
             save_check(states)
         if opts.render_all:
             render_all(name,levels[0],skill,states)
+    print('Every recorded state and PCM block matched v1.0.0')
     controls_check()
     weapons_check()
     nightmare_check()

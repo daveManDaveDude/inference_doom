@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @new_game
+# Clear the inventory and visited maps. Start with the pistol, fists and 50 bullets.
+fc 31c0 bf08015000 b910000000 f3ab
+c70508015000 64000000
+c70514015000 06000000
+c70518015000 02000000
+c70520015000 32000000
+bf30015000 b8c8000000 ab b832000000 ab ab b82c010000 ab
+
+# @load_level
+# Reset the level and copy each (destination, source, dwords) record.
+# The clear stops just before 0x56fc00. Host state lives above it at 0x570500.
+bf48015000 b9aebe0100 31c0 f3ab
+a100015000 8b1d2401a000 8b1c83
+# :copy
+8b3b 85ff 740d # >filter
+8b7304 8b4b08 f3a5 83c30c ebed # >copy
+# :filter
+b804000000 b914000000 833d04015000 08 0f44c1 a324025000
+be00005600
+# :thing
+3b3510025000 0f8358000000 # >done
+a104015000 83f808 750c # >classic
+c74638 00000000 b804000000
+# :classic
+85c0 7501 # >check
+40
+# :check
+854630 750a # >count
+31c0 894618 894624 eb29 # >next
+# :count
+f64624 04 7417 # >item
+ff058c015000 817e28 bb0b0000 7514 # >next
+ff05f0015000 eb0c # >next
+# :item
+f64624 10 7406 # >next
+ff0590015000
+# :next
+83c654 eb9c # >thing
+# :done
+a118015000 8b153001a000 8b0482 a3bc015000
+c705e0015000 02000000
+31c0 a32c005000 a33c005000
+e805000000 # >@camera
+e92a000000 # >@begin_history
+
+# @camera
+a154015000 25ff1f0000 a354015000
+8b0c850020a100 890d74015000
+8b0c850000a100 890d78015000 c3

@@ -1,12 +1,16 @@
-# Inference DOOM v1.0.0 credits and licences
+# Inference DOOM v2.0.0 credits and licences
 
 Inference DOOM is an independent project by daveManDaveDude, developed with OpenAI Codex. It is unaffiliated with id Software, ZeniMax Media, the Chocolate Doom team and the Freedoom project. Game names and trademarks belong to their respective owners.
 
 ## Program source
 
-You may redistribute and modify the program under the GNU General Public License as published by the Free Software Foundation, version 2 or, at your option, any later version (`GPL-2.0-or-later`). This covers the Python build tools, engine, checks, input recordings and adapted source tables in this release. See [COPYING.md](COPYING.md) for the full licence.
+You may redistribute and modify the program under the GNU General Public License as published by the Free Software Foundation, version 2 or, at your option, any later version (`GPL-2.0-or-later`). This covers the annotated hexadecimal source, Python tools, checks, input recordings and adapted source tables in this release. See [COPYING.md](COPYING.md) for the full licence.
 
 The program is distributed in the hope that it will be useful, but **without any warranty**, including the implied warranties of merchantability or fitness for a particular purpose. Keep the copyright, licence and warranty notices with copies. If you distribute modified versions, identify your changes and their dates. See sections 1–3 of the licence for the distribution and corresponding source requirements.
+
+### Changes for v2.0.0 on 22 December 2026
+
+Inference DOOM replaced its Python assembler and instruction emitters with [annotated x86 bytes and PE tables](native/README.md). Those text files are the source edited to change the native program. The project separated WAD conversion from file writing, added a standalone game test and checked the result against v1.0.0. The adapted Chocolate Doom tables and their notices are unchanged.
 
 ### DOOM and Chocolate Doom
 
@@ -55,6 +59,6 @@ The game displays the original `CREDIT` graphic at the end of the episode. It cr
 
 ## Earlier Git history and Freedoom
 
-The `v1.0.0` source tree excludes WAD files and executable builds. Earlier commits include the DOOM shareware WAD and both Freedoom 0.13.0 WADs. Cloning the full history can retrieve these files. From a Git checkout, use `git archive --format=zip --prefix=inference-doom-v1.0.0/ --output=inference-doom-v1.0.0-source.zip v1.0.0` to export only the source snapshot.
+The `v1.0.0` and `v2.0.0` source trees exclude WAD files and executable builds. Earlier commits include the DOOM shareware WAD and both Freedoom 0.13.0 WADs. Cloning the full history can retrieve these files. From a Git checkout, use `git archive --format=zip --prefix=inference-doom-v2.0.0/ --output=inference-doom-v2.0.0-source.zip v2.0.0` to export only the source snapshot.
 
 Freedoom is unused in this version. Copyright © 2001-2024 Contributors to the Freedoom project. All rights reserved. The [full BSD three-clause notice and disclaimer](licenses/Freedoom-0.13.0-COPYING.adoc) are preserved from [Freedoom 0.13.0](https://github.com/freedoom/freedoom/blob/v0.13.0/COPYING.adoc). See its [contributor credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS) and [music credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS-MUSIC).

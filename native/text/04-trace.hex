@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @point
+# Walk the partition tree. Both children are pointers, leaves point into RAM.
+a114025000
+# :node
+f30f10d1 f30f5c5004 f30f595008
+f30f10d8 f30f5c18 f30f59580c
+0f2ed3 8b5010 0f435014 89d0 3d0000a000 0f83ceffffff # >node
+c3
+
+# @trace
+# ESI walks the linedefs, EDI is the end of the sorted 20-byte hit records.
+53 55 56 57 be00005300 bf00006900
+f30f102500035000 f30f102d04035000 f30f103508035000 f30f103d0c035000
+# :line
+f30f1006 f30f5cc4 f30f104e04 f30f5ccd
+f30f10d1 f30f59d6 f30f10d8 f30f59df f30f5cd3
+f30f105e0c f30f5cdd f30f59de
+f30f104e08 f30f5ccc f30f59cf f30f5cd9
+0f2e150000a000 0f8218000000 # >reverse
+0f2e1d0000a000 0f83d8000000 # >next
+8b5e20 8b6e24 e91b000000 # >intersect
+# :reverse
+0f2e1d0000a000 0f82c0000000 # >next
+8b5e24 85db 0f84b5000000 # >next
+8b6e20
+# :intersect
+f30f104e04 f30f5ccd f30f594e10 f30f594614 f30f5cc8
+f30f5cd3 f30f5eca
+0f2e0d9800a000 0f8686000000 # >next
+0f2e0d10035000 0f8779000000 # >next
+85ed 7403 # >other
+8b6d00
+# :other
+f30f5eda f30f591d8000a000
+3b5e20 7510 # >back
+f30f10050400a000 f30f5cc3 f30f10d8
+# :back
+f30f595e18 f30f2cd3 035304 89f9 83c714
+# :insert
+81f900006900 7428 # >store
+0f2e49ec 7322 # >store
+8b41ec 8901 8b41f0 894104 8b41f4 894108 8b41f8 89410c 8b41fc 894110
+83e914 ebd0 # >insert
+# :store
+f30f1109 897104 895908 89690c 895110
+# :next
+83c648 3b3508025000 0f82bcfeffff # >line
+893d14035000 c70700000000 5f5e5d5b c3
+
+# @sight
+# XMM0..2 target, XMM3 starting height. EDX identifies a blocking line.
+f30f5c0500035000 f30f5c0d04035000 f30f5cd3
+f30f110508035000 f30f110d0c035000 f30f111d18035000 f30f11151c035000
+c70510035000 0000803f e83afeffff # >@trace
+b900006900
+# :check
+3b0d14035000 0f8358000000 # >clear
+f30f1001 8b510c 85d2 7447 # >blocked
+f30f10c8 f30f590d1c035000 f30f580d18035000
+f30f2a12 0f2eca 762a # >blocked
+f30f2a5204 0f2eca 7320 # >blocked
+8b5108 8b12
+f30f2a12 0f2eca 7612 # >blocked
+f30f2a5204 0f2eca 7308 # >blocked
+83c114 e9a2ffffff # >check
+# :blocked
+8b5104 31c0 c3
+# :clear
+b801000000 31d2 f30f10050400a000 c3

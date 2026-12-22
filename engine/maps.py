@@ -1,19 +1,21 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Expand IWAD map records into native read-only tables and reset images."""
+import math
 from .assets import name8
 from .layout import *
+from .storage import reserve, put, string, table
 
 
 def sec(n):
-    return sectors.p + n*S.size
+    return sectors + n*S.size
 
 
 def side(n):
-    return sides.p + n*Side.size if n != 65535 else 0
+    return sides + n*Side.size if n != 65535 else 0
 
 
 def line(n):
-    return lines.p + n*L.size
+    return lines + n*L.size
 
 
 manual = {1,26,27,28,31,32,33,34}
@@ -132,7 +134,7 @@ class Map:
         reset = []
         def chunk(dst, values):
             initial = table(*values)
-            reset.extend([dst.p, initial, len(values)])
+            reset.extend([dst, initial, len(values)])
             return initial
         secdata = []
         for i,(floor,ceil,flat,roof,light,special,tag) in enumerate(self.secs):
@@ -185,7 +187,7 @@ class Map:
                         k,radius,mask,0,8,0,0,0,0,0,0]
         spawns = chunk(things,objects)
         chunk(px,start)
-        chunk(line_end,[line(len(self.lines)),sec(len(self.secs)),things.p+len(objects)*4,
+        chunk(line_end,[line(len(self.lines)),sec(len(self.secs)),things+len(objects)*4,
                         self.nodes_table(),table(*specials,0),self.targets(23,666),spawns])
         chunk(total_s,[sum(s[5]==9 for s in self.secs)])
         chunk(message,[string(assets.msg['HUSTR_E1M%d'%self.number].upper()),105])

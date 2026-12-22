@@ -7,6 +7,7 @@ import re
 import struct
 
 from .layout import *
+from .storage import blob, reserve, put, table, word
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'reference/chocolate-doom/src/doom'

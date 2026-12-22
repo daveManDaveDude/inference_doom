@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @specials
+8b3518025000
+# :line
+8b1e 85db 7421 # >sectors
+837b2c30 7506 # >button
+8b5320 ff4204
+# :button
+837b4400 7e0a # >more
+ff4b44 7505 # >more
+e86cfeffff # >@toggle
+# :more
+83c604 ebd9 # >line
+
+# :sectors
+bf00005500
+# :sector
+8b4714 83f808 0f8432000000 # >glow
+83f801 0f8455000000 # >blink
+83f802 0f844c000000 # >blink
+83f803 0f8443000000 # >blink
+83f80c 0f843a000000 # >blink
+83f80d 0f8431000000 # >blink
+e974000000 # >move
+# :glow
+a148015000 034738 83e03f 83f820 7c05 # >rising
+f7d8 83c03f
+# :rising
+8b4f1c 2b4f20 0fafc1 c1e805 034720 894710 e948000000 # >move
+# :blink
+8b0d48015000 83f80c 7d03 # >sync
+034f38
+# :sync
+ba1f000000 83f802 741c # >fast
+83f80d 7417 # >fast
+83f801 7517 # >mask
+c1e902 81e1ff000000 0fb6890000a200 eb05 # >mask
+# :fast
+ba0f000000
+# :mask
+21d1 8b4720 83f905 0f4c471c 894710
+# :move
+8b5f24 85db 0f842b010000 # >next
+837f3000 7e35 # >moving
+ff4f30 0f851c010000 # >next
+83fb04 741d # >lift_sound
+83fb03 740c # >open_sound
+a12c02a000 e88c260000 # >@sound
+eb16 # >moving
+# :open_sound
+a12802a000 e880260000 # >@sound
+eb0a # >moving
+# :lift_sound
+a12402a000 e874260000 # >@sound
+
+# :moving
+8d7704 83fb03 7617 # >step
+89fe 83fb08 7510 # >step
+f70548015000 03000000 0f85d1000000 # >next
+# :step
+8b06 8b4f28 39c8 0f8468000000 # >arrived
+0f8c50000000 # >up
+83fb03 0f873d000000 # >down
+# A closing door reverses when someone is in the way.
+3b3d58015000 7420 # >reverse
+ba00005600
+# :check
+3b1510025000 7328 # >down
+3b7a10 7509 # >another
+f74224 04000000 7505 # >reverse
+# :another
+83c254 ebe5 # >check
+# :reverse
+8b4734 894728 a12802a000 e801260000 # >@sound
+e978000000 # >next
+# :down
+2b472c 39c8 0f4cc1 eb08 # >store
+# :up
+03472c 39c8 0f4fc1
+# :store
+8906 39c8 0f855c000000 # >next
+# :arrived
+83fb02 7515 # >trip
+3b07 743d # >stop
+8b07 894728 c7473096000000 e942000000 # >next
+# :trip
+83fb04 7407 # >wait
+83fb03 7402 # >wait
+eb20 # >stop
+# :wait
+3b4734 741b # >stop
+8b4734 894728 c7473069000000 83fb04 7415 # >stop_sound
+c747301a040000 eb16 # >next
+# :stop
+c7472400000000 83fb03 760a # >next
+# :stop_sound
+a11402a000 e884250000 # >@sound
+# :next
+83c740 3b3d0c025000 0f8209feffff # >sector
+
+# Sector effects applied to the player.
+8b3d58015000 8b4714 83f809 753a # >damage
+837f3c00 0f85d1000000 # >done
+ff0588015000 c7473c01000000 c705d4015000 0029a000 c705d8015000 58000000
+a13402a000 e832250000 # >@sound
+e9a1000000 # >done
+# :damage
+83f80b 0f855b000000 # >slime
+833d08015000 0a 7f19 # >hell
+c705e4015000 02000000 c705e8015000 32000000 e976000000 # >done
+# :hell
+c70540015000 00000000 f70548015000 1f000000 0f855c000000 # >done
+b814000000 e853000000 # >@damage_player
+833d08015000 00 7f49 # >done
+c70508015000 01000000 eb3d # >done
+# :slime
+833da4015000 00 7f34 # >done
+f70548015000 1f000000 7528 # >done
+f30f2a07 0f2e0560015000 721b # >done
+83f807 7507 # >heavy
+b805000000 eb0a # >hurt
+# :heavy
+83f810 750a # >done
+b814000000
+# :hurt
+e801000000 # >@damage_player
+# :done
+c3

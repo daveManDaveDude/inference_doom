@@ -7,7 +7,7 @@ import tempfile
 import zlib
 from types import SimpleNamespace
 
-from engine.replay import fields, CAPTURE, LOG, SAMPLE
+from .protocol import fields, CAPTURE, LOG, SAMPLE
 from engine.layout import *
 
 ROOT = Path(__file__).resolve().parents[1]
