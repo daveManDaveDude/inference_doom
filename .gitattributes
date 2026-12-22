@@ -1,0 +1,5 @@
+# Keep source archives consistent across Windows and Unix checkouts.
+* text=auto eol=lf
+
+# The verbatim upstream GPL uses trailing spaces for Markdown line breaks.
+COPYING.md text eol=lf whitespace=-blank-at-eol

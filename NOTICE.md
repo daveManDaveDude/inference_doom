@@ -1,0 +1,60 @@
+# Inference DOOM v1.0.0 credits and licences
+
+Inference DOOM is an independent project by daveManDaveDude, developed with OpenAI Codex. It is unaffiliated with id Software, ZeniMax Media, the Chocolate Doom team and the Freedoom project. Game names and trademarks belong to their respective owners.
+
+## Program source
+
+You may redistribute and modify the program under the GNU General Public License as published by the Free Software Foundation, version 2 or, at your option, any later version (`GPL-2.0-or-later`). This covers the Python build tools, engine, checks, input recordings and adapted source tables in this release. See [COPYING.md](COPYING.md) for the full licence.
+
+The program is distributed in the hope that it will be useful, but **without any warranty**, including the implied warranties of merchantability or fitness for a particular purpose. Keep the copyright, licence and warranty notices with copies. If you distribute modified versions, identify your changes and their dates. See sections 1–3 of the licence for the distribution and corresponding source requirements.
+
+### DOOM and Chocolate Doom
+
+The original game is by id Software. John Carmack's [DOOM source release](https://github.com/id-Software/DOOM) credits Bernd Kreimeier for preparing the public source. That repository carries a copyright notice for ZeniMax Media Inc.
+
+This project used [Chocolate Doom 3.1.1](https://github.com/chocolate-doom/chocolate-doom/tree/410d96855b5df5410ff591a90efeafa889119224), revision `410d96855b5df5410ff591a90efeafa889119224`. Its [AUTHORS](https://github.com/chocolate-doom/chocolate-doom/blob/410d96855b5df5410ff591a90efeafa889119224/AUTHORS) lists Simon Howard, James Haley, Samuel Villarreal, Fabian Greffrath, Jonathan Dowland, Alexey Khokholov and Turo Lamminen.
+
+The three files used to produce [engine/tables.json](engine/tables.json) carry these notices and allow GPL version 2 or later.
+
+> Copyright(C) 1993-1996 Id Software, Inc.
+>
+> Copyright(C) 2005-2014 Simon Howard
+
+**Changes made on 22 December 2026.** Inference DOOM's [asset reader](engine/assets.py) extracted selected C initialisers and strings, converted them to JSON and preserved the notices in the snapshot. The snapshot contains the following data.
+
+| Source at the reference revision | Data retained |
+| --- | --- |
+| [info.c](https://github.com/chocolate-doom/chocolate-doom/blob/410d96855b5df5410ff591a90efeafa889119224/src/doom/info.c) | Animation states and map object properties |
+| [m_random.c](https://github.com/chocolate-doom/chocolate-doom/blob/410d96855b5df5410ff591a90efeafa889119224/src/doom/m_random.c) | The 256-entry random number table |
+| [d_englsh.h](https://github.com/chocolate-doom/chocolate-doom/blob/410d96855b5df5410ff591a90efeafa889119224/src/doom/d_englsh.h) | Pickup and key messages, map names and episode one ending text |
+
+The rewrite used the original gameplay rules as a reference for new x86 routines, a column renderer, Windows input and sound, and replay-based saves. The movement and collision references include [p_map.c](https://github.com/chocolate-doom/chocolate-doom/blob/410d96855b5df5410ff591a90efeafa889119224/src/doom/p_map.c) (Copyright(C) 2005-2014 Simon Howard, Andrey Budko) and [p_maputl.c](https://github.com/chocolate-doom/chocolate-doom/blob/410d96855b5df5410ff591a90efeafa889119224/src/doom/p_maputl.c) (additional Copyright(C) 2005, 2006 Andrey Budko).
+
+## DOOM shareware data
+
+The player supplies `DOOM1.WAD` from DOOM shareware v1.9 separately. [Debian's copyright record](https://sources.debian.org/src/doom-wad-shareware/1.9.fixed-2/debian/copyright/) credits the shareware WAD to © 1994 Id Software. It reproduces the Limited Use Software License Agreement and John Carmack's October 1999 clarification allowing redistribution of the shareware WAD.
+
+The GPL for the program does not cover the WAD. The local build converts and embeds maps, artwork, the application icon, music and sounds in `DOOM.exe`. Permission to pass on the WAD alone does not establish permission to distribute that repackaged content. **Use the source archive for sharing.** Check the applicable terms and obtain any necessary permissions before distributing a build or extracted assets.
+
+The expected WAD is 4,196,020 bytes. Its SHA-256 is `1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771`.
+
+### Original DOOM credits
+
+The game displays the original `CREDIT` graphic at the end of the episode. It credits the following people.
+
+| Role | Credit |
+| --- | --- |
+| Programming | John Carmack, John Romero, Dave Taylor |
+| Art | Adrian Carmack, Kevin Cloud |
+| Design | Sandy Petersen |
+| Business | Jay Wilbur |
+| Software support | Shawn Green, American McGee |
+| Additional sound code support | Paul Radek |
+| Music and sound effects | Robert Prince |
+| Special thanks | Gregor Punchatz |
+
+## Earlier Git history and Freedoom
+
+The `v1.0.0` source tree excludes WAD files and executable builds. Earlier commits include the DOOM shareware WAD and both Freedoom 0.13.0 WADs. Cloning the full history can retrieve these files. From a Git checkout, use `git archive --format=zip --prefix=inference-doom-v1.0.0/ --output=inference-doom-v1.0.0-source.zip v1.0.0` to export only the source snapshot.
+
+Freedoom is unused in this version. Copyright © 2001-2024 Contributors to the Freedoom project. All rights reserved. The [full BSD three-clause notice and disclaimer](licenses/Freedoom-0.13.0-COPYING.adoc) are preserved from [Freedoom 0.13.0](https://github.com/freedoom/freedoom/blob/v0.13.0/COPYING.adoc). See its [contributor credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS) and [music credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS-MUSIC).

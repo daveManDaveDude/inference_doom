@@ -1,12 +1,13 @@
-# Downloaded legal game assets.
-third_party/freedoom/*.wad
-third_party/doom_shareware/*.wad
-
-# Compiled reference engine checkout and build output.
+# Local game data, reference source and previous experiments
+third_party/
 reference/chocolate-doom/
+retired-local/
+experiments/
+*.[wW][aA][dD]
 
-# Local verification screenshots.
-build/*.png
-*.wad
-*.exe
-**/__pycache__/**
+# Built games, captures, test output and saves
+build/
+*.[eE][xX][eE]
+__pycache__/
+*.pyc
+*.sav
