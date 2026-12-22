@@ -15,3 +15,12 @@ __pycache__/
 assets.bin
 icons.bin
 pointers.bin
+capture.bin
+window.bin
+controls.bin
+
+# Keep local recordings and packaged builds out of the source repository
+*.[mM][pP]4
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[zZ][iI][pP]

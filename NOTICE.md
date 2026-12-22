@@ -57,8 +57,10 @@ The game displays the original `CREDIT` graphic at the end of the episode. It cr
 | Music and sound effects | Robert Prince |
 | Special thanks | Gregor Punchatz |
 
-## Earlier Git history and Freedoom
+## Repository history and Freedoom
 
-The `v1.0.0` and `v2.0.0` source trees exclude WAD files and executable builds. Earlier commits include the DOOM shareware WAD and both Freedoom 0.13.0 WADs. Cloning the full history can retrieve these files. From a Git checkout, use `git archive --format=zip --prefix=inference-doom-v2.0.0/ --output=inference-doom-v2.0.0-source.zip v2.0.0` to export only the source snapshot.
+On 22 December 2026 we removed the DOOM shareware WAD, both Freedoom 0.13.0 WADs, seven test executables and Python bytecode caches from the history of `main`, `v1.0.0` and `v2.0.0`. This changed Git identifiers while preserving the source, credits and licence files in both releases. The history warnings in those original release documents describe the repository before the cleanup. Copies made earlier may still contain game files.
+
+To export the v2 source, run `git archive --format=zip --prefix=inference-doom-v2.0.0/ --output=inference-doom-v2.0.0-source.zip v2.0.0` in a fresh checkout. Supply game data separately as described [above](#doom-shareware-data).
 
 Freedoom is unused in this version. Copyright © 2001-2024 Contributors to the Freedoom project. All rights reserved. The [full BSD three-clause notice and disclaimer](licenses/Freedoom-0.13.0-COPYING.adoc) are preserved from [Freedoom 0.13.0](https://github.com/freedoom/freedoom/blob/v0.13.0/COPYING.adoc). See its [contributor credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS) and [music credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS-MUSIC).

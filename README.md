@@ -138,4 +138,6 @@ The implementation follows the supplied game data and rules, with differences fr
 
 The program source and adapted tables are available under the GNU General Public License, version 2 or any later version (`GPL-2.0-or-later`), without warranty. See [COPYING.md](COPYING.md) and [NOTICE.md](NOTICE.md) for the licence, upstream notices, original DOOM credits and changes made for this project.
 
-**Share the source archive.** The locally built EXE embeds maps, graphics, sounds and music from the WAD. This project grants no rights to distribute those assets. The `v2.0.0` source archive excludes WADs, converted data and executables. Earlier Git commits still contain game files, so a full clone includes more than the release archive.
+**Share the [source archive](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.0.0.zip).** The locally built EXE embeds maps, graphics, sounds and music from the WAD. This project grants no rights to distribute those assets. Keep WADs, converted data and built games local.
+
+On 22 December 2026 we [cleaned the Git history](NOTICE.md#repository-history-and-freedoom). The source files in both releases are unchanged. If you cloned the repository before the cleanup, start with a fresh clone and transfer any local source edits as patches. Merging an old branch can bring the removed files back.
