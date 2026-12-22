@@ -213,7 +213,9 @@ def emit(assets):
         seconds = unique()
         xor(d,d); mov(c,60); div(c); push(d)
         number(a,right-30,145,'stat'); picture('WICOLON',right-30,145); pop(a)
-        cmp(a,10); j('ae',seconds); picture('WINUM0',right-22,145)
+        cmp(a,10); j('ae',seconds)
+        # Loading the leading zero's picture replaces EAX. Save the seconds.
+        push(a); picture('WINUM0',right-22,145); pop(a)
         mark(seconds)
         number(a,right,145,'stat')
 

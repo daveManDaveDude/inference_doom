@@ -85,7 +85,7 @@ In the build I checked, the five bytes were `E8 C8 03 00 00`. They tell the proc
 
 ### How it became a playable Windows game
 
-[The asset reader](engine/assets.py) and [map reader](engine/maps.py) unpack the WAD's maps, artwork, sounds and music. That accounts for most of the file. The build I checked contained **33,003 bytes of processor instructions** in an **8,647,680-byte EXE**.
+[The asset reader](engine/assets.py) and [map reader](engine/maps.py) unpack the WAD's maps, artwork, sounds and music. That accounts for most of the file. The build I checked contained **33,007 bytes of processor instructions** in an **8,647,680-byte EXE**.
 
 The Python code also does some of a linker's work. It lays out the code and data, records which Windows functions the game needs and writes the Windows executable headers that tell the operating system where to start. The optional `build/DOOM.map.json` lists each routine's position in the file under `file_offsets` and its preferred address in memory under `functions`.
 

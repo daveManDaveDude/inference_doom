@@ -72,10 +72,21 @@ def mark(commands, index, flags):
     commands[index] = mask | flags, turn
 
 
+# Episode recording index, right edge and expected digits. The 41 x 12 crops
+# cover both ways a leading zero can appear, without storing any WAD artwork.
+CLOCKS = {
+    3058: (144, '1:02', '13305462262b773ee5d8ebdad196619b72d095ad175685d454d6d8cd3d4ce862'),
+    5710: (304, '2:00', '532ddc72d121d3790bade62fb0c9dca8e2b2a95db05377f79cd78572c568defc'),
+}
+
+
 def campaign(name, levels, skill, captures):
     commands = route(name)
     for i in captures:
         mark(commands, i, CAPTURE)
+    if name == 'episode':
+        for i in CLOCKS:
+            mark(commands, i, CAPTURE)
     states = play(commands, levels[0], skill)
     for i, image in captures.items():
         picture(states[i], image)
@@ -92,6 +103,12 @@ def campaign(name, levels, skill, captures):
                     f'E1M{target} lost {field}')
         require(nxt[0].keys == 0 and nxt[0].tic == 0, 'Level state not reset')
     if name == 'episode':
+        for i,(right,expected,digest) in CLOCKS.items():
+            s = states[i]
+            crop = b''.join(s.frame[4*(y*W+right-41):4*(y*W+right)] for y in range(145,157))
+            require(s.mode == 1 and hashlib.sha256(crop).hexdigest() == digest,
+                    f'E1M{s.level} results clock should show {expected}')
+        print('Results clocks matched elapsed time 1:02 and par time 2:00')
         require(states[-1].mode == 2 and states[-1].hp <= 10, 'Missing finale')
         require([v for v, _ in groupby(chunks[-1][1],key=lambda s: s.boss)] == [2,1,0],
                 'Both Barons must die')
