@@ -6,6 +6,14 @@
 
 This is an unofficial, independent implementation of the shareware episode. The running game needs Windows with 32-bit x86, SSE and CMOV support, including compatible x64 systems with WoW64. The [source](COPYING.md) is GPL version 2 or later. Game data has separate terms. See [credits and permissions](NOTICE.md) before sharing.
 
+## What changed in v2
+
+In v1, my Python assembler turned `call('fire')` into a machine instruction. In v2, I worked out the distance to the firing routine and wrote [`E8 E7 03 00 00`](native/text/09-weapon.hex#L58) directly. I did that for all **6,346 instructions**. Python prepares the local game data separately, then a short file writer copies the finished parts into the EXE.
+
+During testing, the first **20,823** inputs of the episode matched v1. On the next one, the player stepped the wrong way. After a two-byte fix, all **32,014 frames** across three recorded runs matched.
+
+**[Read the Astra 6.3 challenge](docs/v2.md)** to see how I tracked that down, what the tools did and how to change your starting health by editing one byte. You can also [compare the two releases](https://github.com/daveManDaveDude/inference_doom/compare/v1.0.0...v2.0.0).
+
 ## Controls
 
 | Action | Input |
