@@ -1,4 +1,6 @@
-# How small can GCC make DOOM on Windows?
+# How small can GCC make stock Chocolate Doom on Windows?
+
+**[Follow-up with only Episode 1](chocolate-e1.md)** · Matching the nine-map feature set brought the compiled game down to 52,976 code bytes. The seven builds below establish the unmodified baseline.
 
 On 23 December 2026 we built [Chocolate Doom 3.1.1](https://github.com/chocolate-doom/chocolate-doom/tree/410d96855b5df5410ff591a90efeafa889119224) seven ways for 32-bit Windows. The smallest build had **292,480 bytes of executable code and alignment**. [Inference DOOM v2.2.0](windows-results.md) has **15,680 bytes of instructions**. Yet GCC beat the hand-written code by one byte on a routine both engines use.
 

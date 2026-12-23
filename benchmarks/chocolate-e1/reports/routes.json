@@ -1,0 +1,269 @@
+{
+  "executable_sha256": "49d12db560729957f00011a620817c49347d3dd0a42f5e0dd0821a64a178fcdd",
+  "routes": {
+    "hangar": {
+      "ticks": 1585,
+      "state": "016b4286070c5254671019e21a8fec07c0c269847c450b5f44c1d490a61c6bd7",
+      "pcm": "6fa319dd7bf6bc13b7ad3dce06bcf9b288f98325e2c079e6e48a862bb4bcb36c",
+      "rgb": "bc63a426656adc421f1091ec9a9cfc8122358b801275c476e33caf748a744dad",
+      "exits": [
+        {
+          "map": 1,
+          "tic": 1560,
+          "step": 1560,
+          "health": 16,
+          "kills": 2,
+          "items": 0,
+          "secrets": 0,
+          "ammo": [
+            0,
+            4,
+            0
+          ],
+          "cards": 0,
+          "visited": 1,
+          "weapon": 0,
+          "owned": 3,
+          "scene": 1,
+          "destination": 2
+        }
+      ],
+      "maps": [
+        1,
+        2
+      ]
+    },
+    "secret": {
+      "ticks": 5903,
+      "state": "884cdf09cac239aaa46fb58aab83648c9e4e8d967d2b454993dc7fecc288aca1",
+      "pcm": "5e483b0f585f26d26fbe597241adc0e6ad01a9622b753387d4034535228dbc26",
+      "rgb": "7fcf911089ec8298dc2723062f4fb7e8eaaba8df11d517a418dd0e06daa308a6",
+      "exits": [
+        {
+          "map": 3,
+          "tic": 2205,
+          "step": 2205,
+          "health": 99,
+          "kills": 12,
+          "items": 9,
+          "secrets": 4,
+          "ammo": [
+            264,
+            55,
+            2
+          ],
+          "cards": 0,
+          "visited": 4,
+          "weapon": 3,
+          "owned": 15,
+          "scene": 1,
+          "destination": 9
+        },
+        {
+          "map": 9,
+          "tic": 3649,
+          "step": 5878,
+          "health": 39,
+          "kills": 23,
+          "items": 1,
+          "secrets": 0,
+          "ammo": [
+            10,
+            55,
+            2
+          ],
+          "cards": 7,
+          "visited": 260,
+          "weapon": 3,
+          "owned": 15,
+          "scene": 1,
+          "destination": 4
+        }
+      ],
+      "maps": [
+        3,
+        9,
+        4
+      ]
+    },
+    "episode": {
+      "ticks": 28065,
+      "state": "5a56df50ce87aa907290235174b085270125336da09f2427e188329e17ef808f",
+      "pcm": "3dd30fa38aa275c43a0ce15ffcf5f654086756c8dd1d8678ccce49fcf0705f4d",
+      "rgb": "f5681e2106c6be2ffff3a3af4124eb78e83c226489f11bc08db62318f600911e",
+      "exits": [
+        {
+          "map": 1,
+          "tic": 834,
+          "step": 834,
+          "health": 52,
+          "kills": 2,
+          "items": 2,
+          "secrets": 0,
+          "ammo": [
+            29,
+            8,
+            0
+          ],
+          "cards": 0,
+          "visited": 1,
+          "weapon": 1,
+          "owned": 3,
+          "scene": 1,
+          "destination": 2
+        },
+        {
+          "map": 2,
+          "tic": 2437,
+          "step": 3295,
+          "health": 93,
+          "kills": 11,
+          "items": 1,
+          "secrets": 1,
+          "ammo": [
+            61,
+            56,
+            2
+          ],
+          "cards": 4,
+          "visited": 3,
+          "weapon": 1,
+          "owned": 3,
+          "scene": 1,
+          "destination": 3
+        },
+        {
+          "map": 3,
+          "tic": 2788,
+          "step": 6107,
+          "health": 35,
+          "kills": 20,
+          "items": 6,
+          "secrets": 0,
+          "ammo": [
+            141,
+            44,
+            2
+          ],
+          "cards": 1,
+          "visited": 7,
+          "weapon": 2,
+          "owned": 7,
+          "scene": 1,
+          "destination": 4
+        },
+        {
+          "map": 4,
+          "tic": 1832,
+          "step": 7963,
+          "health": 62,
+          "kills": 8,
+          "items": 7,
+          "secrets": 0,
+          "ammo": [
+            271,
+            30,
+            2
+          ],
+          "cards": 3,
+          "visited": 15,
+          "weapon": 2,
+          "owned": 7,
+          "scene": 1,
+          "destination": 5
+        },
+        {
+          "map": 5,
+          "tic": 3787,
+          "step": 11774,
+          "health": 78,
+          "kills": 19,
+          "items": 9,
+          "secrets": 1,
+          "ammo": [
+            341,
+            33,
+            2
+          ],
+          "cards": 3,
+          "visited": 31,
+          "weapon": 2,
+          "owned": 7,
+          "scene": 1,
+          "destination": 6
+        },
+        {
+          "map": 6,
+          "tic": 5303,
+          "step": 17101,
+          "health": 77,
+          "kills": 30,
+          "items": 14,
+          "secrets": 2,
+          "ammo": [
+            400,
+            87,
+            22
+          ],
+          "cards": 7,
+          "visited": 63,
+          "weapon": 2,
+          "owned": 7,
+          "scene": 1,
+          "destination": 7
+        },
+        {
+          "map": 7,
+          "tic": 4643,
+          "step": 21768,
+          "health": 102,
+          "kills": 26,
+          "items": 17,
+          "secrets": 0,
+          "ammo": [
+            400,
+            63,
+            22
+          ],
+          "cards": 7,
+          "visited": 127,
+          "weapon": 2,
+          "owned": 7,
+          "scene": 1,
+          "destination": 8
+        },
+        {
+          "map": 8,
+          "tic": 4842,
+          "step": 26634,
+          "health": 1,
+          "kills": 10,
+          "items": 1,
+          "secrets": 1,
+          "ammo": [
+            400,
+            6,
+            22
+          ],
+          "cards": 0,
+          "visited": 255,
+          "weapon": 2,
+          "owned": 7,
+          "scene": 2,
+          "destination": 9
+        }
+      ],
+      "maps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1
+      ]
+    }
+  }
+}

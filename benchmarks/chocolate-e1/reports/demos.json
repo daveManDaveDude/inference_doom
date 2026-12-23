@@ -1,0 +1,110 @@
+{
+  "sha256": "49d12db560729957f00011a620817c49347d3dd0a42f5e0dd0821a64a178fcdd",
+  "demos": [
+    {
+      "demo": 1,
+      "map": 5,
+      "ticks": 5026,
+      "frames": 5025,
+      "exact_states": 5026,
+      "exact_frames": 5025,
+      "exact_world": 5025,
+      "exact_status_bar": 5025,
+      "states_sha256": "690bb019790208f27ca718e51c7f9f2f8b1610a859e6f07bafe8dbd26af10e06",
+      "frames_sha256": "287c98baf1a96d2bb6099653740af01e48ad3b6b17c6147e2d46e90efd9f57ec",
+      "first_mismatches": {},
+      "controls": {
+        "default": {
+          "differing_frames": 14,
+          "differing_pixels": 28,
+          "hud_differences": 0
+        },
+        "repeat": {
+          "differing_frames": 14,
+          "differing_pixels": 28,
+          "hud_differences": 0
+        },
+        "mapped": {
+          "differing_frames": 1,
+          "differing_pixels": 1,
+          "hud_differences": 0
+        },
+        "stock_run_variation": {
+          "differing_frames": 1,
+          "differing_pixels": 1,
+          "hud_differences": 0
+        }
+      }
+    },
+    {
+      "demo": 2,
+      "map": 3,
+      "ticks": 3836,
+      "frames": 3835,
+      "exact_states": 3836,
+      "exact_frames": 3835,
+      "exact_world": 3835,
+      "exact_status_bar": 3835,
+      "states_sha256": "1007b14e7447c9ca0a0576fc3170bbb837d34aaf30a48a62f6c89af42d9a16a0",
+      "frames_sha256": "656061061f91d397adc3e7e620fa8a642c891add48e68afcb9faf6e4e841d1d3",
+      "first_mismatches": {},
+      "controls": {
+        "default": {
+          "differing_frames": 8,
+          "differing_pixels": 30,
+          "hud_differences": 0
+        },
+        "repeat": {
+          "differing_frames": 8,
+          "differing_pixels": 30,
+          "hud_differences": 0
+        },
+        "mapped": {
+          "differing_frames": 0,
+          "differing_pixels": 0,
+          "hud_differences": 0
+        },
+        "stock_run_variation": {
+          "differing_frames": 2,
+          "differing_pixels": 6,
+          "hud_differences": 0
+        }
+      }
+    },
+    {
+      "demo": 3,
+      "map": 7,
+      "ticks": 2134,
+      "frames": 2133,
+      "exact_states": 2134,
+      "exact_frames": 2133,
+      "exact_world": 2133,
+      "exact_status_bar": 2133,
+      "states_sha256": "ccb6de04484f0f794d04e36a6d0903062073dbbb4f716f5ac942dd07f5f5fdf0",
+      "frames_sha256": "03ff418cfc87073d48a82b88f3dc22a99512460d5e371c91fb463a1a02c36221",
+      "first_mismatches": {},
+      "controls": {
+        "default": {
+          "differing_frames": 4,
+          "differing_pixels": 14,
+          "hud_differences": 0
+        },
+        "repeat": {
+          "differing_frames": 4,
+          "differing_pixels": 14,
+          "hud_differences": 0
+        },
+        "mapped": {
+          "differing_frames": 0,
+          "differing_pixels": 0,
+          "hud_differences": 0
+        },
+        "stock_run_variation": {
+          "differing_frames": 0,
+          "differing_pixels": 0,
+          "hud_differences": 0
+        }
+      }
+    }
+  ]
+}

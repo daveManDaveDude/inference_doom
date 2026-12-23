@@ -2,7 +2,7 @@
 
 The Windows executable now runs the nine maps in **15,680 bytes of x86 instructions**. That saves 17,323 bytes (52.5%) against [v2.1.0](https://github.com/daveManDaveDude/inference_doom/tree/v2.1.0), commit `85e31ef`. Counting the 284 new table bytes brings the total to **15,964 bytes**. The Apple Silicon executable still contains 5,708 instructions in 22,832 bytes.
 
-The [compiler comparison](compiler-comparison.md) measures seven separate builds of Chocolate Doom against this release, including individual routines, library sizes and the cost of packaging the WAD.
+The [compiler comparison](compiler-comparison.md) measures seven builds of stock Chocolate Doom. The [Episode 1 follow-up](chocolate-e1.md) narrows the feature gap, compares two standalone EXEs and asks where writing machine code by hand pays off.
 
 ## Measurements
 

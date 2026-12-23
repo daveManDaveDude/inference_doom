@@ -1,0 +1,234 @@
+[
+  {
+    "name": "tune00",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro",
+    "mode": "--geometry --tight",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "0f9669dac4b825ce7ce20c62e744b6576e3fc1a70c62472095279ed74ce9f54c"
+  },
+  {
+    "name": "tune01",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -mno-accumulate-outgoing-args",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "0f9669dac4b825ce7ce20c62e744b6576e3fc1a70c62472095279ed74ce9f54c"
+  },
+  {
+    "name": "tune02",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -march=pentium3",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "0f9669dac4b825ce7ce20c62e744b6576e3fc1a70c62472095279ed74ce9f54c"
+  },
+  {
+    "name": "tune03",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -mtune=i486",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53328,
+    "exe": 5301760,
+    "sha256": "0095bf529ab9d25221f3524c043a5b082457e100ba66b566ccae9d88522398f8"
+  },
+  {
+    "name": "tune04",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -mtune=pentium",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53344,
+    "exe": 5301760,
+    "sha256": "84f6393f29a90be924023a4ef38c647a4ebd1e5018273c098a24f43ae46715c2"
+  },
+  {
+    "name": "tune05",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -mtune=athlon",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53344,
+    "exe": 5301760,
+    "sha256": "6d3c8897ff01b5ead5825fe7e0dde3fc3b8d14ab4f972408e36862d19c5f01eb"
+  },
+  {
+    "name": "tune06",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fipa-pta",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53216,
+    "exe": 5301248,
+    "sha256": "110c61eff6d441f9822e548ef75f47bdea2fa71674820c5f5336c39851195b43"
+  },
+  {
+    "name": "tune07",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-inline-functions-called-once",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53760,
+    "exe": 5301760,
+    "sha256": "558bfb7473a9734eefe1d01aa7dd3e450c068fcf1c3c1765c48604e1a0270366"
+  },
+  {
+    "name": "tune08",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-inline-functions",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "0f9669dac4b825ce7ce20c62e744b6576e3fc1a70c62472095279ed74ce9f54c"
+  },
+  {
+    "name": "tune09",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-schedule-insns2",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "b4a6a320744b949fd2481915f548aa4c24d869009fa003314b83c4291881dd4d"
+  },
+  {
+    "name": "tune10",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-reorder-blocks",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "0f9669dac4b825ce7ce20c62e744b6576e3fc1a70c62472095279ed74ce9f54c"
+  },
+  {
+    "name": "tune11",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-tree-loop-optimize",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53680,
+    "exe": 5301760,
+    "sha256": "0d158d3df368c379f9ff68db157a0b92f83f6388e0b2197c91653409cdbfc661"
+  },
+  {
+    "name": "tune12",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-if-conversion -fno-if-conversion2",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53216,
+    "exe": 5301248,
+    "sha256": "abe44c6df94ec39f2cf6a87e1571496f01b9ff1311aed0c18a58088d81c6d358"
+  },
+  {
+    "name": "tune13",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -mbranch-cost=1",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53264,
+    "exe": 5301760,
+    "sha256": "cf8ec5af6924ddcd30323c0ad055ccdda7f370bb43d7870ddb1cd45a52131675"
+  },
+  {
+    "name": "tune14",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -mbranch-cost=5",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "0f9669dac4b825ce7ce20c62e744b6576e3fc1a70c62472095279ed74ce9f54c"
+  },
+  {
+    "name": "tune15",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-tree-switch-conversion",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "0f9669dac4b825ce7ce20c62e744b6576e3fc1a70c62472095279ed74ce9f54c"
+  },
+  {
+    "name": "tune16",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro --param=case-values-threshold=3",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53232,
+    "exe": 5301760,
+    "sha256": "5ba34caf2568593d0b3f3cad1a88fc99a409e6d9a73af31bbdf8addeb8a9b7b2"
+  },
+  {
+    "name": "tune17",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro --param=jump-table-max-growth-ratio-for-size=600",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53200,
+    "exe": 5301760,
+    "sha256": "1ee816ac68c451cb67ec2e2e2482e93e6f3a0e69f61f5337b73a8c5b17af77d6"
+  },
+  {
+    "name": "tune18",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro --param=jump-table-max-growth-ratio-for-size=150",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53472,
+    "exe": 5301760,
+    "sha256": "75eda8294c5df23202e0ab6d141c0634465aa1b665b117da5a5707a85d4ba75d"
+  },
+  {
+    "name": "tune19",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fwhole-program",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "0f9669dac4b825ce7ce20c62e744b6576e3fc1a70c62472095279ed74ce9f54c"
+  },
+  {
+    "name": "tune20",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-ipa-sra",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53360,
+    "exe": 5301760,
+    "sha256": "6dc7708792b713b85a9abc5d4d0318ba145d4b472c58f19b7b9794e3cf5e3fc1"
+  },
+  {
+    "name": "tune21",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-inline-small-functions",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53280,
+    "exe": 5301760,
+    "sha256": "362b17c362e7c73fae9110b0b5d1aa2b4f6150223f4f25e3d9a2135b4c389fe9"
+  },
+  {
+    "name": "tune22",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -fno-tree-ter",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53536,
+    "exe": 5301760,
+    "sha256": "8aa5d4779c30aafb0779a5be21912e42d4083193ec4de99e9775869c0d2cd5bc"
+  },
+  {
+    "name": "tune23",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro -mstringop-strategy=rep_byte",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53248,
+    "exe": 5301248,
+    "sha256": "5b57aaeeddc60db6cf4c9eb92529f8581dc0ab4f0825ab6c7528f432e74f03e9"
+  },
+  {
+    "name": "tune24",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro --param=jump-table-max-growth-ratio-for-size=600 -fipa-pta",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53120,
+    "exe": 5301760,
+    "sha256": "95a5b50d6ac05ffcda14d9a3bafaf03f5da03e2d97a2ee26fdea4559f26c90de"
+  },
+  {
+    "name": "tune25",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro --param=jump-table-max-growth-ratio-for-size=600 -fipa-pta -fno-if-conversion -fno-if-conversion2",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53104,
+    "exe": 5301760,
+    "sha256": "4873bbb6ad65c3567bcdbb688233b80d2e7287c85cdb7937ea55ab5da498bca5"
+  },
+  {
+    "name": "tune26",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro --param=jump-table-max-growth-ratio-for-size=600 -fipa-pta -fno-if-conversion -fno-if-conversion2 --param=case-values-threshold=3",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53024,
+    "exe": 5301760,
+    "sha256": "5075bffef0e0de44b8c599b902499b4bf3478f821524d0bce203f6332c03aae4"
+  },
+  {
+    "name": "tune27",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro --param=jump-table-max-growth-ratio-for-size=600 -fipa-pta -fno-if-conversion -fno-if-conversion2 --param=case-values-threshold=3 -mstringop-strategy=rep_byte",
+    "mode": "--geometry --tight --no-pack",
+    "text": 53008,
+    "exe": 5301760,
+    "sha256": "803c7e2831afbacca4806103627c24555d948d37b8f5af476eab60bf3e19c420"
+  },
+  {
+    "name": "tune28",
+    "options": "-Oz -flto -fno-asynchronous-unwind-tables -fno-unwind-tables -fomit-frame-pointer -mpreferred-stack-boundary=2 -mincoming-stack-boundary=2 -flto-partition=one -mtune=pentiumpro --param=jump-table-max-growth-ratio-for-size=600 -fipa-pta -fno-if-conversion -fno-if-conversion2 --param=case-values-threshold=3 -mstringop-strategy=rep_byte -mbranch-cost=1",
+    "mode": "--geometry --tight --no-pack",
+    "text": 52976,
+    "exe": 5301760,
+    "sha256": "49d12db560729957f00011a620817c49347d3dd0a42f5e0dd0821a64a178fcdd"
+  }
+]

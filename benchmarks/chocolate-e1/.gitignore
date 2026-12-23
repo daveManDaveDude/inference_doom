@@ -1,0 +1,17 @@
+# Upstream extraction, generated sources and local game resources
+/upstream/
+/upstream.tar
+/work/
+/work-fixed/
+/prepped/
+/prepped-fixed/
+/mapped/
+/mapped-fixed/
+
+# Compiled variants, isolated stock observer and replay captures
+/output/
+/observer-src/
+/observer-build/
+/proof/
+/window.bin
+/*.log

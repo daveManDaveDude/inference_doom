@@ -2,7 +2,7 @@
 
 **The v2.2.0 Windows release uses 15,680 bytes of machine code.** Starting from v2.1.0, the x86 rewrite saved 17,323 instruction bytes and added 284 bytes of tables. The Apple Silicon executable remains byte-identical. See the [measurements and verification results](docs/windows-results.md).
 
-[How small can GCC make DOOM?](docs/compiler-comparison.md) We built Chocolate Doom seven ways for the same 32-bit Windows target. The smallest compiled `.text` section took 292,480 bytes. On one six-instruction routine, GCC beat our hand-written code by a byte.
+**[How does Astra compare with GCC on the same nine maps?](docs/chocolate-e1.md)** We cut [stock Chocolate Doom](docs/compiler-comparison.md) from 292,480 to 52,976 bytes of x86 code by specialising it for Episode 1. Inference uses **70.4% less code** than that build. The C version has the smaller complete EXE. The [comparison kit](benchmarks/chocolate-e1/) includes the source changes, test inputs and measurements.
 
 **Can you write a playable game by choosing the machine code bytes yourself?** Inference DOOM runs natively on Apple Silicon and Windows. Both builds use literal instruction bytes, a local DOOM shareware v1.9 WAD and Python's standard library. Neither build needs a compiler, assembler, linker or previous executable.
 

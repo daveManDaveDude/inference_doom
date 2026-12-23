@@ -8,6 +8,12 @@ You may redistribute and modify the program under the GNU General Public License
 
 The program is distributed in the hope that it will be useful, but **without any warranty**, including the implied warranties of merchantability or fitness for a particular purpose. Keep the copyright, licence and warranty notices with copies. If you distribute modified versions, identify your changes and their dates. See sections 1–3 of the licence for the distribution and corresponding source requirements.
 
+### Chocolate Doom comparison on 23 December 2026
+
+The [separate Episode 1 benchmark](benchmarks/chocolate-e1/) adapts [Chocolate Doom 3.1.1](https://github.com/chocolate-doom/chocolate-doom/tree/410d96855b5df5410ff591a90efeafa889119224) for single-player Windows. Its changes include selecting the C routines and tables used in Episode 1, preparing graphics and level geometry, replacing the platform and menu code, and adding replay, save and measurement tools. The [original authors and notices](#doom-and-chocolate-doom) apply to the adapted code. The benchmark sources and input recordings use the same GPL version 2 or later terms as the project.
+
+The benchmark reads the upstream source and shareware WAD locally. Compiled games, libraries, converted game data and captures stay outside Git. The [publication](docs/chocolate-e1.md) leaves the Inference game sources and the v2.2.0 tag unchanged.
+
 ### Windows x86 release v2.2.0 on 23 December 2026
 
 The [Windows rewrite](docs/windows-results.md) changes the literal x86 routines, PE layout, import and relocation tables, file writer and Windows checks. It adds lookup tables for pickups, rendering, save validation and host I/O. The shared asset converter, adapted source tables, Apple Silicon instructions and behavioural reference hashes are unchanged.

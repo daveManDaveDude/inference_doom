@@ -1,0 +1,59 @@
+{
+  "inference": {
+    "rng": {
+      "va": "0x4025d5",
+      "bytes": 23,
+      "rows": 6,
+      "sha256": "3411df128974f8ffec9ab256e052d25b4ffcfdbf58ac95249987fd0f86d0e28f"
+    },
+    "clock": {
+      "va": "0x4043b8",
+      "bytes": 55,
+      "rows": 18,
+      "sha256": "c797813cecb8f4f4d3cc49cc21399bcd4a21d0ac9b9aa2e8d760445e28f69f0d"
+    },
+    "random_table": {
+      "va": "0xa20000",
+      "bytes": 256,
+      "sha256": "908b529108dcbcd3fe82907cd646e08b12404a893eda2165fe58dadd709a413f"
+    }
+  },
+  "stock": {
+    "rng": {
+      "va": "0x4246bd",
+      "bytes": 22,
+      "rows": 6,
+      "sha256": "4d3420e31cd8c9ff20401ee64ae268039f53205834ff3ea7bac47ae3c0563569"
+    },
+    "clock": {
+      "va": "0x430614",
+      "bytes": 131,
+      "rows": 60,
+      "sha256": "c91283af04416b7450a7000b3106d3d248ae416518fe6e4cfadb6a651ac4324a"
+    },
+    "random_table": {
+      "va": "0x4877a0",
+      "bytes": 256,
+      "sha256": "908b529108dcbcd3fe82907cd646e08b12404a893eda2165fe58dadd709a413f"
+    }
+  },
+  "smallcode": {
+    "rng": {
+      "va": "0x40110a",
+      "bytes": 22,
+      "rows": 6,
+      "sha256": "869bc75a007fcf2b1b5ebe864e1f26c10751326d380bd4f93923eac3330b5e92"
+    },
+    "clock": {
+      "va": "0x4054a4",
+      "bytes": 77,
+      "rows": 28,
+      "sha256": "beda8929a9ac26ffa6c56dcbdc2eb72b2ed823491862be5633e9718808eb02f1"
+    },
+    "random_table": {
+      "va": "0x423420",
+      "bytes": 256,
+      "sha256": "908b529108dcbcd3fe82907cd646e08b12404a893eda2165fe58dadd709a413f"
+    }
+  }
+}
