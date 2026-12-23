@@ -4,6 +4,8 @@
 
 **[How does Astra compare with GCC on the same nine maps?](docs/chocolate-e1.md)** We cut [stock Chocolate Doom](docs/compiler-comparison.md) from 292,480 to 52,976 bytes of x86 code by specialising it for Episode 1. Inference uses **70.4% less code** than that build. The C version has the smaller complete EXE. The [comparison kit](benchmarks/chocolate-e1/) includes the source changes, test inputs and measurements.
 
+**[What happens when the algorithm and memory layout match?](benchmarks/pickup/RESULTS.md)** We compared the original 422-byte pickup routine with eight C builds over 3,495,009 recorded checks. Astra used 33.2% less code than the smallest game-compatible C build. GCC with the game's register convention used fewer cycles and less core energy on the replay. The [benchmark kit](benchmarks/pickup/) includes the C source, measurements and reproduction steps.
+
 **Can you write a playable game by choosing the machine code bytes yourself?** Inference DOOM runs natively on Apple Silicon and Windows. Both builds use literal instruction bytes, a local DOOM shareware v1.9 WAD and Python's standard library. Neither build needs a compiler, assembler, linker or previous executable.
 
 | Platform | Instruction source | Instructions | Code bytes | Launch after [building](#rebuild) |

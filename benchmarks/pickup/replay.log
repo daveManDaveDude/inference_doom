@@ -1,0 +1,37 @@
+astra 0 astra route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2, within XY 2, state records 1709, object records 60817
+astra route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127, within XY 282, state records 34016, object records 1418537
+astra route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157, within XY 316, state records 41095, object records 1761385
+astra 32014 state and audio records matched
+gcc_sz 0 gcc_sz route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+gcc_sz route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+gcc_sz route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+gcc_sz 32014 state and audio records matched
+gcc_sp 0 gcc_sp route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+gcc_sp route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+gcc_sp route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+gcc_sp 32014 state and audio records matched
+clang_sz 0 clang_sz route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+clang_sz route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+clang_sz route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+clang_sz 32014 state and audio records matched
+clang_sp 0 clang_sp route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+clang_sp route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+clang_sp route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+clang_sp 32014 state and audio records matched
+msvc_sz 0 msvc_sz route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+msvc_sz route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+msvc_sz route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+msvc_sz 32014 state and audio records matched
+msvc_sp 0 msvc_sp route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+msvc_sp route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+msvc_sp route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+msvc_sp 32014 state and audio records matched
+esi_sz 0 esi_sz route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+esi_sz route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+esi_sz route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+esi_sz 32014 state and audio records matched
+esi_sp 0 esi_sp route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+esi_sp route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+esi_sp route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+esi_sp 32014 state and audio records matched
+Trace 172206262 bytes

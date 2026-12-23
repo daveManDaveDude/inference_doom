@@ -1,0 +1,6 @@
+Longest unchanged all-miss batch: 205 calls starting at zero-based index 1636857.
+Trace: 3495009 calls, 316 close, 157 picked up, 41095 batches, 1801 object copies, 1759584 animations.
+Exact 504-byte input and output snapshots matched for 3495009 replay calls, 157 accepted.
+All 250 balanced cases accepted and matched with both calling conventions.
+143360 deterministic edge cases matched, including 84953 accepted.
+All seven general-purpose register sentinels survived every game-compatible call.
