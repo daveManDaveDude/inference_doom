@@ -8,7 +8,7 @@ You may redistribute and modify the program under the GNU General Public License
 
 The program is distributed in the hope that it will be useful, but **without any warranty**, including the implied warranties of merchantability or fitness for a particular purpose. Keep the copyright, licence and warranty notices with copies. If you distribute modified versions, identify your changes and their dates. See sections 1–3 of the licence for the distribution and corresponding source requirements.
 
-### Windows optimisation on 23 December 2026
+### Windows x86 release v2.2.0 on 23 December 2026
 
 The [Windows rewrite](docs/windows-results.md) changes the literal x86 routines, PE layout, import and relocation tables, file writer and Windows checks. It adds lookup tables for pickups, rendering, save validation and host I/O. The shared asset converter, adapted source tables, Apple Silicon instructions and behavioural reference hashes are unchanged.
 
@@ -69,6 +69,6 @@ The game displays the original `CREDIT` graphic at the end of the episode. It cr
 
 On 22 December 2026 we removed the DOOM shareware WAD, both Freedoom 0.13.0 WADs, seven test executables and Python bytecode caches from the history of `main`, `v1.0.0` and `v2.0.0`. This changed Git identifiers while preserving the source, credits and licence files in both releases. The history warnings in those original release documents describe the repository before the cleanup. Copies made earlier may still contain game files.
 
-To export the Mac and Windows source, run `git archive --format=zip --prefix=inference-doom-v2.1.0/ --output=inference-doom-v2.1.0-source.zip v2.1.0` in a fresh checkout. Supply game data separately as described [above](#doom-shareware-data).
+To export the Mac and Windows source, run `git archive --format=zip --prefix=inference-doom-v2.2.0/ --output=inference-doom-v2.2.0-source.zip v2.2.0` in a fresh checkout. Supply game data separately as described [above](#doom-shareware-data).
 
 Freedoom is unused in this version. Copyright © 2001-2024 Contributors to the Freedoom project. All rights reserved. The [full BSD three-clause notice and disclaimer](licenses/Freedoom-0.13.0-COPYING.adoc) are preserved from [Freedoom 0.13.0](https://github.com/freedoom/freedoom/blob/v0.13.0/COPYING.adoc). See its [contributor credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS) and [music credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS-MUSIC).

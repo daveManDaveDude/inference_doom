@@ -1,6 +1,8 @@
 # Inference DOOM
 
-**The optimised Windows game uses 15,680 bytes of machine code.** Starting from v2.1.0, the x86 rewrite saved 17,323 instruction bytes and added 284 bytes of tables. The Apple Silicon executable remains byte-identical. See the [measurements and verification results](docs/windows-results.md).
+**The v2.2.0 Windows release uses 15,680 bytes of machine code.** Starting from v2.1.0, the x86 rewrite saved 17,323 instruction bytes and added 284 bytes of tables. The Apple Silicon executable remains byte-identical. See the [measurements and verification results](docs/windows-results.md).
+
+[How small can GCC make DOOM?](docs/compiler-comparison.md) We built Chocolate Doom seven ways for the same 32-bit Windows target. The smallest compiled `.text` section took 292,480 bytes. On one six-instruction routine, GCC beat our hand-written code by a byte.
 
 **Can you write a playable game by choosing the machine code bytes yourself?** Inference DOOM runs natively on Apple Silicon and Windows. Both builds use literal instruction bytes, a local DOOM shareware v1.9 WAD and Python's standard library. Neither build needs a compiler, assembler, linker or previous executable.
 
@@ -164,6 +166,6 @@ The implementation follows the supplied game data and rules, with differences fr
 
 The program source and adapted tables are available under the GNU General Public License, version 2 or any later version (`GPL-2.0-or-later`), without warranty. See [COPYING.md](COPYING.md) and [NOTICE.md](NOTICE.md) for the licence, upstream notices, original DOOM credits and changes made for this project.
 
-**Share source only.** The [v2.1.0 source archive](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.1.0.zip) includes both platforms. The [v2.0.0 archive](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.0.0.zip) contains the previous Windows release. Both games embed maps, graphics, sounds and music from the WAD. This project grants no rights to distribute those assets. Keep WADs, converted data and built games local.
+**Share source only.** The [v2.2.0 source archive](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.2.0.zip) includes the optimised Windows release and the Apple Silicon port. The [v2.1.0 archive](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.1.0.zip) contains the previous Windows source and the first Mac release. Both games embed maps, graphics, sounds and music from the WAD. This project grants no rights to distribute those assets. Keep WADs, converted data and built games local.
 
-On 22 December 2026 we [cleaned the Git history](NOTICE.md#repository-history-and-freedoom). The source files in both releases are unchanged. If you cloned the repository before the cleanup, start with a fresh clone and transfer any local source edits as patches. Merging an old branch can bring the removed files back.
+On 22 December 2026 we [cleaned the Git history](NOTICE.md#repository-history-and-freedoom). The source files in v1.0.0 and [v2.0.0](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.0.0.zip) are unchanged. If you cloned the repository before the cleanup, start with a fresh clone and transfer any local source edits as patches. Merging an old branch can bring the removed files back.
