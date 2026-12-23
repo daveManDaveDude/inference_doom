@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @sound returns with all GPRs intact. Carry holds the item-count bit.
+31c0 0fba662404 114504
+894618 894624 b008 894520
+5f 5d 5b 5a 59 58 c3
+# Backpack amount and slot are both zero. Double limits only once.
+0fba6d9c00 7209
+d16485b0 40 3c04 72f7
+0fb60411
+# Precisely the clip and shotgun amounts have bit 3 set here.
+# Check drop before doubling on skill 0 or 8, using the full skill word.
+f6462480 7406
+a808 7402
+d1e8
+f74584f7ffffff 7502
+01c0
+034495a0 3b4495b0 0f4f4495b0 894495a0
+e38f
+42 83fa04 72cc eb87

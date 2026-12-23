@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Literal variants for the on-disk slot at file position 0x16d3.
+# Each E8 points directly to the unchanged game sound routine.
+@fast 4022d3 08 20 32 42 4b 57 84 130
++xy.hex
++body.hex
+e8df0d0000
++finish.hex
+@nine 4022d3 08 1e 30 40 49 55 82 12e
++xy-nine.hex
++body.hex
+e8e10d0000
++finish.hex
+@sse 4022d3 0c 24 32 43 4c 56 85 131
++sse-body.hex
+e8de0d0000
++finish.hex
+@balanced 4022d3 08 1e 30 40 49 55 82 12e
++xy-nine.hex
++collect-front.hex
++both.hex
+e8df0d0000
+f6462410 7403 ff4504 31c0
++collect-end.hex
+e38c 42 83fa04 72cc eb84

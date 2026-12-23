@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Update all five branches spanning the extra three bytes.
+83ffff 7467
+83fffb 721a
+83c308 8d4f08 0fab4d94 720e
+894d4c 6a37 8f4574 85c0 7414
+eb0e
+85c0 743d
+8b4c95a0 3b4c95b0 7d33
+31c9 eb4a
+# Direct 32-bit timer store instead of PUSH 88 and POP to memory.
+6bc740 054026a000 894554 c7455858000000 8b03

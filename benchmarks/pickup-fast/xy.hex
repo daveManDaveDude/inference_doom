@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# SSE2, 39 bytes. MOVSD from memory copies the two binary32 fields as
+# bits and clears both high lanes. Arithmetic stays single precision.
+f20f1006 f20f100d4c015000
+0f5cc1 0f59c0
+0f28c8 0fc6c855 f30f58c1
+# Above 36^2 returns before touching the stack. JBE includes unordered.
+0f2e057000a000 7601 c3

@@ -1,0 +1,15 @@
+Longest unchanged all-miss batch: 205 calls starting at zero-based index 1636857.
+Trace: 3495009 calls, 316 close, 157 picked up, 41095 batches, 1801 object copies, 1759584 animations.
+astra      far[160]=13, routes 45461754, close 30745, items 41220
+gcc_sz     far[160]=15, routes 52453434, close 33039, items 42960
+gcc_sp     far[160]=15, routes 52455917, close 35522, items 45770
+clang_sz   far[160]=15, routes 52455037, close 34642, items 45092
+clang_sp   far[160]=15, routes 52446888, close 26493, items 33072
+msvc_sz    far[160]=20, routes 69929367, close 35507, items 46350
+msvc_sp    far[160]=20, routes 69929402, close 35542, items 45810
+esi_sz     far[160]=10, routes 34979879, close 32949, items 43070
+esi_sp     far[160]=10, routes 34981583, close 34653, items 43256
+fast       far[160]=10, routes 34974980, close 28050, items 33262
+nine       far[160]=9, routes 31479971, close 27734, items 33012
+sse        far[160]=12, routes 41966821, close 30505, items 36762
+balanced   far[160]=9, routes 31479873, close 27636, items 33012

@@ -1,0 +1,202 @@
+bench.exe:     file format pei-i386
+
+
+Disassembly of section .k07:
+
+00480000 <_refill>:
+  480000:	53                                  	push   ebx
+  480001:	51                                  	push   ecx
+  480002:	52                                  	push   edx
+  480003:	89 d1                               	mov    ecx,edx
+  480005:	50                                  	push   eax
+  480006:	93                                  	xchg   ebx,eax
+  480007:	8b 44 24 14                         	mov    eax,DWORD PTR [esp+0x14]
+  48000b:	8b 54 24 18                         	mov    edx,DWORD PTR [esp+0x18]
+  48000f:	83 f8 0a                            	cmp    eax,0xa
+  480012:	74 05                               	je     480019 <_refill+0x19>
+  480014:	83 f9 14                            	cmp    ecx,0x14
+  480017:	75 0b                               	jne    480024 <_refill+0x24>
+  480019:	89 c1                               	mov    ecx,eax
+  48001b:	d1 e9                               	shr    ecx,1
+  48001d:	f6 43 24 80                         	test   BYTE PTR [ebx+0x24],0x80
+  480021:	0f 45 c1                            	cmovne eax,ecx
+  480024:	f7 05 04 01 50 00 f7 ff ff ff       	test   DWORD PTR ds:0x500104,0xfffffff7
+  48002e:	8d 0c 00                            	lea    ecx,[eax+eax*1]
+  480031:	0f 44 c1                            	cmove  eax,ecx
+  480034:	8b 0c 95 30 01 50 00                	mov    ecx,DWORD PTR [edx*4+0x500130]
+  48003b:	03 04 95 20 01 50 00                	add    eax,DWORD PTR [edx*4+0x500120]
+  480042:	39 c8                               	cmp    eax,ecx
+  480044:	0f 4f c1                            	cmovg  eax,ecx
+  480047:	89 04 95 20 01 50 00                	mov    DWORD PTR [edx*4+0x500120],eax
+  48004e:	58                                  	pop    eax
+  48004f:	5a                                  	pop    edx
+  480050:	59                                  	pop    ecx
+  480051:	5b                                  	pop    ebx
+  480052:	c3                                  	ret
+
+00480053 <_esi_sz>:
+  480053:	f3 0f 10 06                         	movss  xmm0,DWORD PTR [esi]
+  480057:	f3 0f 10 4e 04                      	movss  xmm1,DWORD PTR [esi+0x4]
+  48005c:	f3 0f 5c 05 4c 01 50 00             	subss  xmm0,DWORD PTR ds:0x50014c
+  480064:	f3 0f 5c 0d 50 01 50 00             	subss  xmm1,DWORD PTR ds:0x500150
+  48006c:	f3 0f 59 c0                         	mulss  xmm0,xmm0
+  480070:	f3 0f 59 c9                         	mulss  xmm1,xmm1
+  480074:	f3 0f 58 c1                         	addss  xmm0,xmm1
+  480078:	0f 2f 05 70 00 a0 00                	comiss xmm0,DWORD PTR ds:0xa00070
+  48007f:	0f 87 1a 02 00 00                   	ja     48029f <_esi_sz+0x24c>
+  480085:	55                                  	push   ebp
+  480086:	57                                  	push   edi
+  480087:	53                                  	push   ebx
+  480088:	89 f7                               	mov    edi,esi
+  48008a:	51                                  	push   ecx
+  48008b:	52                                  	push   edx
+  48008c:	50                                  	push   eax
+  48008d:	83 ec 10                            	sub    esp,0x10
+  480090:	f3 0f 10 46 08                      	movss  xmm0,DWORD PTR [esi+0x8]
+  480095:	f3 0f 5c 05 60 01 50 00             	subss  xmm0,DWORD PTR ds:0x500160
+  48009d:	0f 2f 05 44 00 a0 00                	comiss xmm0,DWORD PTR ds:0xa00044
+  4800a4:	0f 87 eb 01 00 00                   	ja     480295 <_esi_sz+0x242>
+  4800aa:	0f 2f 05 88 00 a0 00                	comiss xmm0,DWORD PTR ds:0xa00088
+  4800b1:	0f 82 de 01 00 00                   	jb     480295 <_esi_sz+0x242>
+  4800b7:	8b 46 28                            	mov    eax,DWORD PTR [esi+0x28]
+  4800ba:	31 db                               	xor    ebx,ebx
+  4800bc:	0f b7 14 9d 90 02 40 00             	movzx  edx,WORD PTR [ebx*4+0x400290]
+  4800c4:	39 c2                               	cmp    edx,eax
+  4800c6:	74 0b                               	je     4800d3 <_esi_sz+0x80>
+  4800c8:	43                                  	inc    ebx
+  4800c9:	83 fb 19                            	cmp    ebx,0x19
+  4800cc:	75 ee                               	jne    4800bc <_esi_sz+0x69>
+  4800ce:	e9 c2 01 00 00                      	jmp    480295 <_esi_sz+0x242>
+  4800d3:	0f b6 04 9d 92 02 40 00             	movzx  eax,BYTE PTR [ebx*4+0x400292]
+  4800db:	0f b6 14 9d 93 02 40 00             	movzx  edx,BYTE PTR [ebx*4+0x400293]
+  4800e3:	83 fb 04                            	cmp    ebx,0x4
+  4800e6:	77 5e                               	ja     480146 <_esi_sz+0xf3>
+  4800e8:	74 33                               	je     48011d <_esi_sz+0xca>
+  4800ea:	83 fb 01                            	cmp    ebx,0x1
+  4800ed:	76 12                               	jbe    480101 <_esi_sz+0xae>
+  4800ef:	83 3d 08 01 50 00 63                	cmp    DWORD PTR ds:0x500108,0x63
+  4800f6:	0f 8f 99 01 00 00                   	jg     480295 <_esi_sz+0x242>
+  4800fc:	6a 64                               	push   0x64
+  4800fe:	5d                                  	pop    ebp
+  4800ff:	eb 18                               	jmp    480119 <_esi_sz+0xc6>
+  480101:	85 d2                               	test   edx,edx
+  480103:	74 22                               	je     480127 <_esi_sz+0xd4>
+  480105:	83 3d 0c 01 50 00 00                	cmp    DWORD PTR ds:0x50010c,0x0
+  48010c:	7f 06                               	jg     480114 <_esi_sz+0xc1>
+  48010e:	89 15 10 01 50 00                   	mov    DWORD PTR ds:0x500110,edx
+  480114:	bd c8 00 00 00                      	mov    ebp,0xc8
+  480119:	31 c9                               	xor    ecx,ecx
+  48011b:	eb 11                               	jmp    48012e <_esi_sz+0xdb>
+  48011d:	6a 01                               	push   0x1
+  48011f:	bd c8 00 00 00                      	mov    ebp,0xc8
+  480124:	59                                  	pop    ecx
+  480125:	eb 07                               	jmp    48012e <_esi_sz+0xdb>
+  480127:	31 c9                               	xor    ecx,ecx
+  480129:	bd c8 00 00 00                      	mov    ebp,0xc8
+  48012e:	03 04 95 08 01 50 00                	add    eax,DWORD PTR [edx*4+0x500108]
+  480135:	39 e8                               	cmp    eax,ebp
+  480137:	0f 4f c5                            	cmovg  eax,ebp
+  48013a:	89 04 95 08 01 50 00                	mov    DWORD PTR [edx*4+0x500108],eax
+  480141:	e9 0c 01 00 00                      	jmp    480252 <_esi_sz+0x1ff>
+  480146:	83 fb 06                            	cmp    ebx,0x6
+  480149:	77 19                               	ja     480164 <_esi_sz+0x111>
+  48014b:	39 05 0c 01 50 00                   	cmp    DWORD PTR ds:0x50010c,eax
+  480151:	0f 8d 3e 01 00 00                   	jge    480295 <_esi_sz+0x242>
+  480157:	a3 0c 01 50 00                      	mov    ds:0x50010c,eax
+  48015c:	89 15 10 01 50 00                   	mov    DWORD PTR ds:0x500110,edx
+  480162:	eb 0b                               	jmp    48016f <_esi_sz+0x11c>
+  480164:	83 fb 09                            	cmp    ebx,0x9
+  480167:	77 0d                               	ja     480176 <_esi_sz+0x123>
+  480169:	09 05 7c 01 50 00                   	or     DWORD PTR ds:0x50017c,eax
+  48016f:	31 c9                               	xor    ecx,ecx
+  480171:	e9 dc 00 00 00                      	jmp    480252 <_esi_sz+0x1ff>
+  480176:	83 fb 0d                            	cmp    ebx,0xd
+  480179:	77 19                               	ja     480194 <_esi_sz+0x141>
+  48017b:	69 c0 34 08 00 00                   	imul   eax,eax,0x834
+  480181:	6a 01                               	push   0x1
+  480183:	59                                  	pop    ecx
+  480184:	85 c0                               	test   eax,eax
+  480186:	0f 4e c1                            	cmovle eax,ecx
+  480189:	89 82 80 01 50 00                   	mov    DWORD PTR [edx+0x500180],eax
+  48018f:	e9 be 00 00 00                      	jmp    480252 <_esi_sz+0x1ff>
+  480194:	83 fb 18                            	cmp    ebx,0x18
+  480197:	75 44                               	jne    4801dd <_esi_sz+0x18a>
+  480199:	a1 1c 01 50 00                      	mov    eax,ds:0x50011c
+  48019e:	89 c2                               	mov    edx,eax
+  4801a0:	83 ca 01                            	or     edx,0x1
+  4801a3:	89 15 1c 01 50 00                   	mov    DWORD PTR ds:0x50011c,edx
+  4801a9:	83 e0 01                            	and    eax,0x1
+  4801ac:	75 0d                               	jne    4801bb <_esi_sz+0x168>
+  4801ae:	d1 24 85 30 01 50 00                	shl    DWORD PTR [eax*4+0x500130],1
+  4801b5:	40                                  	inc    eax
+  4801b6:	83 f8 04                            	cmp    eax,0x4
+  4801b9:	75 f3                               	jne    4801ae <_esi_sz+0x15b>
+  4801bb:	31 c9                               	xor    ecx,ecx
+  4801bd:	89 4c 24 04                         	mov    DWORD PTR [esp+0x4],ecx
+  4801c1:	41                                  	inc    ecx
+  4801c2:	0f b6 81 f3 02 40 00                	movzx  eax,BYTE PTR [ecx+0x4002f3]
+  4801c9:	89 04 24                            	mov    DWORD PTR [esp],eax
+  4801cc:	6a 18                               	push   0x18
+  4801ce:	89 f8                               	mov    eax,edi
+  4801d0:	5a                                  	pop    edx
+  4801d1:	e8 2a fe ff ff                      	call   480000 <_refill>
+  4801d6:	83 f9 04                            	cmp    ecx,0x4
+  4801d9:	75 e2                               	jne    4801bd <_esi_sz+0x16a>
+  4801db:	eb 92                               	jmp    48016f <_esi_sz+0x11c>
+  4801dd:	83 fb 13                            	cmp    ebx,0x13
+  4801e0:	76 45                               	jbe    480227 <_esi_sz+0x1d4>
+  4801e2:	8d 4b ef                            	lea    ecx,[ebx-0x11]
+  4801e5:	89 4c 24 08                         	mov    DWORD PTR [esp+0x8],ecx
+  4801e9:	6a 01                               	push   0x1
+  4801eb:	5d                                  	pop    ebp
+  4801ec:	8a 4c 24 08                         	mov    cl,BYTE PTR [esp+0x8]
+  4801f0:	d3 e5                               	shl    ebp,cl
+  4801f2:	8b 0d 14 01 50 00                   	mov    ecx,DWORD PTR ds:0x500114
+  4801f8:	89 4c 24 0c                         	mov    DWORD PTR [esp+0xc],ecx
+  4801fc:	09 e9                               	or     ecx,ebp
+  4801fe:	89 0d 14 01 50 00                   	mov    DWORD PTR ds:0x500114,ecx
+  480204:	85 6c 24 0c                         	test   DWORD PTR [esp+0xc],ebp
+  480208:	75 21                               	jne    48022b <_esi_sz+0x1d8>
+  48020a:	8b 4c 24 08                         	mov    ecx,DWORD PTR [esp+0x8]
+  48020e:	c7 05 f4 01 50 00 37 00 00 00       	mov    DWORD PTR ds:0x5001f4,0x37
+  480218:	6a 02                               	push   0x2
+  48021a:	89 0d cc 01 50 00                   	mov    DWORD PTR ds:0x5001cc,ecx
+  480220:	59                                  	pop    ecx
+  480221:	85 c0                               	test   eax,eax
+  480223:	74 2d                               	je     480252 <_esi_sz+0x1ff>
+  480225:	eb 1b                               	jmp    480242 <_esi_sz+0x1ef>
+  480227:	31 c9                               	xor    ecx,ecx
+  480229:	eb 03                               	jmp    48022e <_esi_sz+0x1db>
+  48022b:	6a 02                               	push   0x2
+  48022d:	59                                  	pop    ecx
+  48022e:	85 c0                               	test   eax,eax
+  480230:	74 63                               	je     480295 <_esi_sz+0x242>
+  480232:	8b 2c 95 30 01 50 00                	mov    ebp,DWORD PTR [edx*4+0x500130]
+  480239:	39 2c 95 20 01 50 00                	cmp    DWORD PTR [edx*4+0x500120],ebp
+  480240:	7d 53                               	jge    480295 <_esi_sz+0x242>
+  480242:	89 54 24 04                         	mov    DWORD PTR [esp+0x4],edx
+  480246:	89 04 24                            	mov    DWORD PTR [esp],eax
+  480249:	89 da                               	mov    edx,ebx
+  48024b:	89 f8                               	mov    eax,edi
+  48024d:	e8 ae fd ff ff                      	call   480000 <_refill>
+  480252:	c7 05 d8 01 50 00 58 00 00 00       	mov    DWORD PTR ds:0x5001d8,0x58
+  48025c:	c1 e3 06                            	shl    ebx,0x6
+  48025f:	81 c3 00 20 a0 00                   	add    ebx,0xa02000
+  480265:	89 1d d4 01 50 00                   	mov    DWORD PTR ds:0x5001d4,ebx
+  48026b:	8b 04 8d 08 02 a0 00                	mov    eax,DWORD PTR [ecx*4+0xa00208]
+  480272:	e8 7e 2f f8 ff                      	call   4031f5 <_engine_sound>
+  480277:	f6 47 24 10                         	test   BYTE PTR [edi+0x24],0x10
+  48027b:	74 06                               	je     480283 <_esi_sz+0x230>
+  48027d:	ff 05 84 01 50 00                   	inc    DWORD PTR ds:0x500184
+  480283:	83 67 18 00                         	and    DWORD PTR [edi+0x18],0x0
+  480287:	83 67 24 00                         	and    DWORD PTR [edi+0x24],0x0
+  48028b:	c7 05 a0 01 50 00 08 00 00 00       	mov    DWORD PTR ds:0x5001a0,0x8
+  480295:	83 c4 10                            	add    esp,0x10
+  480298:	58                                  	pop    eax
+  480299:	5a                                  	pop    edx
+  48029a:	59                                  	pop    ecx
+  48029b:	5b                                  	pop    ebx
+  48029c:	5f                                  	pop    edi
+  48029d:	5d                                  	pop    ebp
+  48029e:	c3                                  	ret
+  48029f:	c3                                  	ret

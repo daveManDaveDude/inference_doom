@@ -6,6 +6,8 @@
 
 **[What happens when the algorithm and memory layout match?](benchmarks/pickup/RESULTS.md)** We compared the original 422-byte pickup routine with eight C builds over 3,495,009 recorded checks. Astra used 33.2% less code than the smallest game-compatible C build. GCC with the game's register convention used fewer cycles and less core energy on the replay. The [benchmark kit](benchmarks/pickup/) includes the C source, measurements and reproduction steps.
 
+**[Can Astra learn from GCC and still fit in 422 bytes?](benchmarks/pickup-fast/FOLLOWUP.md)** A separate hand-written SSE2 copy delayed register saves until an object was within reach. On a Ryzen 7 8700F, it used 3.7% fewer Windows thread cycles and 9.8% less core energy than GCC `-O3` with the same calling convention over the recorded checks. The [experiment](benchmarks/pickup-fast/) includes the literal bytes, verification logs and raw measurements. The released game is unchanged.
+
 **Can you write a playable game by choosing the machine code bytes yourself?** Inference DOOM runs natively on Apple Silicon and Windows. Both builds use literal instruction bytes, a local DOOM shareware v1.9 WAD and Python's standard library. Neither build needs a compiler, assembler, linker or previous executable.
 
 | Platform | Instruction source | Instructions | Code bytes | Launch after [building](#rebuild) |

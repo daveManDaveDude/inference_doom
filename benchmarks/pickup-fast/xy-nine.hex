@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Like xy.hex with PSHUFD in place of the MOVAPS and SHUFPS pair.
+f20f1006 f20f100d4c015000 0f5cc1 0f59c0
+660f70c855 f30f58c1 0f2e057000a000 7601 c3

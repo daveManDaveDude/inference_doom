@@ -1,0 +1,76 @@
+First, verify the unmodified v2.2.0 baseline and its literal sources.
+DOOM.exe SHA-256 b3969025f150091e413fc71b49a7397fb8f1572274f7acf1401bc212fb0cc807
+15,680 literal instruction bytes, 107 routines, 564 absolute addresses
+Health at 0x401 = bf 08 01 50 00 31 c0 b0 64 ab. Firing call at 0x196c = e8 44 02 00 00.
+{
+  "fast": {
+    "file": "DOOM-fast.exe",
+    "sha256": "9ef0b735ec890ff79e20dacb468f4ee8661e6b9230e4d5688fc2cd80569ed1bf",
+    "size": 8699904,
+    "pickup_bytes": 421,
+    "padding": 1,
+    "machine_code_bytes": 15679,
+    "entry_rva": 17558,
+    "pickup_sha256": "5c53487cdfca503d188d16f566f7862f92db78319965ad266a8f01b3b7d0ab0f",
+    "base_relocations": 51239,
+    "pickup_relocations": 8,
+    "pickup_fixup_file_offset": 8593216,
+    "relative_sound_call": 318
+  },
+  "nine": {
+    "file": "DOOM-nine.exe",
+    "sha256": "d0293c2e92d8fbad032c209d97c74d8fe99fd7a22c80ee5bb308c7f3ad0588a0",
+    "size": 8699904,
+    "pickup_bytes": 419,
+    "padding": 3,
+    "machine_code_bytes": 15677,
+    "entry_rva": 17558,
+    "pickup_sha256": "0d52c1094f23d1bb6462673e2e6f91b634a75725957fe82373c525a21b831df7",
+    "base_relocations": 51239,
+    "pickup_relocations": 8,
+    "pickup_fixup_file_offset": 8593216,
+    "relative_sound_call": 316
+  },
+  "sse": {
+    "file": "DOOM-sse.exe",
+    "sha256": "ce9d5c931126c88009a0ec58d14c291a68109deb3c7e49a5cab08085d0d83679",
+    "size": 8699904,
+    "pickup_bytes": 422,
+    "padding": 0,
+    "machine_code_bytes": 15680,
+    "entry_rva": 17558,
+    "pickup_sha256": "6345cf42fa8354753c37b3ea9e9158737dba0340cc119f3e0f1f57e7ec3b178a",
+    "base_relocations": 51239,
+    "pickup_relocations": 8,
+    "pickup_fixup_file_offset": 8593216,
+    "relative_sound_call": 319
+  }
+}
+Running C:\vibe\inference_doom\build\pickup-fast\DOOM-sse.exe against the original behavioural references.
+DOOM.exe SHA-256 b3969025f150091e413fc71b49a7397fb8f1572274f7acf1401bc212fb0cc807
+15,680 literal instruction bytes, 107 routines, 564 absolute addresses
+Health at 0x401 = bf 08 01 50 00 31 c0 b0 64 ab. Firing call at 0x196c = e8 44 02 00 00.
+Standalone self-test passed
+e1m1: 1,604 tics, maps [1, 2], 4 kills, 37 HP at end, no cheats or deaths
+e1m1 rendered 1,604 frames in 0.8s, SHA256 4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5
+Results clocks matched elapsed time 1:02 and par time 2:00
+episode: 24,650 tics, maps [1, 2, 3, 4, 5, 6, 7, 8], 116 kills, 6 HP at end, no cheats or deaths
+Quickload matched in memory and in a fresh process, including 120 subsequent tics
+  episode rendered 4,000 tics
+  episode rendered 8,000 tics
+  episode rendered 12,000 tics
+  episode rendered 16,000 tics
+  episode rendered 20,000 tics
+  episode rendered 24,000 tics
+episode rendered 24,650 frames in 15.9s, SHA256 63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b
+secret: 5,760 tics, maps [3, 9, 4], 27 kills, 93 HP at end, no cheats or deaths
+  secret rendered 4,000 tics
+secret rendered 5,760 frames in 3.5s, SHA256 b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c
+Every recorded state and PCM block matched v1.0.0
+Pause, automap, skill selection, restart, firing, PCM and mute passed
+Separate arsenal check exercised all six weapons
+Nightmare respawn waited for a clear spawn point
+Menu, automap zoom, weapon changes and death pictures matched Windows v2
+Quicksave bytes matched Windows v2 in E1M1, E1M9 and E1M7
+Window input and presentation matched, 70 ticks in 2000 ms. waveOutOpen, midiOutOpen and waveOutWrite results (0, 0, 0)
+Passed on DOOM-sse.exe with unchanged reference data and release binary.

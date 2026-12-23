@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Fresh comparison. The three alternatives and eight C controls retain
+# their exact addresses. The alignment duplicate gives its place to the
+# follow-up candidate selected from the separate collection experiment.
+@fast 4a22d3 08 20 32 42 4b 57 84 130
++xy.hex
++body.hex
+e8df0df6ff
++finish.hex
+@nine 4b22d3 08 1e 30 40 49 55 82 12e
++xy-nine.hex
++body.hex
+e8e10df5ff
++finish.hex
+@sse 4c22d3 0c 24 32 43 4c 56 85 131
++sse-body.hex
+e8de0df4ff
++finish.hex
+@balanced 4d22d3 08 1e 30 40 49 55 82 12e
++xy-nine.hex
++collect-front.hex
++both.hex
+e8df0df3ff
+# Reuse the original conditional item-count update.
+f6462410 7403 ff4504 31c0
++collect-end.hex
+e38c 42 83fa04 72cc eb84

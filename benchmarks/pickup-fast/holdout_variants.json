@@ -1,0 +1,256 @@
+{
+  "gcc_sz": {
+    "flags": [
+      "-std=gnu11",
+      "-march=i686",
+      "-msse2",
+      "-ffp-contract=off",
+      "-fwrapv",
+      "-fno-strict-aliasing",
+      "-ffreestanding",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables",
+      "-fno-stack-protector",
+      "-mfpmath=sse",
+      "-mpreferred-stack-boundary=2",
+      "-mincoming-stack-boundary=2",
+      "-Oz"
+    ],
+    "section": ".k01",
+    "entry": "@gcc_sz@4",
+    "native": false,
+    "code_object_bytes": 652,
+    "va": 4325376
+  },
+  "gcc_sp": {
+    "flags": [
+      "-std=gnu11",
+      "-march=i686",
+      "-msse2",
+      "-ffp-contract=off",
+      "-fwrapv",
+      "-fno-strict-aliasing",
+      "-ffreestanding",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables",
+      "-fno-stack-protector",
+      "-mfpmath=sse",
+      "-mpreferred-stack-boundary=2",
+      "-mincoming-stack-boundary=2",
+      "-O3"
+    ],
+    "section": ".k02",
+    "entry": "@gcc_sp@4",
+    "native": false,
+    "code_object_bytes": 1280,
+    "va": 4390912
+  },
+  "clang_sz": {
+    "flags": [
+      "--target=i686-windows-msvc",
+      "-std=gnu11",
+      "-march=i686",
+      "-msse2",
+      "-ffp-contract=off",
+      "-fwrapv",
+      "-fno-strict-aliasing",
+      "-ffreestanding",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables",
+      "-fno-stack-protector",
+      "-mstack-alignment=4",
+      "-Oz"
+    ],
+    "section": ".k03",
+    "entry": "@clang_sz@4",
+    "native": false,
+    "code_object_bytes": 622,
+    "va": 4456448
+  },
+  "clang_sp": {
+    "flags": [
+      "--target=i686-windows-msvc",
+      "-std=gnu11",
+      "-march=i686",
+      "-msse2",
+      "-ffp-contract=off",
+      "-fwrapv",
+      "-fno-strict-aliasing",
+      "-ffreestanding",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables",
+      "-fno-stack-protector",
+      "-mstack-alignment=4",
+      "-O3"
+    ],
+    "section": ".k04",
+    "entry": "@clang_sp@4",
+    "native": false,
+    "code_object_bytes": 1476,
+    "va": 4521984
+  },
+  "msvc_sz": {
+    "flags": [
+      "/O1",
+      "/arch:SSE2",
+      "/fp:precise",
+      "/Gy-",
+      "/Zl",
+      "/GS-",
+      "/std:c11",
+      "/TC"
+    ],
+    "section": ".k05",
+    "entry": "@msvc_sz@4",
+    "native": false,
+    "code_object_bytes": 665,
+    "va": 4587520
+  },
+  "msvc_sp": {
+    "flags": [
+      "/O2",
+      "/arch:SSE2",
+      "/fp:precise",
+      "/Gy-",
+      "/Zl",
+      "/GS-",
+      "/std:c11",
+      "/TC"
+    ],
+    "section": ".k06",
+    "entry": "@msvc_sp@4",
+    "native": false,
+    "code_object_bytes": 756,
+    "va": 4653056
+  },
+  "esi_sz": {
+    "flags": [
+      "-std=gnu11",
+      "-march=i686",
+      "-msse2",
+      "-ffp-contract=off",
+      "-fwrapv",
+      "-fno-strict-aliasing",
+      "-ffreestanding",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables",
+      "-fno-stack-protector",
+      "-mfpmath=sse",
+      "-mpreferred-stack-boundary=2",
+      "-mincoming-stack-boundary=2",
+      "-DESI_INPUT",
+      "-fcall-saved-eax",
+      "-fcall-saved-ecx",
+      "-fcall-saved-edx",
+      "-fomit-frame-pointer",
+      "-mtune=znver4",
+      "-Oz"
+    ],
+    "section": ".k07",
+    "entry": "_esi_sz",
+    "native": true,
+    "code_object_bytes": 672,
+    "va": 4718592
+  },
+  "esi_sp": {
+    "flags": [
+      "-std=gnu11",
+      "-march=i686",
+      "-msse2",
+      "-ffp-contract=off",
+      "-fwrapv",
+      "-fno-strict-aliasing",
+      "-ffreestanding",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables",
+      "-fno-stack-protector",
+      "-mfpmath=sse",
+      "-mpreferred-stack-boundary=2",
+      "-mincoming-stack-boundary=2",
+      "-DESI_INPUT",
+      "-fcall-saved-eax",
+      "-fcall-saved-ecx",
+      "-fcall-saved-edx",
+      "-fomit-frame-pointer",
+      "-mtune=znver4",
+      "-O3"
+    ],
+    "section": ".k08",
+    "entry": "_esi_sp",
+    "native": true,
+    "code_object_bytes": 1312,
+    "va": 4784128
+  },
+  "fast": {
+    "section": ".hand",
+    "entry": "_fast",
+    "native": true,
+    "hand": "holdout",
+    "va": 4858579,
+    "code_object_bytes": 421,
+    "fixups": [
+      8,
+      32,
+      50,
+      66,
+      75,
+      87,
+      132,
+      304
+    ]
+  },
+  "nine": {
+    "section": ".hand",
+    "entry": "_nine",
+    "native": true,
+    "hand": "holdout",
+    "va": 4924115,
+    "code_object_bytes": 419,
+    "fixups": [
+      8,
+      30,
+      48,
+      64,
+      73,
+      85,
+      130,
+      302
+    ]
+  },
+  "sse": {
+    "section": ".hand",
+    "entry": "_sse",
+    "native": true,
+    "hand": "holdout",
+    "va": 4989651,
+    "code_object_bytes": 422,
+    "fixups": [
+      12,
+      36,
+      50,
+      67,
+      76,
+      86,
+      133,
+      305
+    ]
+  },
+  "balanced": {
+    "section": ".hand",
+    "entry": "_balanced",
+    "native": true,
+    "hand": "holdout",
+    "va": 5055187,
+    "code_object_bytes": 422,
+    "fixups": [
+      8,
+      30,
+      48,
+      64,
+      73,
+      85,
+      130,
+      302
+    ]
+  }
+}

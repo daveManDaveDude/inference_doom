@@ -1,0 +1,58 @@
+{
+  "fast": {
+    "file": "DOOM-fast.exe",
+    "sha256": "9ef0b735ec890ff79e20dacb468f4ee8661e6b9230e4d5688fc2cd80569ed1bf",
+    "size": 8699904,
+    "pickup_bytes": 421,
+    "padding": 1,
+    "machine_code_bytes": 15679,
+    "entry_rva": 17558,
+    "pickup_sha256": "5c53487cdfca503d188d16f566f7862f92db78319965ad266a8f01b3b7d0ab0f",
+    "base_relocations": 51239,
+    "pickup_relocations": 8,
+    "pickup_fixup_file_offset": 8593216,
+    "relative_sound_call": 318
+  },
+  "nine": {
+    "file": "DOOM-nine.exe",
+    "sha256": "d0293c2e92d8fbad032c209d97c74d8fe99fd7a22c80ee5bb308c7f3ad0588a0",
+    "size": 8699904,
+    "pickup_bytes": 419,
+    "padding": 3,
+    "machine_code_bytes": 15677,
+    "entry_rva": 17558,
+    "pickup_sha256": "0d52c1094f23d1bb6462673e2e6f91b634a75725957fe82373c525a21b831df7",
+    "base_relocations": 51239,
+    "pickup_relocations": 8,
+    "pickup_fixup_file_offset": 8593216,
+    "relative_sound_call": 316
+  },
+  "sse": {
+    "file": "DOOM-sse.exe",
+    "sha256": "ce9d5c931126c88009a0ec58d14c291a68109deb3c7e49a5cab08085d0d83679",
+    "size": 8699904,
+    "pickup_bytes": 422,
+    "padding": 0,
+    "machine_code_bytes": 15680,
+    "entry_rva": 17558,
+    "pickup_sha256": "6345cf42fa8354753c37b3ea9e9158737dba0340cc119f3e0f1f57e7ec3b178a",
+    "base_relocations": 51239,
+    "pickup_relocations": 8,
+    "pickup_fixup_file_offset": 8593216,
+    "relative_sound_call": 319
+  },
+  "balanced": {
+    "file": "DOOM-balanced.exe",
+    "sha256": "cb39958b23121cd04d579119ae01d288b060796b9a7df1aac9dcdc520250586b",
+    "size": 8699904,
+    "pickup_bytes": 422,
+    "padding": 0,
+    "machine_code_bytes": 15680,
+    "entry_rva": 17558,
+    "pickup_sha256": "06ed37af29be9f513894181cfc4cdc105d9cf78457398cd5052c286535660248",
+    "base_relocations": 51239,
+    "pickup_relocations": 8,
+    "pickup_fixup_file_offset": 8593216,
+    "relative_sound_call": 318
+  }
+}

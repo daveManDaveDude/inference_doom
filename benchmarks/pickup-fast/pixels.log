@@ -1,0 +1,104 @@
+astra 0 astra route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+astra route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+astra route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+astra 32014 state, audio and pixels matched
+gcc_sz 0 gcc_sz route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+gcc_sz route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+gcc_sz route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+gcc_sz 32014 state, audio and pixels matched
+gcc_sp 0 gcc_sp route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+gcc_sp route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+gcc_sp route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+gcc_sp 32014 state, audio and pixels matched
+clang_sz 0 clang_sz route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+clang_sz route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+clang_sz route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+clang_sz 32014 state, audio and pixels matched
+clang_sp 0 clang_sp route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+clang_sp route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+clang_sp route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+clang_sp 32014 state, audio and pixels matched
+msvc_sz 0 msvc_sz route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+msvc_sz route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+msvc_sz route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+msvc_sz 32014 state, audio and pixels matched
+msvc_sp 0 msvc_sp route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+msvc_sp route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+msvc_sp route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+msvc_sp 32014 state, audio and pixels matched
+esi_sz 0 esi_sz route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+esi_sz route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+esi_sz route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+esi_sz 32014 state, audio and pixels matched
+esi_sp 0 esi_sp route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+esi_sp route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+esi_sp route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+esi_sp 32014 state, audio and pixels matched
+fast 0 fast route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+fast route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+fast route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+fast 32014 state, audio and pixels matched
+nine 0 nine route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+nine route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+nine route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+nine 32014 state, audio and pixels matched
+sse 0 sse route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+sse route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+sse route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+sse 32014 state, audio and pixels matched
+aligned 0 aligned route 0, 1604 ticks, end E1M2 hp 37. Cumulative calls 82689, taken 2
+
+aligned route 1, 24650 ticks, end E1M8 hp 6. Cumulative calls 2889252, taken 127
+
+aligned route 2, 5760 ticks, end E1M4 hp 93. Cumulative calls 3495009, taken 157
+
+
+aligned 32014 state, audio and pixels matched

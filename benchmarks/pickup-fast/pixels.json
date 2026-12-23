@@ -1,0 +1,262 @@
+{
+  "astra": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "gcc_sz": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "gcc_sp": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "clang_sz": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "clang_sp": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "msvc_sz": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "msvc_sp": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "esi_sz": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "esi_sp": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "fast": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "nine": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "sse": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  },
+  "aligned": {
+    "e1m1": {
+      "ticks": 1604,
+      "state": "9dbce90955488bad07c817c399169ec60e0d3f9c288c1929baed9e660bab7ed8",
+      "sound": "c4e0758d53b394d0e568cf17fcea9ca8c273a7154ce958018f257b2d14b23e7e",
+      "frame": "4495db1e5c10e3891d628f27e1b8ffadae3559041597a37686018872813188f5"
+    },
+    "episode": {
+      "ticks": 24650,
+      "state": "900258c5753907b4534a51cf230142adbf7e92b5c753ff7d53d1a98378677539",
+      "sound": "dcb0469ef47cd642ea2afe8f63b38d062674d6c623d177585515e9f0d3c61afd",
+      "frame": "63ef96ba546002dad8dd5ad24992d61c5a241ac2ed536f5bcf0acbdbc904926b"
+    },
+    "secret": {
+      "ticks": 5760,
+      "state": "eb9db3e46bffe41efceecf5dff2d10c022e88003e7bad978ed19598da1fc49da",
+      "sound": "cd732ec83ab55ddb04fcdc09a0c7fd53ea47d19bfba138f200674f08ce7b3f65",
+      "frame": "b4144d762498d98b12641ab8e1da29306d3a61e9434ef04d7cfdb599dc80505c"
+    }
+  }
+}

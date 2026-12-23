@@ -1,0 +1,38 @@
+{
+  "fast": {
+    "instructions": 4774,
+    "code_bytes": 15679,
+    "branches": 1073,
+    "code_fixups": 564,
+    "pickup_instructions": 153,
+    "pickup_branches": 41,
+    "external_callers": 1
+  },
+  "nine": {
+    "instructions": 4773,
+    "code_bytes": 15677,
+    "branches": 1073,
+    "code_fixups": 564,
+    "pickup_instructions": 152,
+    "pickup_branches": 41,
+    "external_callers": 1
+  },
+  "sse": {
+    "instructions": 4777,
+    "code_bytes": 15680,
+    "branches": 1072,
+    "code_fixups": 564,
+    "pickup_instructions": 156,
+    "pickup_branches": 40,
+    "external_callers": 1
+  },
+  "balanced": {
+    "instructions": 4773,
+    "code_bytes": 15680,
+    "branches": 1074,
+    "code_fixups": 564,
+    "pickup_instructions": 152,
+    "pickup_branches": 42,
+    "external_callers": 1
+  }
+}

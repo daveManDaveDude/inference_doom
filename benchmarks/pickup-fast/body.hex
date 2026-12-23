@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Start z and kind loads early. Only the six modified GPRs need saving.
+f30f104608
+50 51 52 53 55 bd80015000
+f30f5c45e0 57 8b5e28
+0f2e054400a000 7725
+0f2e058800a000 721c
+# EDI ranges from -25 to -1. ECX is just beyond row 24, at the four
+# backpack quantities. Enter the second half to handle the odd row count.
+bfe7ffffff b9f4024000
+eb07
+66391cb9 7411 47
+66391cb9 740a 47 75f0
+# Return from a failed reach, lookup, health or armour test.
+5f 5d 5b 5a 59 58 c3
+# The table uses u16. Reject a nonzero high word of the u32 object kind.
+c1eb10 75f4
+# Load the amount, target and default sound slot.
+0fb644b902 0fb654b903 bb0802a000
+# MOV preserves the flags from the row 4 comparison.
+83ffeb 7736
+b9c8000000 7505
+83c304 eb1b
+83ffe9 7209
+d1e9 394d88 7dc8
+eb0d
+85d2 7409
+837d8c00 7f03
+895590
+03449588 39c8 0f4fc1 89449588 eb69
+# Armour and keys.
+83ffee 730d
+39458c 7da0
+89458c 895590 eb57
+83fff1 7305
+0945fc
+eb4d
+# The four powers have multipliers 1, 1, 0 and 2. Both nonzero
+# products fit AX and have nonzero low bytes. Make the map timer 1.
+83fff5 7312
+83c304 6669c03408 3c01 1400
+89441500 eb36
+# Separate backpack, weapons and ammo. A new weapon always succeeds.
+83ffff 7464
+83fffb 721a
+83c308 8d4f08 0fab4d94 720e
+894d4c 6a37 8f4574 85c0 7414
+eb0e
+85c0 743a
+8b4c95a0 3b4c95b0 7d30
+# Zero ECX tags one refill. A backpack retains its nonzero address.
+31c9 eb47
+# Bias the message base by 25 * 64. Set its timer, then load the sound.
+6bc740 054026a000 894554 6a58 8f4558 8b03

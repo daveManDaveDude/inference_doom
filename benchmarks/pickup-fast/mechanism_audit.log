@@ -1,0 +1,22 @@
+bench.exe verified PE layout, source bytes and addresses
+Body bytes, game bytes, reachable instructions, base fixups, instructions on distance miss
+astra 422 422 141 8 13
+gcc_sz 652 662 192 39 15
+gcc_sp 1252 1262 292 73 15
+clang_sz 622 632 180 38 15
+clang_sp 1476 1486 353 104 15
+msvc_sz 665 682 193 39 20
+msvc_sp 756 773 205 46 20
+esi_sz 672 672 194 39 10
+esi_sp 1302 1302 278 79 10
+fast 421 421 153 8 10
+eager_jump 422 422 142 9 13
+eager_return 422 422 143 9 13
+defer_jump 422 422 142 9 10
+defer_return 422 422 143 9 10
+nine 419 419 152 8 9
+store 421 421 151 8 9
+counted 420 420 153 8 9
+both 422 422 152 8 9
+fast_count 422 422 154 8 10
+First branch path agrees with native single stepping in all cases.

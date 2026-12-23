@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Diagnostic copies only. All control variants have the 376-byte original
+# suffix from 402301, with the sound CALL manually placed for their VA.
+# NOPs align Z. The long miss skips them. None is in a shipping game.
+@fast 4a22d3 08 20 32 42 4b 57 84 130
++xy.hex
++body.hex
+e8df0df6ff
++finish.hex
+@eager_jump 4b22d3 02 0e 26 3b 44 4d 6d 135 149
+60 bd80015000
+f20f1006 f20f100d4c015000 0f5cc1 0f59c0 0f28c8 0fc6c855 f30f58c1 0f2e057000a000
+7736 6690
++original-z
+e8c60df5ff
++original-finish
+@eager_return 4c22d3 02 0e 26 3b 44 4d 6d 135 149
+60 bd80015000
+f20f1006 f20f100d4c015000 0f5cc1 0f59c0 0f28c8 0fc6c855 f30f58c1 0f2e057000a000
+7602 61 c3
++original-z
+e8c60df4ff
++original-finish
+@defer_jump 4d22d3 08 20 28 3b 44 4d 6d 135 149
+f20f1006 f20f100d4c015000 0f5cc1 0f59c0 0f28c8 0fc6c855 f30f58c1 0f2e057000a000
+773d 60 bd80015000 6690
++original-z
+e8c60df3ff
++original-finish
+@defer_return 4e22d3 08 20 29 3b 44 4d 6d 135 149
++xy.hex
+60 bd80015000 90
++original-z
+e8c60df2ff
++original-finish
+
+# Separate collection experiment. Same core loop, different timer
+# store and item-count flag handling. Include both primary baselines.
+@nine 4e32d3 08 1e 30 40 49 55 82 12e
++xy-nine.hex
++body.hex
+e8e1fdf1ff
++finish.hex
+@store 4e42d3 08 1e 30 40 49 55 82 12e
++xy-nine.hex
++collect-front.hex
+83ffff 7466
+83fffb 721a
+83c308 8d4f08 0fab4d94 720e
+894d4c 6a37 8f4574 85c0 7414
+eb0e
+85c0 743c
+8b4c95a0 3b4c95b0 7d32
+31c9 eb49
+6bc740 054026a000 894554 c7455858000000 8b03
+e8dfedf1ff
+31c0 0fba662404 114504
++collect-end.hex
+e38d 42 83fa04 72cc eb85
+@counted 4e52d3 08 1e 30 40 49 55 82 12e
++xy-nine.hex
++collect-front.hex
++counted.hex
+e8e1ddf1ff
+f6462410 7403 ff4504 31c0
++collect-end.hex
+e38e 42 83fa04 72cc eb86
+@both 4e62d3 08 1e 30 40 49 55 82 12e
++xy-nine.hex
++collect-front.hex
+83ffff 7467
+83fffb 721a
+83c308 8d4f08 0fab4d94 720e
+894d4c 6a37 8f4574 85c0 7414
+eb0e
+85c0 743d
+8b4c95a0 3b4c95b0 7d33
+31c9 eb4a
+6bc740 054026a000 894554 c7455858000000 8b03
+e8dfcdf1ff
+f6462410 7403 ff4504 31c0
++collect-end.hex
+e38c 42 83fa04 72cc eb84
+@fast_count 4e72d3 08 20 32 42 4b 57 84 130
++xy.hex
++collect-front.hex
++counted.hex
+e8dfbdf1ff
+f6462410 7403 ff4504 31c0
++collect-end.hex
+e38e 42 83fa04 72cc eb86
