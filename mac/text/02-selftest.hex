@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @selftest
+# Independent check of the same 35-tic walk, pistol shot and picture as Windows.
+20008052 601200b9 600201b9 40008052 600601b9
+55000094 # >@new_game
+600a41b9 1f900171 e1080054 # >spawn
+602241b9 1fc80071 81080054 # >spawn
+608e41b9 1f180071 21080054 # >spawn
+609241b9 1f940071 c1070054 # >spawn
+609641b9 1f0c0071 61070054 # >spawn
+fc031f2a e2031f2a
+# :walk
+9f330071 20108052 21008052 0000811a 600200b9 e20f1ff8
+f4000094 # >@tick
+c0064091 d3000094 # >@mix
+e20741f8 c0064091 61278052 32000094 # >@checksum
+9c070011 9f8f0071 21feff54 # >walk
+604a41b9 1f8c0071 41050054 # >physics
+80398152 c0d0b872 5f00006b 81040054 # >audio
+600a41b9 1f900171 61040054 # >physics
+601a41b9 1f080071 01040054 # >physics
+602241b9 1fc40071 a1030054 # >physics
+604e41b9 8190a852 1f00016b 21030054 # >physics
+605241b9 41a49452 81aab872 1f00016b 81020054 # >physics
+605641b9 1f002071 21020054 # >physics
+640c0094 # >@render
+20434191 01809e52 2100a072 e2031f2a 0d000094 # >@checksum
+e0539652 e0a2bf72 5f00006b e0dfff54 # >@success
+e0008052 fefeff17 # >@finish
+# :spawn
+80008052 fcfeff17 # >@finish
+# :audio
+a0008052 fafeff17 # >@finish
+# :physics
+c0008052 f8feff17 # >@finish
+
+# @checksum
+# Rotate the accumulator left five places before folding each halfword.
+03244078 626cc24a 21040071 a1ffff54 # >@checksum
+c0035fd6

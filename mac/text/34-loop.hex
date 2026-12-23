@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @now
+# Raw uptime excludes sleep. All tick scheduling uses 64-bit nanoseconds.
+00018052 f02e40f9 00021fd6
+
+# @millis
+fe0f1ff8 fcffff97 # >@now
+01488852 e101a072 0008c19a fe0741f8 c0035fd6
+
+# @windowtest
+20008052 c06200b9 601a00b9 02000014 # >@start
+
+# @live
+fafcff97 # >@save_directory
+# @start
+f05a40f9 00023fd6 c02200f9 0ffdff97 # >@runtime
+2dfdff97 # >@application
+c00640f9 81a340f9 f05640f9 00023fd6 c0d600f9
+20008052 600201b9 40008052 600601b9 51ebff97 # >@new_game
+9df7ff97 # >@render
+b7fdff97 # >@present
+06fcff97 # >@queue_init
+4bfcff97 # >@music_init
+e1ffff97 # >@millis
+c00e02b9 dcffff97 # >@now
+01fb40f9 0000018b c02e00f9
+# :pump
+f05a40f9 00023fd6 c01e00f9 f3fdff97 # >@events
+601640b9 80080035 # >exit
+d2ffff97 # >@now
+c12e40f9 020001eb 8a010054 # >step
+# Doze for at most 4 ms, then pump any new events before the next deadline.
+e20302cb 017d8052 4008c19a 1f040071 00249f9a
+01f48152 1f0001eb 0030819a f02a40f9 00023fd6 31000014 # >drain
+# :step
+03ff40f9 5f0003eb 2190809a 03fb40f9 2100038b c12e00f9
+c06240b9 80000034 # >focus
+52ffff97 # >@test_input
+d8fdff97 # >@events
+15000014 # >play
+# :focus
+c00240f9 81eb40f9 f05640f9 00023fd6 a0030035 # >away
+c00640f9 816340f9 f05640f9 00023fd6 00030035 # >away
+c00640f9 815f40f9 f05640f9 00023fd6 60030034 # >exit
+c00640f9 816740f9 f05640f9 00023fd6 c0010034 # >away
+# :play
+70feff97 # >@input
+c8ebff97 # >@tick
+86feff97 # >@capture
+f7fbff97 # >@queue_tick
+5dfcff97 # >@music_tick
+5af7ff97 # >@render
+74fdff97 # >@present
+c06240b9 20010034 # >drain
+604a41b9 1f180171 42010054 # >exit
+05000014 # >drain
+# :away
+aefeff97 # >@blur
+00358c52 f02a40f9 00023fd6
+# :drain
+c01e40f9 f05e40f9 00023fd6 b8ffff17 # >pump
+# :exit
+92ffff97 # >@millis
+c01202b9 8ffeff97 # >@release
+7cfcff97 # >@audio_exit
+8effff97 # >@millis
+c01602b9 c01640f9 f06640f9 00023fd6
+c01e40f9 f05e40f9 00023fd6 c02240f9 f05e40f9 00023fd6
+c06240b9 80eaff35 # >@report
+dde9ff17 # >@success

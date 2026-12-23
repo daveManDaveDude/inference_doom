@@ -1,21 +1,28 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""End-to-end checks of the same PE that runs interactively on Windows."""
+"""Run the platform's native executable against the Windows reference hashes."""
 import argparse
 import hashlib
 from itertools import groupby
 from pathlib import Path
 import struct
 import subprocess
+import sys
 import tempfile
 from time import perf_counter
 
-from .image import check_image, require
+from . import compat
+from .image import require
 from .protocol import fields as FIELDS
 from .play import (BUILD, EXE, STATE, CAPTURE, LOG, SAMPLE, W, H, BACK, FORWARD,
                    RIGHT, LEFT, STRAFE_L, STRAFE_R, ENTER, ESC, SAVE, LOAD, PAUSE, MAPKEY, FIRE, RUN,
                    RESTART, MUTE, ARSENAL, W1, W2, W3, W4, W5, NIGHTMARE, MONSTER,
                    RESPAWN, hold, play, route,
                    save_frame)
+
+if sys.platform == 'darwin':
+    from .mac import check_image
+else:
+    from .image import check_image
 
 
 # SHA-256 of all state records, all mixed PCM blocks and all BGRA frames,
@@ -233,8 +240,26 @@ def window_check():
         metrics = struct.unpack('<11If2I',(Path(tmp)/'window.bin').read_bytes())
     commands = hold(70,FORWARD)
     commands[12] = (FORWARD|FIRE,0)
+    if sys.platform == 'darwin':
+        # The private AppKit drag moves 32 points to the right.
+        commands[13] = (FORWARD|FIRE,-96)
     s = play(commands)[-1]
     require(metrics[10:] == (s.tic,s.y,s.bullets,s.angle), 'Window input differed from replay')
+    if sys.platform == 'darwin':
+        elapsed = (metrics[4] - metrics[3]) & 0xffffffff
+        require(metrics[9] == H, 'Core Graphics image had the wrong height')
+        require(1900 <= elapsed < 5000, f'Unexpected 70-tic duration of {elapsed} ms')
+        if metrics[6] == 0:
+            require(metrics[8] == 0 and metrics[0] > 2 and 0 < metrics[1] <= 70,
+                    'Audio Queue opened but did not deliver PCM')
+        # Hangar's first two seconds have 51 messages plus 16 channel
+        # volume settings and 32 all-notes-off / all-sound-off messages.
+        if metrics[7] == 0 or metrics[2]:
+            require(metrics[7] == 0 and metrics[2] == 99, 'Music playback differed')
+        print(f'AppKit input and presentation matched, 70 ticks in {elapsed} ms. '
+              f'Audio Queue, DLS and enqueue results {metrics[6:9]}, '
+              f'{metrics[1]} PCM blocks consumed, {metrics[2]} MIDI messages')
+        return
     require(metrics[9] == H, 'GDI did not present 200 scanlines')
     print(f'Window input and presentation matched, 70 ticks in {metrics[4]-metrics[3]} ms. '
           f'waveOutOpen, midiOutOpen and waveOutWrite results {metrics[6:9]}')
@@ -297,6 +322,8 @@ def main():
     controls_check()
     weapons_check()
     nightmare_check()
+    compat.pictures()
+    compat.saves()
     if opts.window:
         window_check()
 

@@ -7,6 +7,9 @@ experiments/
 
 # Built games, captures, test output and saves
 build/
+*.app/
+/DOOM
+.DS_Store
 *.[eE][xX][eE]
 __pycache__/
 *.pyc

@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @intermission
+fe0f1ff8 60e641b9 1f080071 e00e0054 # >ending
+1f100071 000e0054 # >credits
+801248b9 e1031f2a e2031f2a 12ffff97 # >@blit
+# Ten looping three-frame animations, 11 tics apart.
+03c30391 84422191 45018052 660242b9
+# :anim
+61004039 62044039 60084039 0000060b 67018052 0008c71a 67008052
+0808c71a 0081071b 807860b8 03ffff97 # >@blit
+63100091 84300091 a5040071 41feff54 # >anim
+60e641b9 1f0c0071 60060054 # >destination
+600241b9 02018052 82000094 # >@title
+801648b9 410e8052 02038052 f5feff97 # >@blit
+
+# Kills, items and secrets as integer percentages.
+63020691 84622091 02078052 66008052
+# :stat
+804440b8 41068052 eefeff97 # >@blit
+802648b9 411f8052 ebfeff97 # >@blit
+650c40b9 604440b8 870c8052 007c071b 45000034 # >print
+0008c51a
+# :print
+211f8052 2affff97 # >@stat
+425c0011 c6040071 01feff54 # >stat
+802a48b9 01028052 22128052 dcfeff97 # >@blit
+802e48b9 01168052 d9feff97 # >@blit
+604a41b9 61048052 0008c11a 01128052 63000094 # >@clock
+600241b9 87022491 e07860b8 01268052 5e000094 # >@clock
+0514a052 05088772 c1098052 a2168052 22000014 # >prompt
+
+# :destination
+03630491 644641b9 25018052
+# :pin
+61144038 62144038 64000036 # >skip
+803648b9 c2feff97 # >@blit
+# :skip
+847c0153 a5040071 21ffff54 # >pin
+64ee41b9 87040051 03630491 6304078b 61004039 62044039 803a48b9
+b7feff97 # >@blit
+9f200071 82098052 87008052 42a0871a a10d8052 803e48b9 b0feff97 # >@blit
+e003042a 42400011 36000094 # >@title
+0514a052 05108772 c10a8052 e2168052
+# :prompt
+fe0741f8 d4feff17 # >@text
+# :credits
+804248b9 e1031f2a e2031f2a fe0741f8 a2feff17 # >@blit
+
+# :ending
+# Tile FLOOR4_8, then reveal one character every three tics.
+848249b9 a402048b e60319aa e2031f2a
+# :row
+43140012 8318038b 600440ad 620c41ad a0008052
+# :repeat
+c00481ac c20c81ac 00040071 a1ffff54 # >repeat
+42040011 5f200371 a3feff54 # >row
+850e4091 a5001091 41018052 42018052 630242b9 63280051
+# :letter
+630c0071 2b020054 # >done
+a0144038 e0010034 # >done
+1f280071 00010054 # >newline
+87021091 e07860b8 00010034 # >space
+82feff97 # >@blit
+a76a60b8 2100070b f4ffff17 # >letter
+# :newline
+41018052 422c0011 f1ffff17 # >letter
+# :space
+21100011 efffff17 # >letter
+# :done
+fe0741f8 c0035fd6
+
+# @title
+# Centre the map title using the actual patch width.
+87322391 e07860b8 a76a60b8 01148052 2104474b 72feff17 # >@blit
+
+# @clock
+# w0 total seconds, w1 right edge. Keep seconds in w4 over the leading zero.
+fe0f1ff8 87078052 0308c71a 6480071b e003032a 21780051 b2feff97 # >@stat
+803248b9 69feff97 # >@blit
+9f280071 a2000054 # >seconds
+808246b9 21200011 64feff97 # >@blit
+21200051
+# :seconds
+e003042a 21780011 fe0741f8 a6feff17 # >@stat

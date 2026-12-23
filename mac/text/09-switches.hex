@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @activate
+# x3 is a live linedef. Preserve the caller's current actor and hit cursor.
+e57bbea9 e31b01a9 603840b9 a0010034 # >unlocked
+617e41b9 3f00006a 41010054 # >unlocked
+007c0153 0114a052 01008572 2118000b 61d601b9 010b8052 61da01b9
+801a42b9 30000014 # >noise
+# :unlocked
+602c40b9 e0050034 # >done
+1f2c0071 20030054 # >exit
+1fcc0071 e0020054 # >exit
+653c40b9 37000094 # >@actions
+602c40b9 01430191
+# :repeatable
+22144038 1f00026b 80040054 # >done
+a2ffff35 # >repeatable
+01f80051 3f040071 c9000054 # >button
+1f180171 80000054 # >button
+7f2c00b9 7f3400b9 05000014 # >switch
+# :button
+614440b9 21030035 # >done
+61048052 614400b9
+# :switch
+19000094 # >@toggle
+15000014 # >done
+# :exit
+22008052 62e601b9 21038052 61ea01b9 610241b9 21040051
+4220c11a 634641b9 6300022a 634601b9 21080011 3f280071 82008052 4100811a
+1fcc0071 22018052 4100811a 61ee01b9 801e42b9
+# :noise
+5bfcff97 # >@sound
+# :done
+e31b41a9 e57bc2a8 c0035fd6
+
+# @toggle
+672040b9 a702078b e81840b9 e8000034 # >done
+e96868b8 ea1c40b9 ea6828b8 e91c00b9 802242b9 4efcff17 # >@sound
+# :done
+c0035fd6
+
+# @actions
+# w5 names a terminated array of (sector, motion, target, rate, replacement).
+65090034 # >empty
+e57bbfa9 e31bbfa9 a502058b
+# :action
+a20040b9 82080034 # >done
+a602028b a10440b9 3f1c0071 20050054 # >teleport
+3f180071 60040054 # >dark
+c02440b9 20010034 # >start
+3f080071 01070054 # >next
+1f080071 c1060054 # >next
+c02840b9 c70040b9 1f00076b 41060054 # >next
+# :start
+c12400b9 a00440f9 c01400f9 df3000b9
+3f0c0071 e0010054 # >closing
+63010054 # >opening
+c00040b9 c03400b9 a21040b9 a2000034 # >floor
+a202028b 400840b9 c00800b9 df1400b9
+# :floor
+802642b9 20000014 # >noise
+# :opening
+c03400b9 802a42b9 1d000014 # >noise
+# :closing
+c00440b9 c03400b9 802e42b9 19000014 # >noise
+# :dark
+60048052 c01000b9 c01c00b9 16000014 # >next
+# :teleport
+625a01b9 c00040b9 0000221e 606201bd 814240bd 0028211e 605e01bd
+a00440f9 61320591 200000f9 a01040b9 605601b9 e3fbff97 # >@camera
+7f6601b9 7f6a01b9 7f6e01b9 40028052 60fe01b9 60a201b9 803242b9
+# :noise
+06fcff97 # >@sound
+# :next
+a5500091 bcffff17 # >action
+# :done
+e31bc1a8 e57bc1a8
+# :empty
+c0035fd6

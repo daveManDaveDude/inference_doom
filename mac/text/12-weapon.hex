@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @weapon
+# Resolve simultaneous slots in numeric order, with fists and saw sharing 1.
+fe0f1ff8 7fc201b9 7fba01b9 600640b9 621641b9 631a41b9
+40016036 # >slots
+c2003036 # >fist
+7f180071 80000054 # >fist
+c1008052 61ce01b9 04000014 # >slots
+# :fist
+62000836 # >slots
+21008052 61ce01b9
+# :slots
+07400b53 e700020a e70c1e12 87000034 # >check
+e110c05a 21100052 61ce01b9
+# :check
+61c641b9 3f000071 4c050054 # >sequence
+61ce41b9 e1010034 # >raise
+7f00016b 80010054 # >same
+60d241b9 00200011 60d201b9 1f800171 6b0b0054 # >idle
+e303012a 631a01b9 7f180071 61000054 # >same
+805e42b9 05faff97 # >@sound
+# :same
+7fce01b9
+# :raise
+60d241b9 1f000071 8d000054 # >ready
+00200051 60d201b9 4e000014 # >idle
+# :ready
+600240b9 60093836 # >stop
+7f140071 61000054 # >ammo
+600640b9 e0083836 # >stop
+# :ammo
+812e41b9 a102018b 217863b8 81000034 # >start
+a06a61b8 1f000071 6d050054 # >empty
+# :start
+813641b9 a102018b 217863b8 a06a61b8 60c601b9 7fb601b9
+# :sequence
+863641b9 a602068b c67863b8 a602068b 61b641b9 c70c018b
+e0044129 60be01b9 61c201b9 3f000071 e0079f1a 60ba01b9
+61b641b9 c00440b9 3f00006b c1010054 # >next
+822e41b9 a202028b 427863b8 82000034 # >fire
+a06a62b8 00040051 a06a22b8
+# :fire
+e0018052 60fa01b9 60ca41b9 00040011 60ca01b9 da000094 # >@fire
+# :next
+60b641b9 00040011 60b601b9 60c641b9 00040051 60c601b9 21000014 # >done
+
+# :empty
+# Prefer the chaingun, shotgun, pistol, saw and finally fists.
+a2002036 # >shotgun
+602241b9 60000034 # >shotgun
+80008052 10000014 # >switch
+# :shotgun
+a2001836 # >pistol
+602641b9 60000034 # >pistol
+60008052 0b000014 # >switch
+# :pistol
+a2001036 # >saw
+602241b9 60000034 # >saw
+40008052 06000014 # >switch
+# :saw
+62003036 # >unarmed
+c0008052 03000014 # >switch
+# :unarmed
+62000836 # >stop
+20008052
+# :switch
+60ce01b9
+# :stop
+7fca01b9
+# :idle
+803241b9 a002008b 007863b8 60be01b9 7f180071 a1000054 # >done
+604a41b9 60001036 # >done
+806e41b9 60be01b9
+# :done
+fe0741f8 c0035fd6

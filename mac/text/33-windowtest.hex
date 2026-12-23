@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @test_input
+# Queue private NSEvents on this process's own hidden window. Hold W from
+# tic zero. Click at x=1, drag to x=33, then let go on the next tic.
+604a41b9 00010034 # >walk
+1f300071 60030054 # >fire
+1f340071 60030054 # >drag
+1f380071 60030054 # >lift
+c0035fd6
+# :walk
+fd7bbfa9 fd030091 02831591 94fdff97 # >@string
+e60300aa e70300aa 42018052 e3031faa c4d640f9 e5031faa
+e003679e e103679e e203679e 801b42f9
+# The final BOOL and unsigned short use the compact Darwin stack ABI.
+a101a052 e10f1ff8 81b340f9 f05640f9 00023fd6 ff430091
+19000014 # >post
+# :fire
+22008052 04000014 # >click
+# :drag
+c2008052 02000014 # >click
+# :lift
+42008052
+# :click
+fd7bbfa9 fd030091 801b42f9 81af40f9 e3031faa c4d640f9 e5031faa
+26008052 27008052 5f180071 28048052 29008052 0801891a 0001621e 01106e1e e203679e 03102e1e f05640f9 00023fd6
+# :post
+e20300aa c00240f9 81b740f9 e3031f2a f05640f9 00023fd6 fd7bc1a8 c0035fd6
+
+# @report
+# Same 56-byte window.bin record as Windows. First fields count calls
+# to the queue and consumed PCM blocks, then successful MIDI messages.
+c03a41b9 c00202b9 c03241b9 c00602b9
+604a41b9 c02a02b9 605241b9 c02e02b9 602241b9 c03202b9 605641b9 c03602b9
+80064091 00001991 21e08052 02308052 e20300f9 f00a40f9 00023fd6
+a04efd37 # >@invalid
+c00a04b9 c1020891 02078052 78eaff97 # >@write_bytes
+1fe00071 e14dfd54 # >@invalid
+c00a44b9 f00e40f9 00023fd6 6deaff17 # >@success
+
+# @test_midi
+# During the window test, send Note On with zero velocity (MIDI note off).
+# All program and controller messages still pass through the system synth.
+250c1c12 bf400271 e303831a fe0f1ff8 00023fd6 fe0741f8 a0000035 # >error
+c10a42b9 21040011 c10a02b9 c0035fd6
+# :error
+c01e02b9 c0035fd6

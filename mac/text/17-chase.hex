@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @octant
+# Eight dot products at intervals of 1024 fine angles. Ties keep the first.
+829640bd e0031f2a e7031f2a e8031baa
+# :direction
+030160bd 040140bd 0308231e 2408241e 6328241e 6020221e e0c0801a 62cc221e
+08054091 e7040011 ff200071 a3feff54 # >direction
+c0035fd6
+
+# @relative
+604e41bd 615241bd a20c402d 0038221e 2138231e 0208201e 2308211e
+4228231e 42c0211e 625603bd c0035fd6
+
+# @face
+fe0f1ff8 f4ffff97 # >@relative
+e2ffff97 # >@octant
+00541653 a00c00b9 fe0741f8 c0035fd6
+
+# @see
+a00040f9 608201f9 604e41bd 615241bd 626241bd 833640bd 4228231e
+a30840bd 843e40bd 6328241e 47f8ff17 # >@sight
+
+# @look
+fe0f1ff8 e2ffff97 # >@relative
+837e40bd 4020231e 4c030054 # >done
+835240bd 4020231e ed010054 # >sight
+60fa41b9 1f000071 6d000054 # >front
+a02440b9 40014036 # >sight
+# :front
+a10c40b9 670b018b e20060bd e30040bd 0008221e 2108231e 0028211e 0820201e
+24010054 # >done
+# :sight
+dfffff97 # >@see
+e0000034 # >done
+20008052 a03400b9 c00440b9 ccfcff97 # >@state
+c02440b9 60f6ff97 # >@sound
+# :done
+fe0741f8 c0035fd6
+
+# @chase
+# x5 actor, x6 Info. Attack only with clear sight, otherwise try walking.
+fe0f1ff8 c2ffff97 # >@relative
+d3ffff97 # >@see
+605a03b9 a13840b9 3f000071 8d000054 # >ready
+21040051 a13800b9 27000014 # >walk
+# :ready
+c0040034 # >walk
+c00c40b9 60010034 # >ranged
+605643bd 814e40bd 0020211e ec000054 # >ranged
+bdffff97 # >@face
+c00c40b9 b4fcff97 # >@state
+40008052 a03800b9 47000014 # >done
+# :ranged
+c01040b9 00030034 # >walk
+605643bd 817640bd 0020211e 8c020054 # >walk
+81ae40bd 0008211e 0100381e 21f80111 421d8052 3f00026b 21d0821a
+95fcff97 # >@random
+1f00016b 43010054 # >walk
+a7ffff97 # >@face
+c01040b9 9efcff97 # >@state
+600641b9 1f200071 20060054 # >done
+80008052 a03800b9 2e000014 # >done
+# :walk
+a03c40b9 1f000071 8c000054 # >continue
+9bffff97 # >@face
+60008052 a03c00b9
+# :continue
+a03c40b9 00040051 a03c00b9 a00040f9 609601f9 a02c40b9 603203b9
+a00840b9 603a03b9 a00015cb 603603b9
+a10c40b9 670b018b c01c40bd e20060bd e30040bd 0108231e 0008221e
+a20c402d 0028221e 2128231e 602203bd 612603bd
+0ef8ff97 # >@can_move
+a0000034 # >turn
+a01000b9 609241f9 a00000f9 0b000014 # >done
+# :turn
+66fcff97 # >@random
+00040012 00541653 00001851 a10c40b9 0000010b 00300012 a00c00b9 80008052 a03c00b9
+# :done
+fe0741f8 c0035fd6
+
+# @attack
+fe0f1ff8 6effff97 # >@face
+74ffff97 # >@see
+20080034 # >done
+a32840b9 7f240071 c0030054 # >bullets
+7ff02e71 80030054 # >bullets
+605643bd 815240bd 0020211e 4c020054 # >missile
+803a42b9 f0f5ff97 # >@sound
+7fec2e71 c0000054 # >baron
+7fe42e71 e0000054 # >imp
+41018052 82008052 06000014 # >hurt
+# :baron
+01018052 42018052 03000014 # >hurt
+# :imp
+01018052 62008052
+# :hurt
+46fcff97 # >@roll
+c8faff97 # >@damage_player
+27000014 # >done
+# :missile
+7fe82e71 a0040054 # >done
+7fe80071 60040054 # >done
+fe0741f8 83fdff17 # >@fireball
+# :bullets
+7f240071 64008052 21008052 8400811a 803e42b9 814242b9 0000811a
+d3f5ff97 # >@sound
+# :shoot
+2efcff97 # >@random
+e103002a 2cfcff97 # >@random
+2100004b 2000221e 819e40bd 0008211e 615643bd 0008211e
+60aa41b9 1f000071 6d000054 # >solid
+811240bd 0008211e
+# :solid
+0008201e 816a40bd 0020211e ac000054 # >miss
+a1008052 62008052 21fcff97 # >@roll
+a3faff97 # >@damage_player
+# :miss
+84040071 21fdff54 # >shoot
+# :done
+fe0741f8 c0035fd6

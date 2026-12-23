@@ -3,8 +3,9 @@
 import hashlib
 import struct
 
-from .play import EXE, ROOT
+from .play import BUILD, ROOT
 
+EXE = BUILD / 'DOOM.exe'
 NATIVE = ROOT / 'native'
 CODE_SHA256 = '994ec46d88082e87917ba281835685e6aae5cd5dfb1aa9b4c5896bd2693997cd'
 EXE_SHA256 = 'f684f4fa2395ab91c9c21b44fd5c83ed432989384a99ba21ad3dbf0108a8d56c'

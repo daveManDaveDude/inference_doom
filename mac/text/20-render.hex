@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @render
+# Composite the view, HUD and overlays into the same indexed frame.
+fe0f1ff8 60e641b9 00050035 # >inter
+60de41b9 00010035 # >map
+bffeff97 # >@world
+4e000094 # >@sprites
+600a41b9 1f000071 4d010054 # >status
+a5010094 # >@gun
+08000014 # >status
+# :map
+e6020094 # >@automap
+600241b9 87022591 e57860b8 41008052 a2138052 07010094 # >@text
+# :status
+31010094 # >@status
+60da41b9 1f000071 ad000054 # >dead
+65d641b9 41008052 42008052 ff000094 # >@text
+# :dead
+600a41b9 1f000071 cc000054 # >pause
+0514a052 05008772 410a8052 820a8052 f7000094 # >@text
+# :pause
+603e40b9 e0000034 # >menu
+800248b9 c10f8052 02058052 c4000094 # >@blit
+02000014 # >menu
+# :inter
+a7010094 # >@intermission
+# :menu
+602e40b9 40000034 # >convert
+61020094 # >@menu
+
+# :convert
+# PLAYPAL variants for damage, pickup flash and radiation suit.
+83b249b9 a302038b 60e641b9 00030035 # >colors
+602e40b9 c0020035 # >colors
+609e41b9 1f000071 cd000054 # >bonus
+001c0011 007c0353 00040011 6328008b 0e000014 # >colors
+# :bonus
+60a241b9 1f000071 ad000054 # >suit
+007c0253 00240011 6328008b 07000014 # >colors
+# :suit
+60a641b9 1f000271 4c000054 # >green
+60001836 # >colors
+# :green
+630c4091 63001091
+# :colors
+24434191 01409f52 e2031f2a
+# :pixel
+206b6238 607860b8 807822b8 42040011 5f00016b 63ffff54 # >pixel
+fe0741f8 c0035fd6

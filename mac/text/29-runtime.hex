@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @save_directory
+# Resolve live saves in ~/Library/Application Support/Inference DOOM.
+# If this fails, leave F6 in session-only mode and never write in the bundle.
+fd7bbfa9 fd030091 20008052 c00204b9
+00031091 f02240f9 00023fd6 000200b4 # >done
+f01e40f9 00023fd6 a0010035 # >done
+00431091 f01e40f9 00023fd6 20010035 # >done
+00c31091 01388052 f02640f9 00023fd6
+00c31091 f01e40f9 00023fd6 c00204b9
+# :done
+fd7bc1a8 c0035fd6
+
+# @runtime
+# x28 holds selectors, then class objects at +0x400. An empty name ends each list.
+fc064091 fe0f1ff8 00031891 81031091 e24e40f9 05000094 # >@names
+fe0741f8 00031c91 e1031caa e25240f9
+# @names
+e27bbea9 e00701a9 40003fd6 e30300aa e00741a9 e27bc2a8 238400f8
+# :end
+03144038 e3ffff35 # >end
+03004039 c3feff35 # >@names
+c0035fd6
+
+# @string
+# x2 is a UTF-8 C string. Return an autoreleased NSString.
+800b42f9 813f40f9 f05640f9 00021fd6
+
+# @toggle_fullscreen
+c00640f9 818740f9 e2031faa f05640f9 00021fd6
+
+# @application
+fd7bbfa9 fd030091 800342f9 810340f9 f05640f9 00023fd6 c00200f9
+# Use an accessory app for the hidden test. Do not bring it to the front.
+c26240b9 810740f9 f05640f9 00023fd6
+c06240b9 40000035 # >finish
+f6010094 # >@menubar
+# :finish
+c00240f9 810b40f9 f05640f9 00023fd6
+02031191 e4ffff97 # >@string
+c01200f9 f06240f9 00023fd6 c01600f9
+# Choose a 3x or 2x window according to the visible screen height.
+802342f9 81ef40f9 f05640f9 00023fd6 81f340f9 f05640f9 00023fd6
+01f340fd 6020611e 01630691 22400091 21c0829a c1b600f9
+800742f9 811340f9 f05640f9 00023fd6
+c1b640f9 e003679e e103679e 220c406d e2018052 43008052 e4031f2a
+811740f9 f05640f9 00023fd6 200c00b4 # >fail
+c00600f9 e2031f2a 811b40f9 f05640f9 00023fd6
+c00640f9 e2031f2a 81c340f9 f05640f9 00023fd6
+c00640f9 02108052 818b40f9 f05640f9 00023fd6
+c00640f9 00eb40fd 01ef40fd 818f40f9 f05640f9 00023fd6
+02c31191 adffff97 # >@string
+e20300aa c00640f9 812340f9 f05640f9 00023fd6
+c00640f9 811f40f9 f05640f9 00023fd6
+c00640f9 812b40f9 f05640f9 00023fd6 c00a00f9
+22008052 812f40f9 f05640f9 00023fd6
+c00a40f9 813340f9 f05640f9 00023fd6 c0ba00f9
+801742f9 819340f9 f05640f9 00023fd6 819b40f9 f05640f9 00023fd6
+e20300aa c0ba40f9 819740f9 f05640f9 00023fd6
+# A separate sublayer holds the 4:3 image. Both filters use nearest-neighbour.
+800f42f9 813340f9 f05640f9 00023fd6 400400b4 # >fail
+c00e00f9 e20300aa c0ba40f9 814340f9 f05640f9 00023fd6
+02831191 7dffff97 # >@string
+e20300aa c2be00f9 c00e40f9 813b40f9 f05640f9 00023fd6
+c2be40f9 c00e40f9 81ab40f9 f05640f9 00023fd6
+c06240b9 60010035 # >done
+c00640f9 e2031faa 812740f9 f05640f9 00023fd6
+c00240f9 22008052 810f40f9 f05640f9 00023fd6
+# :done
+fd7bc1a8 c0035fd6
+# :fail
+60008052 8becff17 # >@finish

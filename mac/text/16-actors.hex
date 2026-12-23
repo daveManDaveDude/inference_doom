@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @think
+# x5 stays on the same actor even when an action allocates another slot.
+fe0f1ff8 65824191
+# :thing
+671242b9 a702078b bf0007eb 820a0054 # >done
+a31840b9 030a0034 # >next
+a72440b9 67003036 # >ground
+3bffff97 # >@projectile
+0c000014 # >animate
+# :ground
+a01440b9 40000035 # >floor
+27013836 # >animate
+# :floor
+a01040b9 a06a60b8 0000221e a00800bd 87001836 # >animate
+6afcff97 # >@pickup
+a01840b9 20080034 # >next
+# :animate
+a01c40b9 6004f837 # >resting
+00040071 a01c00b9 8c070054 # >next
+a31840b9 a302038b 600c40b9 80000035 # >enter
+bf1800b9 bf2400b9 35000014 # >next
+# :enter
+acfdff97 # >@state
+a302008b 600840b9 20060034 # >next
+a61440b9 a602068b
+1f040071 a0020054 # >look
+1f080071 a0020054 # >chase
+1f0c0071 a0020054 # >face
+1f200071 a9020054 # >attack
+1f240071 a0020054 # >boom
+1f280071 00030054 # >boss
+1f300071 60020054 # >scream
+1f340071 e1030054 # >next
+c02840b9 10000014 # >noise
+# :resting
+a72440b9 67034836 # >next
+1e000094 # >@nightmare_respawn
+19000014 # >next
+# :look
+a9000094 # >@look
+17000014 # >next
+# :chase
+c7000094 # >@chase
+15000014 # >next
+# :face
+93000094 # >@face
+13000014 # >next
+# :attack
+22010094 # >@attack
+11000014 # >next
+# :boom
+83ffff97 # >@radius
+0f000014 # >next
+# :scream
+c02c40b9
+# :noise
+1bf7ff97 # >@sound
+0c000014 # >next
+# :boss
+600241b9 1f200071 21010054 # >next
+60f241b9 00040071 60f201b9 a1000054 # >next
+e50f1ff8 651e42b9 c4faff97 # >@actions
+e50741f8
+# :next
+a5500191 aaffff17 # >thing
+# :done
+fe0741f8 c0035fd6
+
+# @nightmare_respawn
+# Check the original spawn site against the player, moving ceilings and all solids.
+fe0f1ff8 a05040b9 1f000071 8d000054 # >chance
+00040071 a05000b9 4c080054 # >done
+# :chance
+604a41b9 1f100072 e1070054 # >done
+5cfdff97 # >@random
+1f100071 88070054 # >done
+67824191 a40007cb 672242b9 a702078b 8400078b 831040b9 a302038b
+60044029 2100004b 3fe00071 2b060054 # >done
+861c402d 604e41bd 615241bd c038201e e138211e 822c40bd 832640bd 4228231e
+2a000094 # >@overlap
+e4040054 # >done
+66824191 671242b9 a702078b
+# :test
+df0007eb a2010054 # >spawn
+c02440b9 20010036 # >skip
+c004402d c038201e e138211e 822c40bd c32c40bd 4228231e
+1b000094 # >@overlap
+04030054 # >done
+# :skip
+c6500191 f3ffff17 # >test
+# :spawn
+1d000094 # >@mist
+800440ad 820c41ad a00400ad a20c01ad 8010c03d a010803d 805040b9 a05000b9
+600040b9 0000221e a00800bd 40028052 a03800b9 0f000094 # >@mist
+a02840b9 1fec2e71 81000054 # >done
+60f241b9 00040011 60f201b9
+# :done
+fe0741f8 c0035fd6
+
+# @overlap
+0008201e 2108211e 0028211e 4208221e 0020221e c0035fd6
+
+# @mist
+fe0f1ff8 2ffdff97 # >@allocate
+660100b4 # >done
+a70040f9 c70000f9 a70840b9 c70800b9 a71040b9 c71000b9 806a41b9
+20fdff97 # >@effect
+803242b9 aef6ff97 # >@sound
+# :done
+fe0741f8 c0035fd6

@@ -1,4 +1,4 @@
-# Inference DOOM v2.0.0 credits and licences
+# Inference DOOM credits and licences
 
 Inference DOOM is an independent project by daveManDaveDude, developed with OpenAI Codex. It is unaffiliated with id Software, ZeniMax Media, the Chocolate Doom team and the Freedoom project. Game names and trademarks belong to their respective owners.
 
@@ -7,6 +7,10 @@ Inference DOOM is an independent project by daveManDaveDude, developed with Open
 You may redistribute and modify the program under the GNU General Public License as published by the Free Software Foundation, version 2 or, at your option, any later version (`GPL-2.0-or-later`). This covers the annotated hexadecimal source, Python tools, checks, input recordings and adapted source tables in this release. See [COPYING.md](COPYING.md) for the full licence.
 
 The program is distributed in the hope that it will be useful, but **without any warranty**, including the implied warranties of merchantability or fitness for a particular purpose. Keep the copyright, licence and warranty notices with copies. If you distribute modified versions, identify your changes and their dates. See sections 1–3 of the licence for the distribution and corresponding source requirements.
+
+### Apple Silicon port on 22 December 2026, released as v2.1.0 on 23 December 2026
+
+The [Mac port](mac/README.md) adapts the Inference DOOM engine to AArch64 with new machine-code routines, Mach-O file parts, a native macOS window, input and audio, a Python file writer, Finder packaging and cross-platform checks. It uses the same converted shareware data and source tables. The Windows instruction and PE files are unchanged.
 
 ### Changes for v2.0.0 on 22 December 2026
 
@@ -38,7 +42,7 @@ The rewrite used the original gameplay rules as a reference for new x86 routines
 
 The player supplies `DOOM1.WAD` from DOOM shareware v1.9 separately. [Debian's copyright record](https://sources.debian.org/src/doom-wad-shareware/1.9.fixed-2/debian/copyright/) credits the shareware WAD to © 1994 Id Software. It reproduces the Limited Use Software License Agreement and John Carmack's October 1999 clarification allowing redistribution of the shareware WAD.
 
-The GPL for the program does not cover the WAD. The local build converts and embeds maps, artwork, the application icon, music and sounds in `DOOM.exe`. Permission to pass on the WAD alone does not establish permission to distribute that repackaged content. **Use the source archive for sharing.** Check the applicable terms and obtain any necessary permissions before distributing a build or extracted assets.
+The GPL for the program does not cover the WAD. The local builds convert and embed maps, artwork, music and sounds in the Windows and Mac executables. The Windows EXE and Mac app also contain an icon from the WAD. Permission to pass on the WAD alone does not establish permission to distribute that repackaged content. **Use the source archive for sharing.** Check the applicable terms and obtain any necessary permissions before distributing a build or extracted assets.
 
 The expected WAD is 4,196,020 bytes. Its SHA-256 is `1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771`.
 
@@ -61,6 +65,6 @@ The game displays the original `CREDIT` graphic at the end of the episode. It cr
 
 On 22 December 2026 we removed the DOOM shareware WAD, both Freedoom 0.13.0 WADs, seven test executables and Python bytecode caches from the history of `main`, `v1.0.0` and `v2.0.0`. This changed Git identifiers while preserving the source, credits and licence files in both releases. The history warnings in those original release documents describe the repository before the cleanup. Copies made earlier may still contain game files.
 
-To export the v2 source, run `git archive --format=zip --prefix=inference-doom-v2.0.0/ --output=inference-doom-v2.0.0-source.zip v2.0.0` in a fresh checkout. Supply game data separately as described [above](#doom-shareware-data).
+To export the Mac and Windows source, run `git archive --format=zip --prefix=inference-doom-v2.1.0/ --output=inference-doom-v2.1.0-source.zip v2.1.0` in a fresh checkout. Supply game data separately as described [above](#doom-shareware-data).
 
 Freedoom is unused in this version. Copyright © 2001-2024 Contributors to the Freedoom project. All rights reserved. The [full BSD three-clause notice and disclaimer](licenses/Freedoom-0.13.0-COPYING.adoc) are preserved from [Freedoom 0.13.0](https://github.com/freedoom/freedoom/blob/v0.13.0/COPYING.adoc). See its [contributor credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS) and [music credits](https://github.com/freedoom/freedoom/blob/v0.13.0/CREDITS-MUSIC).

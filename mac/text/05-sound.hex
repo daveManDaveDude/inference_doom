@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @sound
+# w0 is a length-prefixed sample offset. Keep w0..w6 intact for callers.
+80010034 # >done
+671a40b9 47010035 # >done
+c70a45b9 e8040011 08090012 c80a05b9
+c8821591 080d078b a96a60b8 07100011 07250029
+# :done
+c0035fd6
+
+# @mix
+# Write 315 signed mono samples to x0. Advance all eight voices even when muted.
+61278052 621a40b9 830c8052 e4ff8f52 e5ff8f12
+# :sample
+e6031f2a c7821591 08018052
+# :voice
+e9284029 5f010071 ed000054 # >next
+ab6a6938 6b010251 c6000b0b 29050011 4a050051 e9280029
+# :next
+e7200091 08050071 a1feff54 # >voice
+c67c031b df00046b c6d0841a df00056b c6a0851a
+5f000071 c6009f1a 06240078 21040071 01fdff54 # >sample
+c0035fd6

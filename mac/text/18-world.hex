@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @lighting
+# w0 sector brightness. Muzzle flash and visor adjust the base palette.
+007c0453 87078052 e008004b 67ba41b9 ff000071 08200051 00c1801a
+67ae41b9 e8038012 ff000271 00c1801a 47001836 # >set
+e003082a
+# :set
+602604b9 c0035fd6
+
+# @shade
+# Convert s0 depth to a pointer to one of 32 colour maps. Scratch x15..17.
+0f00381e f0ff8352 ff01106b ef91901a 702b4091 10023491 0f6a6f38
+702644b9 0f020f4b ff010071 efa19f1a f0038052 ff01106b efd1901a
+91ae49b9 b102118b 20220f8b c0035fd6
+
+# @project
+# w0 height to a nearest-even scanline, clamped to the current opening.
+0000221e 615e41bd 0038211e 611a44bd 0008211e 815e40bd 0028211e 0000201e
+670644b9 680a44b9 1f00076b 00a0871a 1f00086b 00d0881a c0035fd6
+# @top
+fe0f1ff8 f0ffff97 # >@project
+601204b9 670e04b9 600604b9 fe0741f8 c0035fd6
+# @bottom
+fe0f1ff8 e9ffff97 # >@project
+600e04b9 681204b9 600a04b9 fe0741f8 c0035fd6
+
+# @world
+# Clear to black, positive infinity in every depth cell. 3360 groups of 16.
+fe0f1ff8 00f0af52 000c044e e1031aaa e20319aa 03a48152
+# :clear
+200081ac 200081ac 5f7c81a8 63040071 81ffff54 # >clear
+67320591 e00040f9 608201f9 7f0204b9 00d0a852 601203b9
+# :column
+610244b9 672b4091 e7001491 e07861bc 617641bd 627a41bd
+0308221e 6328211e 630a03bd 0008211e 4238201e 620e03bd
+d2f6ff97 # >@trace
+7f0604b9 00158052 600a04b9 25434291
+# :hit
+671643b9 a702078b bf0007eb e20e0054 # >nextcolumn
+a30440b9 a302038b 20008052 604000b9 a10840b9 a102018b 240040b9 a402048b
+a60c40b9 46000034 # >depth
+a602068b
+# :depth
+a00040bd 81aa40bd 0048211e 601604bd 819240bd 2118201e 611a04bd
+801040b9 89ffff97 # >@lighting
+# Two sky sectors share the higher opening.
+e70304aa c60000b4 # >ceiling
+800c40b9 80000035 # >ceiling
+c00c40b9 40000035 # >ceiling
+e70306aa
+# :ceiling
+e00440b9 b0ffff97 # >@top
+800c40b9 820440b9 5e000094 # >@plane
+670644b9 680a44b9 ff00086b 6a0a0054 # >nextcolumn
+800040b9 aeffff97 # >@bottom
+800840b9 820040b9 55000094 # >@plane
+670644b9 680a44b9 ff00086b 4a090054 # >nextcolumn
+
+# Horizontal and vertical faces receive different lighting.
+602644b9 691440b9 49000035 # >vertical
+000c0011
+# :vertical
+691040b9 49000035 # >walls
+000c0051
+# :walls
+602604b9 7f3204b9 c60100b5 # >portal
+670e04b9 681204b9 201440b9 820440b9 692840b9 c9002036 # >solid
+a0000034 # >solid
+a702008b e70440b9 820040b9 4200070b
+# :solid
+8d000094 # >@wall
+33000014 # >nextcolumn
+
+# :portal
+# Clip the upper and lower walls before the masked middle texture.
+c00440b9 87ffff97 # >@top
+200c40b9 820440b9 692840b9 c9001837 # >upper
+a0000034 # >upper
+a702008b e70440b9 c20440b9 4200070b
+# :upper
+80000094 # >@wall
+670644b9 680a44b9 ff00086b 6a040054 # >nextcolumn
+c00040b9 7effff97 # >@bottom
+201040b9 c20040b9 692840b9 49002036 # >lower
+820440b9
+# :lower
+74000094 # >@wall
+670644b9 680a44b9 ff00086b ea020054 # >nextcolumn
+201440b9 60020034 # >continue
+29008052 693204b9 670e04b9 681204b9 c20440b9 870440b9 5f00076b 42d0871a
+692840b9 09012036 # >mask
+c20040b9 870040b9 5f00076b 42a0871a a702008b e70440b9 4200070b
+# :mask
+5c000094 # >@wall
+# :continue
+a5500091 87ffff17 # >hit
+# :nextcolumn
+600244b9 00040011 600204b9 1f000571 23eeff54 # >column
+fe0741f8 c0035fd6

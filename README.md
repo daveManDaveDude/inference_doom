@@ -1,10 +1,33 @@
-# Inference DOOM v2.0.0
+# Inference DOOM
 
-**Can you make a playable Windows game by writing the machine code bytes yourself?** This version of Inference DOOM does it in **33,003 bytes of x86 instructions**. The [25 hex files](native/text/) contain the actual bytes for movement, combat, sound, drawing, Windows input and everything else the CPU runs in the game. The [file writer](build.py) uses only Python's standard library.
+**v2.1.0 adds native Apple Silicon support.** The Windows game builds byte for byte as it did in v2.0.0. The [Windows optimisation handover](docs/windows-optimisation.md) shows where the ARM port saved code and how to check a smaller x86 build.
 
-[Build the game](#rebuild) with your own DOOM shareware v1.9 WAD, then double-click `build/DOOM.exe`. You start in Hangar on Hurt Me Plenty. Press Esc to change the map or difficulty. The game includes all nine maps of *Knee-Deep in the Dead*, including Military Base.
+**Can you write a playable game by choosing the machine code bytes yourself?** Inference DOOM runs natively on Apple Silicon and Windows. Both builds use literal instruction bytes, a local DOOM shareware v1.9 WAD and Python's standard library. Neither build needs a compiler, assembler, linker or previous executable.
 
-This is an unofficial, independent implementation of the shareware episode. The running game needs Windows with 32-bit x86, SSE and CMOV support, including compatible x64 systems with WoW64. The [source](COPYING.md) is GPL version 2 or later. Game data has separate terms. See [credits and permissions](NOTICE.md) before sharing.
+| Platform | Instruction source | Instructions | Code bytes | Launch after [building](#rebuild) |
+| --- | --- | ---: | ---: | --- |
+| [Apple Silicon](mac/README.md) | [35 AArch64 hex files](mac/text/) | 5,708 | 22,832 | `build/Inference DOOM.app` or `./build/DOOM` |
+| [Windows v2.0.0](native/README.md) | [25 x86 hex files](native/text/) | 6,346 | 33,003 | `build/DOOM.exe` |
+
+You start in Hangar on Hurt Me Plenty. Press Esc to change the map or difficulty. The game includes all nine maps of *Knee-Deep in the Dead*, including Military Base. The Mac build matched the Windows reference for every game state, sound effect sample and pixel across **32,014 recorded frames**.
+
+This is an unofficial, independent implementation of the shareware episode. The [source](COPYING.md) is GPL version 2 or later. Game data has separate terms. See [credits and permissions](NOTICE.md) before sharing.
+
+## Apple Silicon
+
+With the [WAD in place](#rebuild), run these commands from the project root.
+
+```sh
+python3 prepare.py
+python3 build_mac.py
+open "build/Inference DOOM.app"
+```
+
+The Finder app and the standalone Mach-O each contain the whole game. You can move either one and play offline. The Mac app declares macOS 12 as its minimum and was tested on an M4 running macOS 27.0.1. It uses AppKit, Core Graphics, Core Animation and Core Audio. It has a local ad hoc signature.
+
+On a Mac, **M** toggles mouse turning, **⌘F** toggles fullscreen, **⌘S** saves, **⌘L** loads and **⌘Q** quits. The function keys below work too. Hold Fn or Globe if your keyboard uses the top row for system controls.
+
+Read [how the Apple Silicon version works](mac/README.md) for the ARM firing instruction, the Mach-O layout, a two-byte health experiment and the [Mac verification commands](mac/README.md#verification).
 
 ## What changed in v2
 
@@ -34,13 +57,13 @@ During testing, the first **20,823** inputs of the episode matched v1. On the ne
 
 In the menu, choose **Controls** for a quick reference. Set **Skill** and choose **Start** to begin a new game. All five skills are available. Nightmare accelerates demons and projectiles, doubles ammunition and lets monsters respawn. Pick up guns to equip them. Rockets require a fresh press for each shot. The `iddqd` and `idkfa` cheats work on the first four difficulties.
 
-F6 stores one quicksave beside the executable in `inference-doom.sav`. It also keeps an instant copy in memory. The file stores the inventory at level entry, explored lines and the inputs needed to reconstruct the level. F9 can reload in a fresh process using the same build. If the directory is read-only or a single level exceeds 131,072 game ticks (about 62 minutes), the new save lasts for the session only.
+F6 stores one quicksave and keeps an instant copy in memory. Windows writes `inference-doom.sav` beside the executable. Both Mac launchers use `~/Library/Application Support/Inference DOOM/inference-doom.sav`. You can copy the file between Windows v2 and the Mac port while the game is closed. It stores inventory at level entry, explored lines and the inputs needed to reconstruct the level. If the directory is read-only or a single level exceeds 131,072 game ticks (about 62 minutes), the new save lasts for the session only.
 
 ## Rebuild
 
 Place a lawfully obtained DOOM shareware v1.9 WAD at `third_party/doom_shareware/doom1.wad`. Create the directories if needed. The converter also accepts the old location `build/third_party/doom_shareware/doom1.wad` and checks the [WAD's SHA-256](NOTICE.md#doom-shareware-data).
 
-With Python 3.10 or newer, run these commands from the project root.
+Use the [Apple Silicon commands](#apple-silicon) above for macOS. On Windows, use Python 3.10 or newer and run these commands from the project root.
 
 ```powershell
 python prepare.py
@@ -51,7 +74,7 @@ python build.py
 1. [prepare.py](prepare.py) converts the WAD and [saved tables](engine/tables.json) into three local data files. They contain maps, graphics, sounds, music, game tables, icon images and a list of pointers within that data. This step never reads or writes instructions. Run it once per clean checkout.
 2. [build.py](build.py) reads literal hex, ignores comments and writes the file parts in order. It needs only [native/](native/) and the three files in `build/data/`. You can rerun it alone after editing instruction bytes.
 
-The result is one self-contained Windows program. You can move the EXE to another folder and run it without Python, the WAD or any other project files. The build uses no compiler, assembler, linker or previous executable.
+The result is one self-contained Windows program. You can move the EXE to another folder and run it without Python, the WAD or any other project files. The game needs 32-bit x86, SSE and CMOV support, including compatible x64 systems with WoW64.
 
 The saved tables are sufficient for a clean build. If [Chocolate Doom 3.1.1](https://github.com/chocolate-doom/chocolate-doom/tree/410d96855b5df5410ff591a90efeafa889119224) is present at `reference/chocolate-doom/`, [the converter](engine/assets.py) reads its data initialisers and strings directly. It never translates C function bodies. Other IWADs and mods are outside this build's scope.
 
@@ -132,12 +155,12 @@ For a read-only inspection without launching the EXE, run `python -m checks.imag
 
 ## Scope
 
-The implementation follows the supplied game data and rules, with differences from vanilla Doom. It uses floating-point movement and a column renderer that sorts ray intersections, with the WAD's BSP for sector lookup. Collision, AI, combat, special effects and timing can differ. Music uses Windows MIDI and effects use a native PCM mixer. There is no multiplayer, original demo or save compatibility or support for the registered episodes.
+The implementation follows the supplied game data and rules, with differences from vanilla Doom. It uses floating-point movement and a column renderer that sorts ray intersections, with the WAD's BSP for sector lookup. Collision, AI, combat, special effects and timing can differ. Music uses Windows MIDI or Apple's DLS synth. Effects use a native PCM mixer. There is no multiplayer, original demo or vanilla save compatibility or support for the registered episodes.
 
 ## Licence and credits
 
 The program source and adapted tables are available under the GNU General Public License, version 2 or any later version (`GPL-2.0-or-later`), without warranty. See [COPYING.md](COPYING.md) and [NOTICE.md](NOTICE.md) for the licence, upstream notices, original DOOM credits and changes made for this project.
 
-**Share the [source archive](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.0.0.zip).** The locally built EXE embeds maps, graphics, sounds and music from the WAD. This project grants no rights to distribute those assets. Keep WADs, converted data and built games local.
+**Share source only.** The [v2.1.0 source archive](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.1.0.zip) includes both platforms. The [v2.0.0 archive](https://github.com/daveManDaveDude/inference_doom/archive/refs/tags/v2.0.0.zip) contains the previous Windows release. Both games embed maps, graphics, sounds and music from the WAD. This project grants no rights to distribute those assets. Keep WADs, converted data and built games local.
 
 On 22 December 2026 we [cleaned the Git history](NOTICE.md#repository-history-and-freedoom). The source files in both releases are unchanged. If you cloned the repository before the cleanup, start with a fresh clone and transfer any local source edits as patches. Merging an old branch can bring the removed files back.

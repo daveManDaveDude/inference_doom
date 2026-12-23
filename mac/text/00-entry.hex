@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @entry
+# Anchor x19 at game RAM, x20 at assets and x21 at logical address zero.
+# x22 host RAM, x23 imports, x24 constants, x25 pixels, x26 depth, x27 sine.
+930000f0 74025491 750254d1 76c24191 771240d1 f81240d1
+79024491 3a434091 9b424091 ff4300d1
+1f080071 8bb90254 # >@live
+3c0440f9
+# Match exact flags against the strings in the shared game data.
+e0031caa 81064091 21041491 f00640f9 00023fd6 c0060034 # >@playback
+e0031caa 81064091 21041591 f00640f9 00023fd6 40050034 # >@stream
+e0031caa 81064091 21041d91 f00640f9 00023fd6 e0170034 # >@selftest
+e0031caa 81064091 21041691 f00640f9 00023fd6 e0b50234 # >@windowtest
+b2150014 # >@live
+
+# @invalid
+40008052 02000014 # >@finish
+# @success
+e0031f2a
+# @finish
+f00240f9 00021fd6

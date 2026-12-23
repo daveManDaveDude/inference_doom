@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @text
+# w5 string offset, w1,w2 position. Characters with no patch count as four pixels.
+e07bbea9 e11701a9 a502058b
+# :letter
+a0144038 60010034 # >done
+00180012 87021091 e07860b8 a0000034 # >space
+caffff97 # >@blit
+a76a60b8 2100070b f7ffff17 # >letter
+# :space
+21100011 f5ffff17 # >letter
+# :done
+e11741a9 e07bc2a8 c0035fd6
+
+# @number
+# Large red, small yellow and results digits. Right edge in w1.
+e313bfa9 83021891 c4018052 08000014 # >@digits
+# @small
+e313bfa9 83021991 84008052 04000014 # >@digits
+# @stat
+e313bfa9 83021a91 64018052
+# @digits
+e07bbea9 e11701a9
+# :digit
+47018052 0508c71a a780071b 607867b8 2100044b afffff97 # >@blit
+e003052a 20ffff35 # >digit
+e11741a9 e07bc2a8 e313c1a8 c0035fd6
+
+# @status
+fe0f1ff8 808a47b9 e1031f2a 02158052 a4ffff97 # >@blit
+808e47b9 010d8052 a1ffff97 # >@blit
+631a41b9 822e41b9 a202028b 437863b8 62158052 83000034 # >health
+a06a63b8 81058052 d7ffff97 # >@number
+# :health
+600a41b9 410b8052 d4ffff97 # >@number
+809247b9 93ffff97 # >@blit
+600e41b9 a11b8052 cfffff97 # >@number
+809247b9 8effff97 # >@blit
+63820491 a2158052
+# :ammo
+600040b9 01248052 ccffff97 # >@small
+601040b9 41278052 c9ffff97 # >@small
+63100091 42180011 5f140371 e3feff54 # >ammo
+
+# Six grey or yellow weapon digits. The saw shares slot one.
+631641b9 63140253 84821e91 85221991 e10d8052 82158052 e6031f2a
+# :weapon
+807866b8 43000036 # >draw
+a07866b8
+# :draw
+77ffff97 # >@blit
+637c0153 c6040011 21300011 df0c0071 61000054 # >another
+e10d8052 c2168052
+# :another
+df180071 83feff54 # >weapon
+637e41b9 84021f91 e11d8052 62158052 66008052
+# :card
+804440b8 43000036 # >next
+66ffff97 # >@blit
+# :next
+637c0153 42280011 c6040071 41ffff54 # >card
+
+# Face row from health. Damage takes priority over pickups and sustained fire.
+808247b9 614241b9 c1030035 # >face
+808647b9 610a41b9 3f000071 4d030054 # >face
+800c8052 0000016b 00a09f1a 81028052 0008c11a
+634a41b9 63140453 7f0c0071 63109f1a
+61ca41b9 3f100071 a2008052 43a0831a
+61f641b9 3f000071 82008052 43c0831a
+619e41b9 3f000071 62008052 43c0831a
+c1008052 000c011b 87021c91 e07860b8
+# :face
+e1118052 02158052 fe0741f8 3effff17 # >@blit
+
+# @gun
+fe0f1ff8 60aa41b9 1f000271 e1d79f1a 40001836 # >draw
+21008052
+# :draw
+612a00b9 604a41b9 a1198052 007c011b 00300012 670b008b
+e00060bd 617241bd 0008211e 0100381e 002c0012 607b60bc 0008211e
+0200381e 60d241b9 4200000b 60be41b9 a06a60b8 a06a60b8 24ffff97 # >@blit
+60c241b9 80000034 # >done
+a06a60b8 a06a60b8 1fffff97 # >@blit
+# :done
+7f2a00b9 fe0741f8 c0035fd6

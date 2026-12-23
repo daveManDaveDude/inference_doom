@@ -3,6 +3,7 @@
 from pathlib import Path
 import struct
 import subprocess
+import sys
 import tempfile
 import zlib
 from types import SimpleNamespace
@@ -12,7 +13,7 @@ from engine.layout import *
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build'
-EXE = BUILD / 'DOOM.exe'
+EXE = BUILD / ('DOOM' if sys.platform == 'darwin' else 'DOOM.exe')
 STATE = struct.Struct('<3i3f' + 'i'*(len(fields)-6))
 
 
@@ -58,7 +59,7 @@ def play(commands,level=1,skill=2,timeout=30,directory=None):
     proc = subprocess.run([EXE,'-replay'],cwd=directory,timeout=timeout)
     capture = directory/'capture.bin'
     if proc.returncode:
-        raise RuntimeError(f'DOOM.exe returned 0x{proc.returncode:08x} after '
+        raise RuntimeError(f'{EXE.name} returned 0x{proc.returncode:08x} after '
                            f'{capture.stat().st_size if capture.exists() else 0} bytes')
     output = capture.read_bytes()
     states = []

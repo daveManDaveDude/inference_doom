@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @read_bytes
+# w0 fd, x1 buffer, x2 limit. Return actual length on EOF, -1 on error.
+f01240f9 02000014 # >@transfer
+# @write_bytes
+f01640f9
+# @transfer
+ffc300d1 e17b00a9 e00701a9 e24302a9
+# :more
+e00741a9 e24342a9 00023fd6
+1f0000f1 4b010054 # >error
+c0000054 # >end
+e18b41a9 2100008b 420000eb e18b01a9 c1feff54 # >more
+# :end
+e00f40f9 e10340f9 000001cb
+# :error
+e17bc3a8 c0035fd6
+
+# @stream
+40008052 601200b9 df0207b9 20008052 c00607b9 0a000014 # >@read_commands
+# @playback
+20008052 601200b9 80064091 00001791 e1031f2a f00a40f9 00023fd6
+e0faff37 # >@invalid
+c00207b9
+# @read_commands
+82018052 80000094 # >@packet
+1f300071 41faff54 # >@invalid
+c00e47b9 21898852 a1e9a972 1f00016b a1f9ff54 # >@invalid
+c01247b9 01040051 3f240071 22f9ff54 # >@invalid
+600201b9 c01647b9 1f200071 a8f8ff54 # >@invalid
+e1228052 2124c01a 41f80736 # >@invalid
+600601b9 d1000094 # >@new_game
+601240b9 1f080071 40010054 # >next
+# open("capture.bin", O_WRONLY|O_CREAT|O_TRUNC|O_NOFOLLOW, 0600)
+80064091 00001891 21e08052 02308052 e20300f9 f00a40f9 00023fd6
+a0f6ff37 # >@invalid
+c00607b9
+# :next
+02018052 5e000094 # >@packet
+60f6ff34 # >@success
+1f200071 e1f5ff54 # >@invalid
+c00e47b9 1f040031 c0f5ff54 # >@success
+00700012 600200b9 c11247b9 610a00b9
+6f010094 # >@tick
+c00e47b9 0001f036 # >mix
+# Gather 32 dwords in protocol order.
+e30318aa c1821c91 02048052 47000094 # >@gather
+c1821c91 02108052 4d000094 # >@send
+# :mix
+c0064091 45010094 # >@mix
+c00e47b9 0007e836 # >capture
+601240b9 1f080071 a0000054 # >world
+c1064091 c24e8052 43000094 # >@send
+31000014 # >capture
+# :world
+# Stream mode supplies scalar world telemetry in place of PCM.
+03030191 61c24691 c2008052 35000094 # >@gather
+630e42b9 a40aa052 6300044b 7f140072 41f1ff54 # >@invalid
+637c0653 64040051 9f000471 c2f0ff54 # >@invalid
+641242b9 c50aa052 8400054b 850a8052 8608c51a c790051b e7efff35 # >@invalid
+c4040051 9f000c71 82efff54 # >@invalid
+23188128 65424191
+# :sector
+a70040f9 a84042f8 272081a8 a5000191 63040071 61ffff54 # >sector
+65824191
+# :actor
+a70040f9 a80840b9 a91040f9 aa2840b9 270000f9 280800b9 29c000f8 2a1400b9
+21600091 a5500191 c6040071 a1feff54 # >actor
+e20301aa 61c24691 420001cb 12000094 # >@send
+# :capture
+c00e47b9 c0f5ff36 # >next
+be0c0094 # >@render
+21434191 02009d52 6200a072 0b000094 # >@send
+a8ffff17 # >next
+
+# @gather
+64244078 646a64b8 244400b8 42040071 81ffff54 # >@gather
+c0035fd6
+# @packet
+c00247b9 c1321c91 57ffff17 # >@read_bytes
+# @send
+fe0f1ff8 c00647b9 e20700f9 55ffff97 # >@write_bytes
+fe0bc1a8 1f0002eb 61e9ff54 # >@invalid
+c0035fd6

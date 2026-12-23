@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @random
+# Wrap through the 256-byte table at assets+0x20000.
+609a41b9 00040011 001c0012 609a01b9 87824091 e0686038 c0035fd6
+
+# @roll
+# w0 = (random() % w1 + 1) * w2.
+fe0f1ff8 f8ffff97 # >@random
+0708c11a e080011b 0008021b fe0741f8 c0035fd6
+
+# @state
+# w0 is a state offset. The level selects the normal or Nightmare duration.
+a01800b9 672642b9 0700070b a76a67b8 a71c00b9 c0035fd6
+# @effect
+c01800b9 672642b9 0700070b a76a67b8 c71c00b9 c0035fd6
+
+# @allocate
+# Return a cleared, reusable 84-byte slot in x6 or zero on exhaustion.
+66824191 671242b9 a802078b
+# :find
+df0008eb a2000054 # >extend
+c91840b9 29010034 # >found
+c6500191 fbffff17 # >find
+# :extend
+c80aa052 08809f72 ff00086b 42010054 # >full
+e7500111 671202b9
+# :found
+df7c00a9 df7c01a9 df7c02a9 df7c03a9 df7c04a9 df5000b9 c0035fd6
+# :full
+e6031faa c0035fd6
+
+# @damage_thing
+# x5 actor, w0 damage. Pain, death and optional dropped item.
+a72440b9 87080836 # >return
+e07bbea9 e11b01a9 a11440b9 a102018b 28008052 a83400b9 a82040b9
+0801006b a82000b9 4d020054 # >killed
+a82840b9 1fcd1f71 a0060054 # >done
+bfffff97 # >@random
+282040b9 1f00086b 62000054 # >awake
+200840b9 07000014 # >set
+# :awake
+a81840b9 a802088b 080940b9 1f050071 41050054 # >done
+200440b9
+# :set
+c1ffff97 # >@state
+27000014 # >done
+# :killed
+bf2400b9 67011036 # >death
+688241b9 08050011 688201b9 680641b9 1f210071 a1000054 # >death
+08408052 a82400b9 88348052 a85000b9
+# :death
+201440b9 b2ffff97 # >@state
+a12840b9 3ff02e71 60000054 # >drop
+3f240071 81020054 # >done
+# :drop
+b8ffff97 # >@allocate
+460200b4 # >done
+a70040f9 c70000f9 a70840b9 c70800b9 a71040b9 c71000b9 07118052 c72400b9
+3f240071 27fa8052 e8fa8052 e700881a c72800b9 804641b9 884241b9 0000881a
+a0ffff97 # >@effect
+# :done
+e11b41a9 e07bc2a8
+# :return
+c0035fd6
+
+# @aim
+# Horizontal shot cylinder followed by a 3-D sight check at each nearer target.
+fe0f1ff8 67320591 e00040f9 608201f9 7f4203b9 65824191
+# :actor
+671242b9 a702078b bf0007eb 42050054 # >done
+a72440b9 c7040836 # >next
+a004402d 624e41bd 635241bd 0038221e 2138231e 644a43bd 654e43bd
+0208241e 2308251e 4228231e 4820201e 4d030054 # >next
+634643bd 4020231e ea020054 # >next
+0008251e 2108241e 0038211e 0008201e a32c40bd 840e40bd 6328241e 6308231e
+0020231e ac010054 # >next
+e20b00bd a004402d a20840bd 833240bd 4228231e 635e41bd cafaff97 # >@sight
+a0000034 # >next
+e10b40b9 614603b9 a10015cb 614203b9
+# :next
+a5500191 d4ffff17 # >actor
+# :done
+654243b9 fe0741f8 45000034 # >return
+a502058b
+# :return
+c0035fd6

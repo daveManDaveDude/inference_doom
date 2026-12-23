@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# @music_init
+# Connect the built-in DLS synthesizer to the default system output.
+fd7bbfa9 fd030091 c0220491 f0a640f9 00023fd6 a0050035 # >error
+c08640f9 01c30591 c2620491 f0aa40f9 00023fd6 40040035 # >dispose
+c08640f9 01130691 c2720491 f0aa40f9 00023fd6 80030035 # >dispose
+c08640f9 f0ae40f9 00023fd6 00030035 # >dispose
+c08640f9 c11a41b9 e2031f2a c31e41b9 e4031f2a f0b240f9 00023fd6 00020035 # >dispose
+c08640f9 c11a41b9 e2031faa c3420491 f0b640f9 00023fd6 20010035 # >dispose
+c08640f9 f03e40f9 00023fd6 a0000035 # >dispose
+c08640f9 f04240f9 00023fd6 00010034 # >done
+# :dispose
+c01e02b9 c08640f9 f04a40f9 00023fd6 c01e42b9
+# :error
+df8600f9 df8a00f9
+# :done
+c01e02b9 fd7bc1a8 c0035fd6
+
+# @midi
+# Break up a Windows short message into status and two MIDI data bytes.
+011c0012 023c0853 035c1053 e4031f2a c08a40f9 f0ba40f9 c56240b9 25690035 # >@test_midi
+00021fd6
+
+# @channels
+# Send the same controller change on each of 16 channels.
+e07bbfa9 f6ffff97 # >@midi
+e07bc1a8 00040011 1f0c0072 61ffff54 # >@channels
+c0035fd6
+
+# @silence
+c05241b9 00010034 # >done
+df5201b9 fe0f1ff8 00768f52 f4ffff97 # >@channels
+00168f52 f2ffff97 # >@channels
+fe0741f8
+# :done
+c0035fd6
+
+# @music_tick
+c08a40f9 200600b4 # >return
+601e40b9 60feff35 # >@silence
+603e40b9 20feff35 # >@silence
+600241b9 61e641b9 e1000034 # >song
+40018052 3f080071 60000054 # >ending
+3f100071 41000054 # >song
+# :ending
+60018052
+# :song
+e07bbfa9 c15241b9 1f00016b c0010054 # >events
+e3ffff97 # >@silence
+e00340b9 c05201b9 812a41b9 a102018b 217860b8 a102018b
+c1b200f9 c1ae00f9 df5601b9
+00f68052 0005a072 d0ffff97 # >@channels
+# :events
+c1ae40f9 20084029 c35641b9 7f00006b 63010054 # >advance
+c2000034 # >loop
+21200091 c1ae00f9 e003022a bdffff97 # >@midi
+f6ffff17 # >events
+# :loop
+c1b240f9 c1ae00f9 df5601b9 f2ffff17 # >events
+# :advance
+63100011 c35601b9 e07bc1a8
+# :return
+c0035fd6
+
+# @audio_exit
+fd7bbfa9 fd030091 c08240f9 400100b4 # >music
+# Tell the callback to stop before returning any pending buffers.
+c1820491 3ffc9fc8 21008052 f09e40f9 00023fd6 c08240f9 21008052 f0a240f9 00023fd6
+# :music
+c08640f9 000100b4 # >done
+b4ffff97 # >@silence
+c08640f9 f04640f9 00023fd6 c08640f9 f04a40f9 00023fd6
+# :done
+fd7bc1a8 c0035fd6
