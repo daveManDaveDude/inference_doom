@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Optional read-only disassembly audit of the finished v2.0.0 EXE."""
+"""Optional read-only disassembly audit of the finished Windows EXE."""
 import argparse
 import re
 import subprocess
@@ -66,7 +66,8 @@ def audit(objdump, show_routines):
             number = int(literal, 16)
             if number in (0x800000, 0x921224, 0x922cc1):
                 continue
-            if (number == base + labels['@wndproc'] or 0x410000 <= number < 0x410100
+            if (number == base + labels['@wndproc'] or 0x400290 <= number < 0x4003ac
+                    or 0x410000 <= number < 0x410100
                     or 0x500000 <= number <= 0xa20000):
                 field = raw.find(number.to_bytes(4, 'little'))
                 require(field >= 0, f'Address missing from {ins}')

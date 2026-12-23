@@ -1,6 +1,6 @@
 # Inference DOOM on Apple Silicon
 
-**5,708 hand-encoded AArch64 instructions run the game.** The [35 text files](text/) contain 22,832 instruction bytes, including the simulator, renderer, native Mac interface and tests. The [Windows version](../native/README.md) uses 33,003 bytes. Both versions play the same nine maps and understand the same recordings and quicksaves.
+**5,708 hand-encoded AArch64 instructions run the game.** The [35 text files](text/) contain 22,832 instruction bytes, including the simulator, renderer, native Mac interface and tests. The [Windows version](../native/README.md) now uses 15,680 bytes, down from 33,003 in v2.1.0. Both versions play the same nine maps and understand the same recordings and quicksaves.
 
 ## Build and play
 
@@ -46,7 +46,7 @@ The [weapon routine](text/12-weapon.hex#L43) calls [fire](text/14-fire.hex) with
 2. AArch64 BL counts from the address of the instruction itself. The gap is `0x368` bytes, or `0xDA` four-byte instructions.
 3. The opcode `0x94000000` plus the 26-bit displacement gives `0x940000DA`. Store its low byte first.
 
-The [corresponding Windows call](../native/text/09-weapon.hex#L58) counts bytes from the end of a five-byte instruction. That difference matters every time a routine moves. The notes `# @fire`, `# :loop` and `# >@fire` identify routines, local labels and intended destinations for the reader and [audit](../checks/mac.py). Changing a note leaves the program unchanged.
+The [corresponding Windows call](../native/text/09-weapon.hex#L43) counts bytes from the end of a five-byte instruction. That difference matters every time a routine moves. The notes `# @fire`, `# :loop` and `# >@fire` identify routines, local labels and intended destinations for the reader and [audit](../checks/mac.py). Changing a note leaves the program unchanged.
 
 ## Finding your way around
 

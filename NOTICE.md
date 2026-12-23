@@ -8,6 +8,10 @@ You may redistribute and modify the program under the GNU General Public License
 
 The program is distributed in the hope that it will be useful, but **without any warranty**, including the implied warranties of merchantability or fitness for a particular purpose. Keep the copyright, licence and warranty notices with copies. If you distribute modified versions, identify your changes and their dates. See sections 1–3 of the licence for the distribution and corresponding source requirements.
 
+### Windows optimisation on 23 December 2026
+
+The [Windows rewrite](docs/windows-results.md) changes the literal x86 routines, PE layout, import and relocation tables, file writer and Windows checks. It adds lookup tables for pickups, rendering, save validation and host I/O. The shared asset converter, adapted source tables, Apple Silicon instructions and behavioural reference hashes are unchanged.
+
 ### Apple Silicon port on 22 December 2026, released as v2.1.0 on 23 December 2026
 
 The [Mac port](mac/README.md) adapts the Inference DOOM engine to AArch64 with new machine-code routines, Mach-O file parts, a native macOS window, input and audio, a Python file writer, Finder packaging and cross-platform checks. It uses the same converted shareware data and source tables. The Windows instruction and PE files are unchanged.

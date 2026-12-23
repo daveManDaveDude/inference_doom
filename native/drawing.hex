@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# 0x400300. Intermission animations, three bytes each (x, y, phase).
+e06800 b8a00d 70881a 487006 586013
+403020 c0280c 881019 501005 401812
+# 0x40031e. Nine map markers (x, y).
+b9a4 948f 457a d166 7459 a637 4738 871d 4718
+# 0x400330. Automap arrow segments, signed bytes (x, y, dx, dy).
+f7001500 0c00f806 0c00f8fa f700fd04 f700fdfc

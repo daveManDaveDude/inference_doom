@@ -1,208 +1,209 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # @tick
-# Edges, sound, music and mouse controls
-a10c005000 f7d0 230500005000 a304005000
-a100005000 a30c005000
-f70504005000 00000800 7433 # >music
-833518005000 01 7516 # >soundoff
-c705d4015000 002aa000 c705d8015000 37000000 eb14 # >music
-# :soundoff
-c705d4015000 402aa000 c705d8015000 37000000
+# EBP controls, ESI player state + 128, EDX edges.
+bd00005000 be80015000 8b4500 8b550c 89450c f7d2 21c2 895504
+0fbae213 7313 # >music
+83751801 b8002aa000 7403 # >sound
+83c040
+# :sound
+e84d020000 # >@notice
 # :music
-f70504005000 00008000 7433 # >mouse
-83351c005000 01 7516 # >musicoff
-c705d4015000 802aa000 c705d8015000 37000000 eb14 # >mouse
-# :musicoff
-c705d4015000 c02aa000 c705d8015000 37000000
+0fbae217 7313 # >mouse
+83751c01 b8802aa000 7403 # >track
+83c040
+# :track
+e834020000 # >@notice
 # :mouse
-f70504005000 00001000 7433 # >fullscreen
-833520005000 01 7416 # >off
-c705d4015000 002ba000 c705d8015000 37000000 eb14 # >fullscreen
-# :off
-c705d4015000 402ba000 c705d8015000 37000000
+0fbae214 7313 # >fullscreen
+83752001 b8002ba000 7503 # >mode
+83c040
+# :mode
+e81b020000 # >@notice
 # :fullscreen
-f70504005000 00004000 740e # >escape
-833d10005000 00 7505 # >escape
-e8006d0000 # >@toggle_fullscreen
+0fbae216 730d # >escape
+837d1000 7507 # >escape
+60 e8ac330000 # >@toggle_fullscreen
+61
 # :escape
-f70504005000 00040000 744a # >menu
-833d2c005000 00 7418 # >open
-833d2c005000 02 0f84e6010000 # >back
-c7052c005000 00000000 c3
+8b452c f6c604 7424 # >menu
+85c0 740a # >open
+83f802 7415 # >back
+83652c00 c3
 # :open
-c7052c005000 01000000 c70530005000 00000000
-a100015000 a334005000 a104015000 a338005000 c3
-# :menu
-833d2c005000 02 0f8495010000 # >controls
-833d2c005000 00 0f85a3010000 # >navigate
-f70504005000 00000004 7407 # >pause
-83353c005000 01
-# :pause
-833d3c005000 00 0f8528030000 # >done
-f70504005000 00000400 7405 # >save
-e965fbffff # >@load
-# :save
-f70504005000 00000200 7417 # >restart
-833d08015000 00 7e0e # >restart
-833de4015000 00 7505 # >restart
-e834faffff # >@save
-# :restart
-f70504005000 00002000 7405 # >play
-e96ff8ffff # >@new_game
-# :play
-833de8015000 00 7e06 # >test
-ff0de8015000
-# :test
-833de4015000 00 0f8570000000 # >inter
-833d08015000 00 7e0a # >death
-e8dbf9ffff # >@record
-e9b5020000 # >@simulate
-
-# :death
-833d9c015000 00 7e06 # >fall
-ff0d9c015000
-# :fall
-f30f10055c015000 f30f5c050400a000 f30f100d60015000
-f30f580d1400a000 f30f5fc1 f30f11055c015000
-833de8015000 00 0f8f6c020000 # >done
-f70504005000 80090000 0f845c020000 # >done
-e9e3f7ffff # >@new_game
-
-# :inter
-ff0500025000 833de8015000 00 0f8f44020000 # >done
-f70504005000 80090000 0f8434020000 # >done
-833de4015000 04 0f8458000000 # >end
-833de4015000 02 7522 # >stats
-813d00025000 32050000 7d0b # >credits
-c70500025000 32050000 c3
-# :credits
-c705e4015000 04000000 c3
-# :stats
-833de4015000 03 7415 # >advance
-c705e4015000 03000000 c705e8015000 08000000 c3
-# :advance
-a1ec015000 a300015000 e9aaf7ffff # >@load_level
-# :end
-c70500015000 01000000 e94cf7ffff # >@new_game
-# :controls
-f70504005000 80090000 0f84b0010000 # >done
+83653000 8b4680 894534 8b4684 894538
 # :back
-c7052c005000 01000000 c3
+6a01 8f452c c3
+# :menu
+83f802 7509 # >main
+f7c280090000 75ed # >back
+c3
+# :main
+85c0 0f85ee000000 # >navigate
+0fbae21a 7304 # >pause
+83753c01
+# :pause
+837d3c00 7401 # >load
+c3
+# :load
+0fbae212 0f8279fdffff # >@load
+0fbae211 7313 # >restart
+837e8800 7e0d # >restart
+837e6400 7507 # >restart
+60 e88efcffff # >@save
+61
+# :restart
+0fbae215 0f8203fbffff # >@new_game
+837e6800 7e03 # >test
+ff4e68
+# :test
+837e6400 753e # >inter
+837e8800 7e0a # >death
+e831fcffff # >@record
+e972010000 # >@simulate
+# :death
+837e1c00 7e03 # >fall
+ff4e1c
+# :fall
+f30f1046dc f30f5c050400a000 f30f104ee0
+f30f580d1400a000 f30f5fc1 f30f1146dc eb06 # >skip
+# :inter
+ff0500025000
+# :skip
+837e6800 7f41 # >stop
+f7c280090000 7439 # >stop
+8b4664 85c0 7443 # >new
+83f804 7439 # >end
+83f802 7519 # >stats
+b832050000 390500025000 7d06 # >credits
+a300025000 c3
+# :credits
+6a04 8f4664 c3
+# :stats
+83f803 740b # >advance
+6a03 8f4664 6a08 8f4668
+# :stop
+c3
+# :advance
+8b466c 894680 e98dfaffff # >@load_level
+# :end
+6a01 8f4680
+# :new
+e953faffff # >@new_game
 
 # :navigate
-f70504005000 01000000 741b # >down
-ff0d30005000 833d30005000 00 7d31 # >select
-c70530005000 06000000 eb25 # >select
+8b4530 f6c201 7408 # >down
+48 7912 # >row
+6a06 58 eb0d # >row
 # :down
-f70504005000 02000000 7424 # >adjust
-ff0530005000 833d30005000 07 7c0a # >select
-c70530005000 00000000
+f6c202 7415 # >adjust
+40 83f807 7c02 # >row
+31c0
+# :row
+894530
 # :select
-a11402a000 e89f370000 # >@sound
-c3
+a11402a000 e91e1c0000 # >@sound
 # :adjust
-b901000000 f70504005000 14000000 7407 # >right
-b9ffffffff eb10 # >change
+6a01 59 f6c214 7404 # >right
+f7d9 eb05 # >change
 # :right
-f70504005000 28000000 0f84a5000000 # >accept
+f6c228 744b # >accept
 # :change
-833d30005000 01 752e # >difficulty
-010d34005000 833d34005000 01 7d0a # >upper
-c70534005000 09000000
+83f801 7518 # >difficulty
+034d34 83f901 7d03 # >upper
+6a09 59
 # :upper
-833d34005000 09 7ea2 # >select
-c70534005000 01000000 eb96 # >select
+83f909 7e03 # >level
+6a01 59
+# :level
+894d34 ebc8 # >select
 # :difficulty
-833d30005000 02 0f85e2000000 # >done
-85c9 783a # >easy
-833d38005000 00 750f # >harder
-c70538005000 01000000 e96dffffff # >select
+83f802 757a # >done
+8b4538 85c9 7812 # >easy
+85c0 7503 # >harder
+40 eb16 # >skill
 # :harder
-d12538005000 833d38005000 08 0f8e5affffff # >select
-c70538005000 00000000 e94bffffff # >select
+01c0 83f808 7e0f # >skill
+31c0 eb0b # >skill
 # :easy
-833d38005000 00 740b # >wrap
-d12d38005000 e937ffffff # >select
-# :wrap
-c70538005000 08000000 e928ffffff # >select
+85c0 7505 # >halve
+6a08 58 eb02 # >skill
+# :halve
+d1e8
+# :skill
+894538 eb9a # >select
 # :accept
-f70504005000 80090000 0f8471000000 # >done
-a130005000 85c0 745c # >resume
-83f801 743e # >start
-83f802 0f846bffffff # >difficulty
-83f803 7420 # >effects
-83f804 7423 # >togglemusic
-83f805 740b # >help
-c70514005000 01000000 c3
+f7c280090000 7449 # >done
+85c0 743f # >resume
+48 742b # >start
+40 83f802 74bd # >difficulty
+83f803 7416 # >effects
+83f804 7416 # >togglemusic
+83f805 7406 # >help
+6a01 8f4514 c3
 # :help
-c7052c005000 02000000 c3
+6a02 8f452c c3
 # :effects
-833518005000 01 c3
+83751801 c3
 # :togglemusic
-83351c005000 01 c3
+83751c01 c3
 # :start
-a134005000 a300015000 a138005000 a304015000 e998f5ffff # >@new_game
+8b4534 894680 8b4538 894684 e982f9ffff # >@new_game
 # :resume
-31c0 a32c005000 a33c005000
+89452c 89453c
 # :done
 c3
 
+# @notice
+894654 6a37 8f4658 c3
+
 # @simulate
-ff0548015000
-833d9c015000 00 7e06 # >bonus
-ff0d9c015000
-# :bonus
-833da0015000 00 7e06 # >face
-ff0da0015000
-# :face
-833df4015000 00 7e06 # >message
-ff0df4015000
+be80015000 ff46c8
+# Tick down the five consecutive palette and power timers and three others.
+8d7e1c 6a05 59
+# :timer
+833f00 7e02 # >next
+ff0f
+# :next
+83c704 e2f4 # >timer
+837e7400 7e03 # >message
+ff4e74
 # :message
-833dd8015000 00 7e06 # >noise
-ff0dd8015000
+837e5800 7e03 # >noise
+ff4e58
 # :noise
-833df8015000 00 7e06 # >suit
-ff0df8015000
-# :suit
-833da4015000 00 7e06 # >invisible
-ff0da4015000
-# :invisible
-833da8015000 00 7e06 # >visor
-ff0da8015000
-# :visor
-833dac015000 00 7e06 # >cheats
-ff0dac015000
+837e7800 7e03 # >cheats
+ff4e78
 # :cheats
-833d04015000 08 0f84a2000000 # >mapkey
-f70504005000 00000008 743d # >arsenal
-833540015000 01 7420 # >mortal
-c70508015000 64000000 c705d4015000 4029a000 c705d8015000 58000000 eb14 # >arsenal
+8b1504005000 837e8408 7450 # >mapkey
+0fbae21b 7318 # >arsenal
+8376c001 b88029a000 7408 # >mortal
+6a64 8f4688 83e840
 # :mortal
-c705d4015000 8029a000 c705d8015000 58000000
+e858fbffff # >@message
 # :arsenal
-f70504005000 00000010 744d # >mapkey
-c70514015000 7e000000 c7050c015000 c8000000 c70510015000 02000000 c7057c015000 07000000
-be30015000 bf20015000 b904000000 f3a5
-c705d4015000 c029a000 c705d8015000 58000000
+0fbae21c 732c # >mapkey
+6a7e 8f4694 c7468cc8000000 6a02 8f4690 6a07 8f46fc
+8d7ea0 56 8d76b0 a5 a5 a5 a5 5e
+b8c029a000 e826fbffff # >@message
 # :mapkey
-f70504005000 00020000 7407 # >map
-8335dc015000 01
+f6c602 7404 # >map
+83765c01
 # :map
-f70504005000 00000001 740f # >out
-833de0015000 00 7e06 # >out
-ff0de0015000
+0fbae218 7309 # >out
+837e6000 7e03 # >out
+ff4e60
 # :out
-f70504005000 00000002 740f # >go
-833de0015000 05 7d06 # >go
-ff05e0015000
+0fbae219 7309 # >go
+837e6005 7d03 # >go
+ff4660
 # :go
-e8e5040000 # >@move_player
-f70504005000 00010000 7405 # >combat
-e8b4090000 # >@use
+e814040000 # >@move_player
+f60505005000 01 7405 # >combat
+e867060000 # >@use
 # :combat
-e8200d0000 # >@specials
+e8a8080000 # >@specials
 833de4015000 00 750a # >done
-e81a1c0000 # >@weapon
-e8742b0000 # >@think
+e80d0d0000 # >@weapon
+e966150000 # >@think
 # :done
 c3

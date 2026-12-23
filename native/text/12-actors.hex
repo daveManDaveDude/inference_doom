@@ -3,103 +3,89 @@
 # ESI follows a stable slot even when an action allocates another actor.
 be00005600
 # :thing
-3b3510025000 0f83e4010000 # >done
-8b5e18 85db 0f84ce010000 # >next
-f7462440000000 0f840a000000 # >ground
-e8d6fbffff # >@projectile
-e945000000 # >animate
-# :ground
-817e1400000000 0f850d000000 # >floor
-f7462408000000 0f842b000000 # >animate
-# :floor
-8b4610 f30f2a00 f30f114608
-f7462408000000 0f8412000000 # >animate
-e851e5ffff # >@pickup
-817e1800000000 0f8472010000 # >next
-# :animate
-817e1c00000000 0f8cd5000000 # >resting
-ff4e1c 0f8f5c010000 # >next
-8b5e18 8b5b0c 895e18 85db 0f850c000000 # >enter
-c7462400000000 e93f010000 # >next
-# :enter
-8b0d24025000 8b0c0b 894e1c 8b4308 85c0 0f8428010000 # >next
-8b7e14
-81f801000000 0f84a0000000 # >look
-81f802000000 0f849e000000 # >chase
-81f803000000 0f849c000000 # >face
-81f804000000 0f849a000000 # >attack
-81f805000000 0f848e000000 # >attack
-81f806000000 0f8482000000 # >attack
-81f807000000 0f8476000000 # >attack
-81f808000000 0f846a000000 # >attack
-81f809000000 0f8468000000 # >boom
-81f80a000000 0f8484000000 # >boss
-81f80c000000 0f8469000000 # >scream
-81f80d000000 0f844e000000 # >pain
-e990000000 # >next
-# :resting
-f7462400020000 0f8483000000 # >next
-e88a000000 # >@nightmare_respawn
-e979000000 # >next
-# :look
-e884020000 # >@look
-e96f000000 # >next
-# :chase
-e80c030000 # >@chase
-e965000000 # >next
-# :face
-e81c020000 # >@face
-e95b000000 # >next
-# :attack
-e8ab040000 # >@attack
-e951000000 # >next
-# :boom
-e812fdffff # >@radius
-e947000000 # >next
-# :pain
-50 8b4728 e88b070000 # >@sound
-58 e938000000 # >next
-# :scream
-50 8b472c e87c070000 # >@sound
-58 e929000000 # >next
-# :boss
-813d00015000 08000000 0f8519000000 # >next
-ff0df0015000 0f850d000000 # >next
-56 8b351c025000 e867deffff # >@actions
-5e
+3b3510025000 7310 # >done
+837e1800 7405 # >next
+e806000000 # >@actor_tick
 # :next
-81c654000000 e910feffff # >thing
+83c654 ebe8 # >thing
 # :done
 c3
 
+# @actor_tick
+f6462440 7407 # >ground
+e874fdffff # >@projectile
+eb29 # >animate
+# :ground
+837e1400 7506 # >floor
+f6462408 741d # >animate
+# :floor
+8b4610 f30f2a00 f30f114608
+f6462408 740b # >animate
+e8aef5ffff # >@pickup
+837e1800 741f # >skip
+# :animate
+837e1c00 0f8c8a000000 # >resting
+ff4e1c 7f10 # >skip
+8b5e18 8b5b0c 85db 7507 # >enter
+895e18 895e24
+# :skip
+c3
+# :enter
+89d8 e8d8f8ffff # >@state
+8b4308 85c0 7465 # >done
+# Action numbers in engine/layout.py. Actions 4..8 are attacks.
+8b7e14 3c01 0f84f0010000 # >@look
+3c02 0f844f020000 # >@chase
+3c03 0f8498010000 # >@face
+3c08 0f865f030000 # >@attack
+3c09 0f84a0feffff # >@radius
+3c0a 7418 # >boss
+3c0c 740c # >scream
+3c0d 752e # >done
+8b4728 e95d040000 # >@sound
+# :scream
+8b472c e955040000 # >@sound
+# :boss
+833d0001500008 7515 # >done
+ff0df0015000 750d # >done
+56 8b351c025000 e859f1ffff # >@actions
+5e
+# :done
+c3
+# :resting
+f6462502 74f9 # >done
+
 # @nightmare_respawn
 # The original map data has a read-only copy of each spawn record.
-817e5000000000 0f8e09000000 # >chance
-ff4e50 0f8f06010000 # >done
+837e5000 7e05 # >chance
+ff4e50 7f61 # >return
 # :chance
-f70548015000 1f000000 0f85f6000000 # >done
-e80ff2ffff # >@random
-81f804000000 0f87e5000000 # >done
+f605480150001f 7558 # >return
+e8f7f7ffff # >@random
+3c04 774f # >return
 89f5 81ed00005600 032d20025000
-8b5d10 8b4b04 2b0b 81f938000000 0f8cc3000000 # >done
-f30f107500 f30f107d04 f30f10c6 f30f5c054c015000 f30f10cf f30f5c0d50015000
-f30f10552c f30f58152400a000 e890000000 # >@overlap
-0f8289000000 # >done
+8b5d10 8b4b04 2b0b 83f938 7c34 # >return
+f30f107500 f30f107d04 0f28c6 f30f5c054c015000 0f28cf f30f5c0d50015000
+f30f10552c f30f58152400a000 e86e000000 # >@overlap
+7301 # >actors
+# :return
+c3
+# :actors
 bf00005600
 # :test
-3b3d10025000 0f833e000000 # >spawn
-f7472401000000 0f8426000000 # >next
-f30f10c6 f30f5c07 f30f10cf f30f5c4f04
-f30f10552c f30f58572c e84c000000 # >@overlap
-0f8245000000 # >done
+3b3d10025000 732b # >spawn
+f6472401 7420 # >next
+0f28c6 f30f5c07 0f28cf f30f5c4f04
+f30f10552c f30f58572c e83a000000 # >@overlap
+72cc # >return
 # :next
-81c754000000 e9b6ffffff # >test
+83c754 ebcd # >test
 # :spawn
-e84a000000 # >@mist
-56 89f7 89ee b915000000 f3a5 5e
-f30f2a03 f30f114608 c7463812000000
-e828000000 # >@mist
-817e28bb0b0000 0f8506000000 # >done
+e842000000 # >@mist
+56 89f7 89ee 6a15 59 f3a5 5e
+f30f2a03 f30f114608 6a12 8f4638
+e824000000 # >@mist
+817e28bb0b0000 7506 # >done
 ff05f0015000
 # :done
 c3
@@ -108,43 +94,41 @@ c3
 f30f59c0 f30f59c9 f30f58c1 f30f59d2 0f2ec2 c3
 
 # @mist
-e822f1ffff # >@allocate
-85ff 0f8437000000 # >done
-8b06 8907 8b4604 894704 8b4608 894708 8b4610 894710
-8b056801a000 894718 030524025000 8b00 89471c
-50 8b053002a000 e8cd050000 # >@sound
-58
+e836f7ffff # >@allocate
+85ff 7419 # >done
+e87af7ffff # >@copy_position
+a16801a000 e857f7ffff # >@effect
+a13002a000 e922030000 # >@sound
 # :done
 c3
 
 # @relative
 f30f10054c015000 f30f5c06 f30f100d50015000 f30f5c4e04
-f30f10d0 f30f59d0 f30f10d9 f30f59d9 f30f58d3 f30f51d2 f30f111554035000 c3
+0f28d0 f30f59d0 0f28d9 f30f59d9 f30f58d3 f30f51d2 f30f111554035000 c3
 
 # @face
-e8c1ffffff # >@relative
-e80c040000 # >@octant
+e8c3ffffff # >@relative
+e8a1020000 # >@octant
 c1e00a 89460c c3
 
 # @see
-8b06 890500035000 8b4604 890504035000
+e847fbffff # >@from_actor
 f30f10054c015000 f30f100d50015000 f30f101560015000 f30f58153400a000
-f30f105e08 f30f581d3c00a000 e94ed2ffff # >@sight
+f30f105e08 f30f581d3c00a000 e996e9ffff # >@sight
 
 # @look
-e86dffffff # >@relative
-0f2e157c00a000 0f877f000000 # >done
-0f2e155000a000 0f8643000000 # >sight
-813df8015000 00000000 0f8e0d000000 # >front
-f7462400010000 0f8426000000 # >sight
+e87bffffff # >@relative
+0f2e157c00a000 7758 # >done
+0f2e155000a000 7631 # >sight
+833df801500000 7e06 # >front
+f6462501 7422 # >sight
 # :front
 8b4e0c f30f59048d0020a100 f30f590c8d0000a100 f30f58c1
-0f2e050000a000 0f822f000000 # >done
+0f2e050000a000 721e # >done
 # :sight
-e856ffffff # >@see
-85c0 0f8422000000 # >done
-c7463401000000 8b4704 894618 030524025000 8b00 89461c
-50 8b4724 e8ad040000 # >@sound
-58
+e87cffffff # >@see
+85c0 7415 # >done
+6a01 8f4634 8b4704 e878f6ffff # >@state
+8b4724 e93b020000 # >@sound
 # :done
 c3

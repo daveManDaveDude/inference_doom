@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# IDS1 inclusive unsigned inventory limits at VA 0x00400344.
+# Health, armour, armour class, weapons mask, weapon slot and backpack.
+c800 c800 0200 7e00 0600 0100
+# Ammunition counts, capacities and invulnerability flag.
+9001 6400 6400 5802 9001 6400 6400 5802 0100

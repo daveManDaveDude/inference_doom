@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# 0x400362. Held virtual keys in polling order. Masks live in the existing key map.
+57 26 53 28 41 44 25 27 10 11 01 20 45 02 09 1b
+0d 31 32 33 34 35 75 78 76 70 52 7a 77 bb bd 50
+# 0x400382. State fields in checks/protocol.py order. Indices count DWORDs from 0x500000.
+52 40 41 53 54 58 55 42 43 5f 46 45 48 49 4a 60
+61 62 63 64 65 79 0b 77 72 67 68 7c 7b 0f 0d 0e
+# World packet prefix and four window-test values.
+59 5a 71 74 50 7a
+52 54 48 55

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# 0x400290. Thing type (word), amount, class or slot. Order = GOT messages.
+de070100 df070101 db070a00 dc071900 dd076400
+e2076401 e307c802 05000100 06000200 0d000400
+# Powers use 2100-tic units (zero for the map) and offsets from 0x500180.
+e8070128 e9070124 ea070030 fd07022c
+d7070a00 00083200 d8070401 01081401 da070102 fe070502
+d1070801 d2071400 d3070202 d5070000 08000000
+# 0x4002f4. Backpack quantities, then sound offsets by slot from 0xa00200.
+0a040114
+0044403c 40484c00

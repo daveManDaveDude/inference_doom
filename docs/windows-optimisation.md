@@ -1,5 +1,7 @@
 # Windows optimisation handover for Inference DOOM
 
+The [completed Windows optimisation](windows-results.md) reduced the code to 15,680 bytes. The handover below describes the original v2.1.0 baseline.
+
 **Start from v2.1.0.** This tag adds the Apple Silicon port and keeps the v2.0.0 Windows executable byte-identical. The next task is to reduce the 33,003 bytes of x86 instructions while preserving the playable 32-bit Windows game. The Mac port provides working examples and cross-platform tests.
 
 ## Prompt for Windows Codex

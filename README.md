@@ -1,13 +1,13 @@
 # Inference DOOM
 
-**v2.1.0 adds native Apple Silicon support.** The Windows game builds byte for byte as it did in v2.0.0. The [Windows optimisation handover](docs/windows-optimisation.md) shows where the ARM port saved code and how to check a smaller x86 build.
+**The optimised Windows game uses 15,680 bytes of machine code.** Starting from v2.1.0, the x86 rewrite saved 17,323 instruction bytes and added 284 bytes of tables. The Apple Silicon executable remains byte-identical. See the [measurements and verification results](docs/windows-results.md).
 
 **Can you write a playable game by choosing the machine code bytes yourself?** Inference DOOM runs natively on Apple Silicon and Windows. Both builds use literal instruction bytes, a local DOOM shareware v1.9 WAD and Python's standard library. Neither build needs a compiler, assembler, linker or previous executable.
 
 | Platform | Instruction source | Instructions | Code bytes | Launch after [building](#rebuild) |
 | --- | --- | ---: | ---: | --- |
 | [Apple Silicon](mac/README.md) | [35 AArch64 hex files](mac/text/) | 5,708 | 22,832 | `build/Inference DOOM.app` or `./build/DOOM` |
-| [Windows v2.0.0](native/README.md) | [25 x86 hex files](native/text/) | 6,346 | 33,003 | `build/DOOM.exe` |
+| [Windows x86](native/README.md) | [25 x86 hex files](native/text/) | 4,762 | 15,680 | `build/DOOM.exe` |
 
 You start in Hangar on Hurt Me Plenty. Press Esc to change the map or difficulty. The game includes all nine maps of *Knee-Deep in the Dead*, including Military Base. The Mac build matched the Windows reference for every game state, sound effect sample and pixel across **32,014 recorded frames**.
 
@@ -31,7 +31,7 @@ Read [how the Apple Silicon version works](mac/README.md) for the ARM firing ins
 
 ## What changed in v2
 
-In v1, my Python assembler turned `call('fire')` into a machine instruction. In v2, I worked out the distance to the firing routine and wrote [`E8 E7 03 00 00`](native/text/09-weapon.hex#L58) directly. I did that for all **6,346 instructions**. Python prepares the local game data separately, then a short file writer copies the finished parts into the EXE.
+In v1, my Python assembler turned `call('fire')` into a machine instruction. In v2.0.0, I worked out the distance to the firing routine and wrote [`E8 E7 03 00 00`](https://github.com/daveManDaveDude/inference_doom/blob/v2.0.0/native/text/09-weapon.hex#L58) directly. I did that for all **6,346 instructions** in that release. Python prepares the local game data separately, then a short file writer copies the finished parts into the EXE.
 
 During testing, the first **20,823** inputs of the episode matched v1. On the next one, the player stepped the wrong way. After a two-byte fix, all **32,014 frames** across three recorded runs matched.
 
@@ -88,33 +88,34 @@ I used a **disassembler** to check my work. It reads bytes and tells me what a p
 
 ### Ten bytes that give you 100 health
 
-The [new-game routine](native/text/01-init.hex) contains this line. You can find the same ten bytes at file offset `0x40F` in the finished EXE.
+The [new-game routine](native/text/01-init.hex) contains these ten bytes starting at file offset `0x401`.
 
 ```text
-c70508015000 64000000
+bf08015000 31c0 b064 ab
 ```
 
 | Bytes | What the processor reads |
 | --- | --- |
-| `C7 05` | Store a 32-bit number at the address that follows. |
-| `08 01 50 00` | The player's health slot, at preferred address `0x00500108`. |
-| `64 00 00 00` | The number 100, written as `64` in hexadecimal. |
+| `BF 08 01 50 00` | Point EDI at the player's health slot, preferred address `0x00500108`. |
+| `31 C0` | Clear EAX. |
+| `B0 64` | Set the low byte of EAX to 100. |
+| `AB` | Store all four bytes of EAX and advance EDI to the armour slot. |
 
-Two hex digits make one byte. x86 stores the low byte of a number first. That's why the address looks backwards. Changing the first `64` on this line to `4B` would give a new player 75 health. The release starts at 100. The same ten bytes also appear in the god-mode and two health-pickup routines.
+Two hex digits make one byte. x86 stores the low byte of a number first. That's why the address looks backwards. Changing `64` at file offset `0x409` to `4B` would give a new player 75 health. The rest of the routine continues down the inventory with the same one-byte store.
 
 ### How the gun finds the firing code
 
-At file offset `0x2EA3`, the [weapon routine](native/text/09-weapon.hex) contains `E8 E7 03 00 00`. The first byte says “call a routine”. The next four say how far to travel from the end of the instruction.
+At file offset `0x196C`, the [weapon routine](native/text/09-weapon.hex#L43) contains `E8 44 02 00 00`. The first byte says “call a routine”. The next four say how far to travel from the end of the instruction.
 
-- The five-byte call ends at `0x2EA8`.
-- The [firing routine](native/text/10-combat.hex) begins at `0x328F`.
-- Subtracting gives `0x3E7`, or 999 bytes. Written low byte first, that's `E7 03 00 00`.
+- The five-byte call ends at `0x1971`.
+- The [firing routine](native/text/10-combat.hex#L93) begins at `0x1BB5`.
+- Subtracting gives `0x244`, or 580 bytes. Written low byte first, that's `44 02 00 00`.
 
 The comment `# >@fire` lets a reader check where I meant to go. Inserting a byte between the call and its target would leave the old distance in place until someone corrected it. This is the main maintenance cost of this experiment.
 
 ### Where the other eight megabytes went
 
-The file is **8,721,920 bytes**. The instructions take **33,003 bytes**, or 6,346 decoded instructions. The Windows file format adds headers, tables and alignment space. Most of the remaining space holds the converted WAD. The original experiment quoted 33,003 bytes. A clock fix took the published v1.0.0 build to 33,007. This version retains that fix and counts the new 479-byte standalone test within the original target. The 277 alignment bytes after the code are counted separately.
+The Windows file is **8,699,904 bytes**. The 4,762 instructions take **15,680 bytes**, including the standalone test. The converted game data alone accounts for 8,541,184 bytes. The four new tables use 284 bytes of spare space in the PE headers. A further 192 bytes align the end of the code to the next file boundary.
 
 At 35 updates per second, [Windows input](native/text/23-input.hex) feeds the [simulation](native/text/03-game.hex). The [renderer](native/text/15-world.hex) draws the world from the player's current position. The test recordings supply controls only. The writer never reads them.
 
@@ -151,7 +152,9 @@ Each line in a recording gives a repeat count, a hexadecimal button mask and a s
 
 The [replay code](native/text/24-replay.hex) accepts `-replay` for files or `-stream` for pipes. Both feed the same simulation as interactive play. The `-windowtest` switch runs the two-second hidden Windows check and writes `window.bin` in the working directory.
 
-For a read-only inspection without launching the EXE, run `python -m checks.image`. The [optional disassembly audit](checks/audit.py) additionally checks the destinations of all 1,404 direct jumps and calls, instruction boundaries and 2,244 address fields. It requires GNU objdump with PE32 support. Use `python -m checks.audit --routines` with objdump on your PATH, or supply its location with `--objdump`. The game and normal checks work without it.
+For a read-only inspection without launching the EXE, run `python -m checks.image`. The [optional disassembly audit](checks/audit.py) additionally checks the destinations of all 1,073 direct jumps and calls, instruction boundaries and 564 address fields. It requires GNU objdump with PE32 support. Use `python -m checks.audit --routines` with objdump on your PATH, or supply its location with `--objdump`. The game and normal checks work without it.
+
+Run `python -m checks.rebuild_windows` to repeat the build without comments or labels. Add `--baseline path\to\baseline-v2.exe` to check the three IDS1 saves in both directions with the original Windows executable.
 
 ## Scope
 

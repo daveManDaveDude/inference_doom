@@ -2,127 +2,118 @@
 # @specials
 8b3518025000
 # :line
-8b1e 85db 7421 # >sectors
+ad 93 85db 741e # >sectors
 837b2c30 7506 # >button
 8b5320 ff4204
 # :button
-837b4400 7e0a # >more
-ff4b44 7505 # >more
-e86cfeffff # >@toggle
-# :more
-83c604 ebd9 # >line
+837b4400 7ee8 # >line
+ff4b44 75e3 # >line
+e8c5feffff # >@toggle
+ebdc # >line
 
 # :sectors
-bf00005500
+bf00005500 bd80015000
 # :sector
-8b4714 83f808 0f8432000000 # >glow
-83f801 0f8455000000 # >blink
-83f802 0f844c000000 # >blink
-83f803 0f8443000000 # >blink
-83f80c 0f843a000000 # >blink
-83f80d 0f8431000000 # >blink
-e974000000 # >move
+8b4714 83f808 7411 # >glow
+83f80d 7771 # >move
+b90e300000 0fa3c1 7229 # >blink
+eb65 # >move
 # :glow
-a148015000 034738 83e03f 83f820 7c05 # >rising
+8b45c8 034738 83e03f 83f820 7c05 # >rising
 f7d8 83c03f
 # :rising
-8b4f1c 2b4f20 0fafc1 c1e805 034720 894710 e948000000 # >move
+8b4f1c 2b4f20 0fafc1 c1e805 034720 894710 eb3e # >move
 # :blink
-8b0d48015000 83f80c 7d03 # >sync
+8b4dc8 83f80c 7d03 # >sync
 034f38
 # :sync
-ba1f000000 83f802 741c # >fast
-83f80d 7417 # >fast
-83f801 7517 # >mask
-c1e902 81e1ff000000 0fb6890000a200 eb05 # >mask
+6a1f 5a 83f802 7419 # >fast
+83f80d 7414 # >fast
+83f801 7512 # >mask
+c1e902 0fb6c9 0fb6890000a200 eb03 # >mask
 # :fast
-ba0f000000
+6a0f 5a
 # :mask
 21d1 8b4720 83f905 0f4c471c 894710
 # :move
-8b5f24 85db 0f842b010000 # >next
-837f3000 7e35 # >moving
-ff4f30 0f851c010000 # >next
-83fb04 741d # >lift_sound
-83fb03 740c # >open_sound
-a12c02a000 e88c260000 # >@sound
-eb16 # >moving
-# :open_sound
-a12802a000 e880260000 # >@sound
-eb0a # >moving
-# :lift_sound
-a12402a000 e874260000 # >@sound
-
+8b5f24 85db 0f84f1000000 # >next
+837f3000 7e29 # >moving
+ff4f30 0f85e2000000 # >next
+# Play lift, open or close sound when the wait expires.
+a12c02a000 83fb04 7507 # >door
+a12402a000 eb0a # >play
+# :door
+83fb03 7505 # >play
+a12802a000
+# :play
+e803110000 # >@sound
 # :moving
-8d7704 83fb03 7617 # >step
-89fe 83fb08 7510 # >step
-f70548015000 03000000 0f85d1000000 # >next
+8d7704 83fb03 7611 # >step
+89fe 83fb08 750a # >step
+f645c803 0f85a9000000 # >next
 # :step
-8b06 8b4f28 39c8 0f8468000000 # >arrived
-0f8c50000000 # >up
-83fb03 0f873d000000 # >down
+8b06 8b4f28 39c8 744e # >arrived
+7c3e # >up
+83fb03 772f # >down
 # A closing door reverses when someone is in the way.
-3b3d58015000 7420 # >reverse
+3b7dd8 741d # >reverse
 ba00005600
 # :check
-3b1510025000 7328 # >down
-3b7a10 7509 # >another
-f74224 04000000 7505 # >reverse
+3b1510025000 731d # >down
+3b7a10 7506 # >another
+f6422404 7505 # >reverse
 # :another
-83c254 ebe5 # >check
+83c254 ebe8 # >check
 # :reverse
-8b4734 894728 a12802a000 e801260000 # >@sound
-e978000000 # >next
+8b4734 894728 a12802a000 eb65 # >sound
 # :down
 2b472c 39c8 0f4cc1 eb08 # >store
 # :up
 03472c 39c8 0f4fc1
 # :store
-8906 39c8 0f855c000000 # >next
+8906 39c8 7552 # >next
 # :arrived
-83fb02 7515 # >trip
-3b07 743d # >stop
-8b07 894728 c7473096000000 e942000000 # >next
+83fb02 7512 # >trip
+3b07 7436 # >stop
+8b07 894728 c7473096000000 eb3b # >next
 # :trip
-83fb04 7407 # >wait
-83fb03 7402 # >wait
-eb20 # >stop
+83fb04 7405 # >wait
+83fb03 751e # >stop
 # :wait
-3b4734 741b # >stop
-8b4734 894728 c7473069000000 83fb04 7415 # >stop_sound
-c747301a040000 eb16 # >next
+3b4734 7419 # >stop
+8b4734 894728 6a69 8f4730 83fb04 7412 # >stop_sound
+c747301a040000 eb13 # >next
 # :stop
-c7472400000000 83fb03 760a # >next
+83672400 83fb03 760a # >next
 # :stop_sound
-a11402a000 e884250000 # >@sound
+a11402a000
+# :sound
+e841100000 # >@sound
 # :next
-83c740 3b3d0c025000 0f8209feffff # >sector
+83c740 3b3d0c025000 0f8277feffff # >sector
 
 # Sector effects applied to the player.
-8b3d58015000 8b4714 83f809 753a # >damage
-837f3c00 0f85d1000000 # >done
-ff0588015000 c7473c01000000 c705d4015000 0029a000 c705d8015000 58000000
-a13402a000 e832250000 # >@sound
-e9a1000000 # >done
+8b7dd8 8b4714 83f809 7522 # >damage
+837f3c00 757a # >done
+ff4508 6a01 8f473c b80029a000 e85ff0ffff # >@message
+a13402a000 e905100000 # >@sound
 # :damage
-83f80b 0f855b000000 # >slime
-833d08015000 0a 7f19 # >hell
-c705e4015000 02000000 c705e8015000 32000000 e976000000 # >done
+83f80b 752f # >slime
+837d880a 7f0b # >hell
+6a02 8f4564 6a32 8f4568 c3
 # :hell
-c70540015000 00000000 f70548015000 1f000000 0f855c000000 # >done
-b814000000 e853000000 # >@damage_player
-833d08015000 00 7f49 # >done
-c70508015000 01000000 eb3d # >done
+8365c000 f645c81f 753e # >done
+6a14 58 e837000000 # >@damage_player
+837d8800 7f30 # >done
+6a01 8f4588 c3
 # :slime
-833da4015000 00 7f34 # >done
-f70548015000 1f000000 7528 # >done
-f30f2a07 0f2e0560015000 721b # >done
-83f807 7507 # >heavy
-b805000000 eb0a # >hurt
+837d2400 7f24 # >done
+f645c81f 751e # >done
+f30f2a07 0f2e45e0 7214 # >done
+83f807 7505 # >heavy
+6a05 58 eb0b # >@damage_player
 # :heavy
-83f810 750a # >done
-b814000000
-# :hurt
-e801000000 # >@damage_player
+83f810 7505 # >done
+6a14 58 eb01 # >@damage_player
 # :done
 c3

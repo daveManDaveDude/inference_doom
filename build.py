@@ -16,6 +16,11 @@ if __name__ == '__main__':
     try:
         image = b''.join((
             literal(native / 'headers.hex'),
+            literal(native / 'items.hex'),
+            literal(native / 'drawing.hex'),
+            literal(native / 'limits.hex'),
+            literal(native / 'host.hex'),
+            literal(native / 'header-padding.hex'),
             *(literal(path) for path in sorted((native / 'text').glob('*.hex'))),
             literal(native / 'alignment.hex'),
             literal(native / 'imports.hex'),
@@ -23,7 +28,9 @@ if __name__ == '__main__':
             literal(native / 'resources.hex'),
             (build / 'data/icons.bin').read_bytes(),
             literal(native / 'rebase.hex'),
-            (build / 'data/pointers.bin').read_bytes(),
+            # Copy the data relocation blocks without their old file padding.
+            (build / 'data/pointers.bin').read_bytes()[:0x19d18],
+            literal(native / 'reloc-padding.hex'),
         ))
     except FileNotFoundError as error:
         raise SystemExit(f'Missing {error.filename}. Run python prepare.py first.') from None
