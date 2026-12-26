@@ -1,5 +1,15 @@
 # Inference DOOM
 
+## TL;DR
+
+**Astra can beat optimised compiler output by writing machine code byte by byte for a specific processor and workload.**
+
+- **[DOOM](docs/chocolate-e1.md)** — For the same nine maps, Inference DOOM used **70.4% less x86 code** than our most compact GCC build of Chocolate Doom (15,680 versus 52,976 instruction bytes). The complete C executable was smaller once we included game data and packaging.
+- **[Prime sieve](docs/astra-prime-sieve.md)** — On our Ryzen 7 8700F, Astra beat the leading C and Rust entries we tested from Dave Plummer’s Primes project. Astra 4’s best five-second run scored **3,007,353 complete sieves** through one million.
+- **[Same algorithm, hand-coded versus Clang](benchmarks/prime-four/RESULTS.md)** — We gave Clang Astra 4’s algorithm in C. Astra 4 beat the fastest C build we tested in **all 12 eight-core rounds**, with a **4.65% median lead** in passes per second.
+
+## Results and experiments
+
 **[How Astra broke three million prime sieves in five seconds](docs/astra-prime-sieve.md)** On the Ryzen 7 8700F, Astra 4 completed **3,007,353** full sieves through one million in its best scored run. Four of twelve runs cleared three million. The median was 2,994,932.5. We borrowed an idea from Clang, then found a one-line C change that sped Clang up by 12.83%. Astra 4 won all twelve eight-core rounds against the faster C build, with a 4.65% median paired lead. [Read the illustrated report](output/pdf/astra-prime-sieve.pdf), [inspect the results](benchmarks/prime-four/RESULTS.md) or [run the race](benchmarks/prime-four/README.md).
 
 **The v2.2.0 Windows release uses 15,680 bytes of machine code.** Starting from v2.1.0, the x86 rewrite saved 17,323 instruction bytes and added 284 bytes of tables. The Apple Silicon executable remains byte-identical. See the [measurements and verification results](docs/windows-results.md).
