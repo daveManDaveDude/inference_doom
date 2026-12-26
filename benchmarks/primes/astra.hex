@@ -1,0 +1,150 @@
+# Astra, System V x86-64. One full wheel-30 sieve.
+# RDI output, ESI inclusive limit, EDX bytes, RCX 64-byte aligned scratch.
+# @entry
+53 55 4154 4155 4156 4157     # save nonvolatile registers
+4883ec30                     # four (period,phase) slots and a byte offset
+57 52                         # destination and byte count
+b821010000 39c6 0f42f0 56    # run the presieve even for limits below 17^2
+4989cc 41bd79420000           # R12 = template, R13d = 17017
+4c8db180420000               # R14 = tile at scratch + 17024
+4c8d3d5c040000               # R15 = >@wheel
+4889cf b950080000 31c0 f348ab # clear 2128 qwords including template padding
+89442438                     # initially no queued tiles
+31db bd1e000000               # byte zero, wheel slots for 7,11,13,17
+# @factor
+f30fbcc5 c4e250f3cd          # tzcnt eax,ebp / blsr ebp,ebp
+410fb63407 6bd31e 01d6       # ESI = p = residue + 30*b
+89f2 0fafd2                  # p*p
+81fea7000000 7705            # above tile cutoff of 167?
+3b1424 7614                  # still in bounds, fast path
+837c243800                    # finish any partial group, then replay this factor
+0f8520020000                 # >@fill
+3b1424
+0f8742010000                 # >@done
+b989888888 480fafd1 48c1ea24 # A = floor(p*p/30)
+c1e004 498d7c0708            # address of eight wheel coefficient pairs
+8d8300010000 c5f96ec0        # little endian pair (b,1)
+c4e27979c0 c4e2790407        # broadcast word, multiply-add into eight offsets
+498d3c14 4489e8 29d0 89c2   # RDI = array+A, EDX = bytes-A
+53 55                         # save factor search state
+c5f9c5c000 c5f9c5d801 c5f9c5e802 c5f9c5c803
+c579c5c004 c579c5c805 c579c5d006 c579c5d807
+81fea7000000                 # small prime cutoff, inclusive
+0f86ea000000                 # >@tile
+39f2 722d                    # >@partial
+# @scatter
+800c0701 800c1f02 800c2f04 800c0f08
+42800c0710 42800c0f20 42800c1740 42800c1f80
+4801f7 29f2 39f2             # advance to next period
+73d3                          # >@scatter
+# @partial
+39d0 7304 800c0701           # last period, only mark bytes in range
+39d3 7304 800c1f02
+39d5 7304 800c2f04
+39d1 7304 800c0f08
+4139d0 7305 42800c0710
+4139d1 7305 42800c0f20
+4139d2 7305 42800c1740
+4139d3 7305 42800c1f80
+# @advance
+5d 5b
+# @resume
+85ed
+0f85dafeffff                 # >@factor
+4c3b642410                   # template complete?
+7514                          # >@project
+# @scan
+ffc3 410fb62c1c 81f5ff000000 # b++, read complement of composite flags
+74f1                          # >@scan
+e9bffeffff                    # >@factor
+# @project
+41c604241e                   # mark presieve primes only in repeated copies
+488b7c2410 8b542408
+# @copy
+4c89e6 4489e9 39ca 0f42ca    # min(remaining,17017)
+29ca f3a4 85d2
+75ed                          # >@copy
+4c8b642410 448b6c2408 41c6042401 # restore 7,11,13,17 and mark 1
+bde0000000                    # remaining slots of byte 0
+e985feffff                    # >@factor
+# @done
+c5f877 4883c448 415f 415e 415d 415c 5d 5b c3
+# @tile
+62f17d48efc0                 # zero the small tile
+62d1fd487f06 62d1fd487f4601
+62d1fd487f4602 62d1fd487f4603
+41800c0601 41800c1e02 41800c2e04 41800c0e08
+43800c0610 43800c0e20 43800c1640 43800c1e80
+89f0
+# @double
+62d1fd486f06 62d1fd486f4e01 62d1fd486f5602 62d1fd486f5e03
+62d1fe487f0406 62d1fe487f4c0601 62d1fe487f540602 62d1fe487f5c0603
+3d00010000 8d0400            # double until we have a period >= 256 and a 256-byte overhang
+72bc                          # >@double
+d1e8 5d 5b                   # EAX = period, recover search state
+4429e7 8d4b01 0fafce 29f9    # phase = (b+1)*p - A
+8b542438 89441418 894c141c   # save period and phase
+4981c600030000 83c208 89542438 83fa20
+0f85d0feffff                 # >@resume
+eb2f                         # >@flush
+# @fill
+0fabc5 8b542438              # put current slot back
+# @empty
+4c89f7 31c0 b940000000 f348ab # pad incomplete group with a zero tile
+c744141800010000 8944141c
+4981c600030000 83c208 83fa20
+75d8                         # >@empty
+# @flush
+4981ee000c0000 c744243800000000 # rewind scratch and reset queue
+53 55 4156 41ff3424          # preserve b, flags, tile base, first 8 output bytes
+4c89e7 4489ea                # destination, remaining bytes
+448b442438 8b44243c          # R8D period and EAX phase
+448b4c2440 8b5c2444          # R9D, EBX
+448b542448 8b4c244c          # R10D, ECX
+448b5c2450 8b6c2454          # R11D, EBP
+81fa00010000
+0f8209010000                 # >@short
+# @wide
+# Merge four tiles in one read-modify-write of each output cache line.
+62f1fd486f07 62d17d48eb0406
+62d1fe486f4c1e0c 62d17548eb4c0e18 62d3754825442e24fe 62f1fd487f07
+62f1fd486f4701 62d17d48eb440601
+62d1fe486f4c1e0d 62d17548eb4c0e19 62d3754825442e25fe 62f1fd487f4701
+62f1fd486f4702 62d17d48eb440602
+62d1fe486f4c1e0e 62d17548eb4c0e1a 62d3754825442e26fe 62f1fd487f4702
+62f1fd486f4703 62d17d48eb440603
+62d1fe486f4c1e0f 62d17548eb4c0e1b 62d3754825442e27fe 62f1fd487f4703
+# Advance all four phases modulo their expanded periods.
+0500010000 89c6 4429c6 0f43c6
+81c300010000 89de 4429ce 0f43de
+81c100010000 89ce 4429d6 0f43ce
+81c500010000 89ee 4429de 0f43ee
+4881c700010000 81ea00010000 81fa00010000
+0f83f7feffff                 # >@wide
+# @short
+85d2
+7452                         # >@finish
+# @tail
+48c7c6ffffffff 83fa40 7308
+c4e2e9f7f6 48f7d6            # (1<<remaining)-1 for fewer than 64 bytes
+c4e1fb92ce
+62f17fc96f07 62d17d48eb0406
+62d1fe486f4c1e0c 62d17548eb4c0e18 62d3754825442e24fe 62f17f497f07
+4983c640 4883c740 83ea40
+77ae                         # >@tail
+# @finish
+5e 415e 5d 5b 4c3b642410
+0f8506fdffff                 # template goes directly to >@project
+49893424                     # restore all primes through 239
+e9dafcffff                   # >@resume
+# @wheel
+01070b0d1113171d             # residues modulo 30
+# (k, carry) pairs ordered by output bit, one row per factor residue
+000006000a000c001000120016001c00
+0602180610040c030401000016050a02
+0000060214070c041a09120602000802
+180b060304021208100700001c0c0a04
+0604180e1a0f0c070e0800000201140b
+0000180f0a06120b04020c071c11160d
+181306050e0b120e1a1400000806140f
+00001817141312110e0d0c0b08070201

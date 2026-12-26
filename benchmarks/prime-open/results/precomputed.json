@@ -1,0 +1,216 @@
+{
+  "compilers": [
+    "SBCL 2.2.9.debian",
+    "LDC - the LLVM D compiler (1.36.0):",
+    "Ubuntu clang version 17.0.6 (9ubuntu1)"
+  ],
+  "runs": [
+    {
+      "round": 1,
+      "name": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit",
+      "result": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit;2098144492;5.00004;16;algorithm=other,bits=1,faithful=no",
+      "validation": "Passes: 2098144492, Time: 5 secs, 44 \u03bcs, and 7 hnsecs, Avg: 0 hnsecs, Limit: 1000000, Count: 78498, Valid: true",
+      "loops_per_sec": 419625541.3956688,
+      "program_wall_s": 55.06451,
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "stdout": "BradleyChatha-Single-SieveCT-1bit;17282;5.00005;1;algorithm=base,bits=1,faithful=no\nBradleyChatha-MultistaticThreads-SieveCT-1bit;144115;5.00049;16;algorithm=base,bits=1,faithful=no\nBradleyChatha-Single-SieveRT-1bit;15366;5.00005;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRT-1bit;109289;5.00061;16;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTBX-8bit;15162;5.00002;1;algorithm=base,bits=8,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit;2098144492;5.00004;16;algorithm=other,bits=1,faithful=no\nBradleyChatha-Single-SieveRTB1_16-1bit;15487;5.00025;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTB1_32-1bit;18694;5.00009;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTB1_64-1bit;16361;5.00024;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRTB1_32-1bit;117026;5.00052;16;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTBX-64bit;6074;5.00064;1;algorithm=base,bits=64,faithful=yes",
+      "stderr": "Passes: 17282, Time: 5 secs and 46 \u03bcs, Avg: 289 \u03bcs and 3 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 144115, Time: 5 secs, 486 \u03bcs, and 9 hnsecs, Avg: 34 \u03bcs and 6 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 15366, Time: 5 secs and 50 \u03bcs, Avg: 325 \u03bcs and 3 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 109289, Time: 5 secs, 609 \u03bcs, and 2 hnsecs, Avg: 45 \u03bcs and 7 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 15162, Time: 5 secs, 17 \u03bcs, and 8 hnsecs, Avg: 329 \u03bcs and 7 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 2098144492, Time: 5 secs, 44 \u03bcs, and 7 hnsecs, Avg: 0 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 15487, Time: 5 secs, 247 \u03bcs, and 1 hnsec, Avg: 322 \u03bcs and 8 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 18694, Time: 5 secs, 90 \u03bcs, and 2 hnsecs, Avg: 267 \u03bcs and 4 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 16361, Time: 5 secs, 236 \u03bcs, and 9 hnsecs, Avg: 305 \u03bcs and 6 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 117026, Time: 5 secs, 521 \u03bcs, and 1 hnsec, Avg: 42 \u03bcs and 7 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 6074, Time: 5 secs, 638 \u03bcs, and 7 hnsecs, Avg: 823 \u03bcs and 2 hnsecs, Limit: 1000000, Count: 78498, Valid: true"
+    },
+    {
+      "round": 1,
+      "name": "mayerrobert-cl-hashdot",
+      "result": "mayerrobert-cl-hashdot;882470726;5.000544;1;algorithm=base,faithful=no,bits=1",
+      "validation": "Algorithm: base  Passes: 882470726  Time: 5.000544  Avg: 0.0000056665267 ms  Count: 78498  Valid: yes",
+      "loops_per_sec": 176474944.7260138,
+      "program_wall_s": 10.25859,
+      "cpus": [
+        6
+      ],
+      "stdout": "mayerrobert-cl;8874;5.003013;1;algorithm=base,faithful=yes,bits=1\nmayerrobert-cl-hashdot;882470726;5.000544;1;algorithm=base,faithful=no,bits=1",
+      "stderr": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, ...\nAlgorithm: base  Passes: 8874  Time: 5.003013  Avg: 0.5637833 ms  Count: 78498  Valid: yes\n2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, ...\nAlgorithm: base  Passes: 882470726  Time: 5.000544  Avg: 0.0000056665267 ms  Count: 78498  Valid: yes"
+    },
+    {
+      "round": 1,
+      "name": "flo80_pol_constexpr",
+      "result": "flo80_pol_constexpr;893029962;5.001019;16;algorithm=base,faithful=no,bits=1",
+      "validation": "Passes: 893029962, Time: 5.001019, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1",
+      "loops_per_sec": 178569599.9155372,
+      "program_wall_s": 10.02894,
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "stdout": "Computing primes to 1000000 on 16 threads for 5 seconds.\nPasses: 893029962, Time: 5.001019, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1\n\nflo80_pol_constexpr;893029962;5.001019;16;algorithm=base,faithful=no,bits=1\nComputing primes to 1000000 on 1 thread for 5 seconds.\nPasses: 251758182, Time: 5.000513, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1\n\nflo80_pol_constexpr;251758182;5.000513;1;algorithm=base,faithful=no,bits=1",
+      "stderr": ""
+    },
+    {
+      "round": 2,
+      "name": "mayerrobert-cl-hashdot",
+      "result": "mayerrobert-cl-hashdot;879084421;5.003916;1;algorithm=base,faithful=no,bits=1",
+      "validation": "Algorithm: base  Passes: 879084421  Time: 5.003916  Avg: 0.0000056921904 ms  Count: 78498  Valid: yes",
+      "loops_per_sec": 175679292.1783659,
+      "program_wall_s": 10.2582,
+      "cpus": [
+        6
+      ],
+      "stdout": "mayerrobert-cl;8706;5.003513;1;algorithm=base,faithful=yes,bits=1\nmayerrobert-cl-hashdot;879084421;5.003916;1;algorithm=base,faithful=no,bits=1",
+      "stderr": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, ...\nAlgorithm: base  Passes: 8706  Time: 5.003513  Avg: 0.5747201 ms  Count: 78498  Valid: yes\n2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, ...\nAlgorithm: base  Passes: 879084421  Time: 5.003916  Avg: 0.0000056921904 ms  Count: 78498  Valid: yes"
+    },
+    {
+      "round": 2,
+      "name": "flo80_pol_constexpr",
+      "result": "flo80_pol_constexpr;670546958;5.000749;16;algorithm=base,faithful=no,bits=1",
+      "validation": "Passes: 670546958, Time: 5.000749, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1",
+      "loops_per_sec": 134089305.02210769,
+      "program_wall_s": 10.02923,
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "stdout": "Computing primes to 1000000 on 16 threads for 5 seconds.\nPasses: 670546958, Time: 5.000749, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1\n\nflo80_pol_constexpr;670546958;5.000749;16;algorithm=base,faithful=no,bits=1\nComputing primes to 1000000 on 1 thread for 5 seconds.\nPasses: 247378505, Time: 5.000547, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1\n\nflo80_pol_constexpr;247378505;5.000547;1;algorithm=base,faithful=no,bits=1",
+      "stderr": ""
+    },
+    {
+      "round": 2,
+      "name": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit",
+      "result": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit;2241992898;5.00003;16;algorithm=other,bits=1,faithful=no",
+      "validation": "Passes: 2241992898, Time: 5 secs, 28 \u03bcs, and 7 hnsecs, Avg: 0 hnsecs, Limit: 1000000, Count: 78498, Valid: true",
+      "loops_per_sec": 448395889.2246647,
+      "program_wall_s": 55.07413,
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "stdout": "BradleyChatha-Single-SieveCT-1bit;16957;5.00009;1;algorithm=base,bits=1,faithful=no\nBradleyChatha-MultistaticThreads-SieveCT-1bit;145217;5.00042;16;algorithm=base,bits=1,faithful=no\nBradleyChatha-Single-SieveRT-1bit;15335;5.00001;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRT-1bit;109981;5.00163;16;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTBX-8bit;16443;5.00011;1;algorithm=base,bits=8,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit;2241992898;5.00003;16;algorithm=other,bits=1,faithful=no\nBradleyChatha-Single-SieveRTB1_16-1bit;14831;5.00081;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTB1_32-1bit;18979;5.00088;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTB1_64-1bit;16337;5.00004;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRTB1_32-1bit;113641;5.00131;16;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTBX-64bit;2467;5.00218;1;algorithm=base,bits=64,faithful=yes",
+      "stderr": "Passes: 16957, Time: 5 secs, 87 \u03bcs, and 3 hnsecs, Avg: 294 \u03bcs and 8 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 145217, Time: 5 secs and 424 \u03bcs, Avg: 34 \u03bcs and 4 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 15335, Time: 5 secs, 6 \u03bcs, and 8 hnsecs, Avg: 326 \u03bcs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 109981, Time: 5 secs, 1 ms, 632 \u03bcs, and 1 hnsec, Avg: 45 \u03bcs and 4 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 16443, Time: 5 secs, 110 \u03bcs, and 9 hnsecs, Avg: 304 \u03bcs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 2241992898, Time: 5 secs, 28 \u03bcs, and 7 hnsecs, Avg: 0 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 14831, Time: 5 secs, 812 \u03bcs, and 9 hnsecs, Avg: 337 \u03bcs and 1 hnsec, Limit: 1000000, Count: 78498, Valid: true\nPasses: 18979, Time: 5 secs, 876 \u03bcs, and 2 hnsecs, Avg: 263 \u03bcs and 4 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 16337, Time: 5 secs, 36 \u03bcs, and 2 hnsecs, Avg: 306 \u03bcs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 113641, Time: 5 secs, 1 ms, 312 \u03bcs, and 7 hnsecs, Avg: 44 \u03bcs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 2467, Time: 5 secs, 2 ms, and 176 \u03bcs, Avg: 2 ms, 27 \u03bcs, and 6 hnsecs, Limit: 1000000, Count: 78498, Valid: true"
+    },
+    {
+      "round": 3,
+      "name": "flo80_pol_constexpr",
+      "result": "flo80_pol_constexpr;896580883;5.001042;16;algorithm=base,faithful=no,bits=1",
+      "validation": "Passes: 896580883, Time: 5.001042, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1",
+      "loops_per_sec": 179278814.8949759,
+      "program_wall_s": 10.02853,
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "stdout": "Computing primes to 1000000 on 16 threads for 5 seconds.\nPasses: 896580883, Time: 5.001042, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1\n\nflo80_pol_constexpr;896580883;5.001042;16;algorithm=base,faithful=no,bits=1\nComputing primes to 1000000 on 1 thread for 5 seconds.\nPasses: 251954364, Time: 5.000934, Avg: 0.000000, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1\n\nflo80_pol_constexpr;251954364;5.000934;1;algorithm=base,faithful=no,bits=1",
+      "stderr": ""
+    },
+    {
+      "round": 3,
+      "name": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit",
+      "result": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit;2204858012;5.00001;16;algorithm=other,bits=1,faithful=no",
+      "validation": "Passes: 2204858012, Time: 5 secs, 5 \u03bcs, and 7 hnsecs, Avg: 0 hnsecs, Limit: 1000000, Count: 78498, Valid: true",
+      "loops_per_sec": 440970720.4585591,
+      "program_wall_s": 55.06785,
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "stdout": "BradleyChatha-Single-SieveCT-1bit;16895;5.00026;1;algorithm=base,bits=1,faithful=no\nBradleyChatha-MultistaticThreads-SieveCT-1bit;144041;5.00047;16;algorithm=base,bits=1,faithful=no\nBradleyChatha-Single-SieveRT-1bit;15310;5.00017;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRT-1bit;109595;5.00058;16;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTBX-8bit;15497;5.00002;1;algorithm=base,bits=8,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit;2204858012;5.00001;16;algorithm=other,bits=1,faithful=no\nBradleyChatha-Single-SieveRTB1_16-1bit;15404;5.00004;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTB1_32-1bit;18588;5.00017;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTB1_64-1bit;16078;5.00004;1;algorithm=base,bits=1,faithful=yes\nBradleyChatha-MultistaticThreads-SieveRTB1_32-1bit;115586;5.00053;16;algorithm=base,bits=1,faithful=yes\nBradleyChatha-Single-SieveRTBX-64bit;2473;5.00068;1;algorithm=base,bits=64,faithful=yes",
+      "stderr": "Passes: 16895, Time: 5 secs, 260 \u03bcs, and 5 hnsecs, Avg: 295 \u03bcs and 9 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 144041, Time: 5 secs, 469 \u03bcs, and 2 hnsecs, Avg: 34 \u03bcs and 7 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 15310, Time: 5 secs, 168 \u03bcs, and 5 hnsecs, Avg: 326 \u03bcs and 5 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 109595, Time: 5 secs, 575 \u03bcs, and 5 hnsecs, Avg: 45 \u03bcs and 6 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 15497, Time: 5 secs and 20 \u03bcs, Avg: 322 \u03bcs and 6 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 2204858012, Time: 5 secs, 5 \u03bcs, and 7 hnsecs, Avg: 0 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 15404, Time: 5 secs, 43 \u03bcs, and 6 hnsecs, Avg: 324 \u03bcs and 5 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 18588, Time: 5 secs, 168 \u03bcs, and 9 hnsecs, Avg: 268 \u03bcs and 9 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 16078, Time: 5 secs, 40 \u03bcs, and 3 hnsecs, Avg: 310 \u03bcs and 9 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 115586, Time: 5 secs, 525 \u03bcs, and 6 hnsecs, Avg: 43 \u03bcs and 2 hnsecs, Limit: 1000000, Count: 78498, Valid: true\nPasses: 2473, Time: 5 secs, 678 \u03bcs, and 9 hnsecs, Avg: 2 ms, 22 \u03bcs, and 1 hnsec, Limit: 1000000, Count: 78498, Valid: true"
+    },
+    {
+      "round": 3,
+      "name": "mayerrobert-cl-hashdot",
+      "result": "mayerrobert-cl-hashdot;877551061;5.002162;1;algorithm=base,faithful=no,bits=1",
+      "validation": "Algorithm: base  Passes: 877551061  Time: 5.002162  Avg: 0.000005700138 ms  Count: 78498  Valid: yes",
+      "loops_per_sec": 175434354.38516384,
+      "program_wall_s": 10.25854,
+      "cpus": [
+        6
+      ],
+      "stdout": "mayerrobert-cl;8679;5.000584;1;algorithm=base,faithful=yes,bits=1\nmayerrobert-cl-hashdot;877551061;5.002162;1;algorithm=base,faithful=no,bits=1",
+      "stderr": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, ...\nAlgorithm: base  Passes: 8679  Time: 5.000584  Avg: 0.5761705 ms  Count: 78498  Valid: yes\n2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, ...\nAlgorithm: base  Passes: 877551061  Time: 5.002162  Avg: 0.000005700138 ms  Count: 78498  Valid: yes"
+    }
+  ]
+}

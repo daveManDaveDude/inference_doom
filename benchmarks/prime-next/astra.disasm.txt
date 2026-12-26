@@ -1,0 +1,326 @@
+   0:  53                              push rbx
+   1:  55                              push rbp
+   2:  41 54                           push r12
+   4:  41 55                           push r13
+   6:  41 56                           push r14
+   8:  41 57                           push r15
+   a:  56                              push rsi
+   b:  48 83 ec 20                     sub rsp, 0x20
+   f:  49 89 fc                        mov r12, rdi
+  12:  41 89 d5                        mov r13d, edx
+  15:  49 89 ce                        mov r14, rcx
+  18:  4c 8d 3d 15 05 00 00            lea r15, [rip + 0x515]
+  1f:  49 8d be 00 4a 00 00            lea rdi, [r14 + 0x4a00]
+  26:  31 db                           xor ebx, ebx
+  28:  45 31 c9                        xor r9d, r9d
+  2b:  ff c3                           inc ebx
+  2d:  89 d8                           mov eax, ebx
+  2f:  e8 49 04 00 00                  call 0x47d
+  34:  4c 0b 0f                        or r9, qword ptr [rdi]
+  37:  83 fb 03                        cmp ebx, 0x3
+  3a:  75 ef                           jne 0x2b
+  3c:  49 83 f1 0f                     xor r9, 0xf
+  40:  4c 89 4c 24 10                  mov qword ptr [rsp + 0x10], r9
+  45:  41 83 fd 08                     cmp r13d, 0x8
+  49:  77 12                           ja 0x5d
+  4b:  48 8d 74 24 10                  lea rsi, [rsp + 0x10]
+  50:  4c 89 e7                        mov rdi, r12
+  53:  44 89 e9                        mov ecx, r13d
+  56:  f3 a4                           rep movsb byte ptr es:[rdi], byte ptr [rsi]
+  58:  e9 0e 04 00 00                  jmp 0x46b
+  5d:  49 f7 d1                        not r9
+  60:  31 db                           xor ebx, ebx
+  62:  f3 49 0f bc c1                  tzcnt rax, r9
+  67:  c4 c2 b0 f3 c9                  blsr r9, r9
+  6c:  41 88 84 1e 00 4e 00 00         mov byte ptr [r14 + rbx + 0x4e00], al
+  74:  ff c3                           inc ebx
+  76:  83 fb 20                        cmp ebx, 0x20
+  79:  75 e7                           jne 0x62
+  7b:  c4 e1 ec 47 d2                  kxorq k2, k2, k2
+  80:  31 db                           xor ebx, ebx
+  82:  4c 89 f5                        mov rbp, r14
+  85:  45 31 db                        xor r11d, r11d
+  88:  41 0f b6 84 1e 00 4e 00 00      movzx eax, byte ptr [r14 + rbx + 0x4e00]
+  91:  49 8d be 00 4a 00 00            lea rdi, [r14 + 0x4a00]
+  98:  e8 e0 03 00 00                  call 0x47d
+  9d:  41 89 c0                        mov r8d, eax
+  a0:  41 89 f2                        mov r10d, esi
+  a3:  b8 1f 00 00 00                  mov eax, 0x1f
+  a8:  29 d8                           sub eax, ebx
+  aa:  41 0f b6 84 06 00 4e 00 00      movzx eax, byte ptr [r14 + rax + 0x4e00]
+  b3:  48 81 c7 00 02 00 00            add rdi, 0x200
+  ba:  e8 be 03 00 00                  call 0x47d
+  bf:  41 89 c1                        mov r9d, eax
+  c2:  41 0f af f2                     imul esi, r10d
+  c6:  42 89 34 9c                     mov dword ptr [rsp + 4*r11], esi
+  ca:  81 c6 80 00 00 00               add esi, 0x80
+  d0:  48 89 e8                        mov rax, rbp
+  d3:  31 d2                           xor edx, edx
+  d5:  31 c9                           xor ecx, ecx
+  d7:  62 f1 fe 48 6f 44 17 f8         vmovdqu64 zmm0, zmmword ptr [rdi + rdx - 0x200]
+  df:  62 f1 7d 48 eb 04 0f            vpord zmm0, zmm0, zmmword ptr [rdi + rcx]
+  e6:  62 f1 fd 48 7f 00               vmovdqa64 zmmword ptr [rax], zmm0
+  ec:  83 c2 40                        add edx, 0x40
+  ef:  41 89 d2                        mov r10d, edx
+  f2:  44 29 c2                        sub edx, r8d
+  f5:  41 0f 42 d2                     cmovb edx, r10d
+  f9:  83 c1 40                        add ecx, 0x40
+  fc:  41 89 ca                        mov r10d, ecx
+  ff:  44 29 c9                        sub ecx, r9d
+ 102:  41 0f 42 ca                     cmovb ecx, r10d
+ 106:  48 83 c0 40                     add rax, 0x40
+ 10a:  83 ee 40                        sub esi, 0x40
+ 10d:  77 c8                           ja 0xd7
+ 10f:  83 c3 04                        add ebx, 0x4
+ 112:  48 81 c5 00 12 00 00            add rbp, 0x1200
+ 119:  41 ff c3                        inc r11d
+ 11c:  41 83 fb 04                     cmp r11d, 0x4
+ 120:  0f 85 62 ff ff ff               jne 0x88
+ 126:  83 eb 0f                        sub ebx, 0xf
+ 129:  53                              push rbx
+ 12a:  41 55                           push r13
+ 12c:  49 8d ae 00 1b 00 00            lea rbp, [r14 + 0x1b00]
+ 133:  4c 89 e7                        mov rdi, r12
+ 136:  44 89 ee                        mov esi, r13d
+ 139:  44 8b 44 24 10                  mov r8d, dword ptr [rsp + 0x10]
+ 13e:  44 8b 4c 24 14                  mov r9d, dword ptr [rsp + 0x14]
+ 143:  44 8b 54 24 18                  mov r10d, dword ptr [rsp + 0x18]
+ 148:  44 8b 5c 24 1c                  mov r11d, dword ptr [rsp + 0x1c]
+ 14d:  31 c0                           xor eax, eax
+ 14f:  31 c9                           xor ecx, ecx
+ 151:  31 d2                           xor edx, edx
+ 153:  31 db                           xor ebx, ebx
+ 155:  81 fe 80 00 00 00               cmp esi, 0x80
+ 15b:  0f 82 a6 00 00 00               jb 0x207
+ 161:  62 f1 fe 48 6f 44 05 94         vmovdqu64 zmm0, zmmword ptr [rbp + rax - 0x1b00]
+ 169:  62 f1 fe 48 6f 4c 0d dc         vmovdqu64 zmm1, zmmword ptr [rbp + rcx - 0x900]
+ 171:  62 f3 75 48 25 44 15 24 fe      vpternlogd zmm0, zmm1, zmmword ptr [rbp + rdx + 0x900], 0xfe
+ 17a:  62 f1 7d 48 eb 44 1d 6c         vpord zmm0, zmm0, zmmword ptr [rbp + rbx + 0x1b00]
+ 182:  62 f1 7d 4a eb 07               vpord zmm0 {k2}, zmm0, zmmword ptr [rdi]
+ 188:  62 f1 fd 48 7f 07               vmovdqa64 zmmword ptr [rdi], zmm0
+ 18e:  62 f1 fe 48 6f 44 05 95         vmovdqu64 zmm0, zmmword ptr [rbp + rax - 0x1ac0]
+ 196:  62 f1 fe 48 6f 4c 0d dd         vmovdqu64 zmm1, zmmword ptr [rbp + rcx - 0x8c0]
+ 19e:  62 f3 75 48 25 44 15 25 fe      vpternlogd zmm0, zmm1, zmmword ptr [rbp + rdx + 0x940], 0xfe
+ 1a7:  62 f1 7d 48 eb 44 1d 6d         vpord zmm0, zmm0, zmmword ptr [rbp + rbx + 0x1b40]
+ 1af:  62 f1 7d 4a eb 47 01            vpord zmm0 {k2}, zmm0, zmmword ptr [rdi + 0x40]
+ 1b6:  62 f1 fd 48 7f 47 01            vmovdqa64 zmmword ptr [rdi + 0x40], zmm0
+ 1bd:  83 e8 80                        sub eax, -0x80
+ 1c0:  41 89 c5                        mov r13d, eax
+ 1c3:  44 29 c0                        sub eax, r8d
+ 1c6:  41 0f 42 c5                     cmovb eax, r13d
+ 1ca:  83 e9 80                        sub ecx, -0x80
+ 1cd:  41 89 cd                        mov r13d, ecx
+ 1d0:  44 29 c9                        sub ecx, r9d
+ 1d3:  41 0f 42 cd                     cmovb ecx, r13d
+ 1d7:  83 ea 80                        sub edx, -0x80
+ 1da:  41 89 d5                        mov r13d, edx
+ 1dd:  44 29 d2                        sub edx, r10d
+ 1e0:  41 0f 42 d5                     cmovb edx, r13d
+ 1e4:  83 eb 80                        sub ebx, -0x80
+ 1e7:  41 89 dd                        mov r13d, ebx
+ 1ea:  44 29 db                        sub ebx, r11d
+ 1ed:  41 0f 42 dd                     cmovb ebx, r13d
+ 1f1:  48 83 ef 80                     sub rdi, -0x80
+ 1f5:  81 ee 80 00 00 00               sub esi, 0x80
+ 1fb:  81 fe 80 00 00 00               cmp esi, 0x80
+ 201:  0f 83 5a ff ff ff               jae 0x161
+ 207:  85 f6                           test esi, esi
+ 209:  74 50                           je 0x25b
+ 20b:  49 c7 c3 ff ff ff ff            mov r11, -0x1
+ 212:  c4 42 c8 f5 db                  bzhi r11, r11, rsi
+ 217:  c4 c1 fb 92 cb                  kmovq k1, r11
+ 21c:  c4 e1 f4 41 da                  kandq k3, k1, k2
+ 221:  62 f1 7f cb 6f 07               vmovdqu8 zmm0 {k3} {z}, zmmword ptr [rdi]
+ 227:  62 f1 7d 48 eb 44 05 94         vpord zmm0, zmm0, zmmword ptr [rbp + rax - 0x1b00]
+ 22f:  62 f1 fe 48 6f 4c 0d dc         vmovdqu64 zmm1, zmmword ptr [rbp + rcx - 0x900]
+ 237:  62 f1 75 48 eb 4c 15 24         vpord zmm1, zmm1, zmmword ptr [rbp + rdx + 0x900]
+ 23f:  62 f3 75 48 25 44 1d 6c fe      vpternlogd zmm0, zmm1, zmmword ptr [rbp + rbx + 0x1b00], 0xfe
+ 248:  62 f1 7f 49 7f 07               vmovdqu8 zmmword ptr [rdi] {k1}, zmm0
+ 24e:  48 83 c5 40                     add rbp, 0x40
+ 252:  48 83 c7 40                     add rdi, 0x40
+ 256:  83 ee 40                        sub esi, 0x40
+ 259:  77 b0                           ja 0x20b
+ 25b:  41 5d                           pop r13
+ 25d:  5b                              pop rbx
+ 25e:  c4 e1 ec 46 d2                  kxnorq k2, k2, k2
+ 263:  83 fb 04                        cmp ebx, 0x4
+ 266:  0f 85 16 fe ff ff               jne 0x82
+ 26c:  48 8b 44 24 10                  mov rax, qword ptr [rsp + 0x10]
+ 271:  49 89 04 24                     mov qword ptr [r12], rax
+ 275:  81 7c 24 20 e4 57 00 00         cmp dword ptr [rsp + 0x20], 0x57e4
+ 27d:  0f 82 e8 01 00 00               jb 0x46b
+ 283:  8b 44 24 20                     mov eax, dword ptr [rsp + 0x20]
+ 287:  31 d2                           xor edx, edx
+ 289:  b9 c0 7a 10 00                  mov ecx, 0x107ac0
+ 28e:  f7 f1                           div ecx
+ 290:  44 69 e8 f0 00 00 00            imul r13d, eax, 0xf0
+ 297:  44 89 6c 24 18                  mov dword ptr [rsp + 0x18], r13d
+ 29c:  41 6b c5 1e                     imul eax, r13d, 0x1e
+ 2a0:  89 44 24 1c                     mov dword ptr [rsp + 0x1c], eax
+ 2a4:  45 31 c0                        xor r8d, r8d
+ 2a7:  45 85 ed                        test r13d, r13d
+ 2aa:  41 0f 94 c0                     sete r8b
+ 2ae:  45 69 c0 01 01 01 01            imul r8d, r8d, 0x1010101
+ 2b5:  4c 89 f7                        mov rdi, r14
+ 2b8:  b9 08 00 00 00                  mov ecx, 0x8
+ 2bd:  44 89 87 00 08 00 00            mov dword ptr [rdi + 0x800], r8d
+ 2c4:  48 81 c7 00 01 00 00            add rdi, 0x100
+ 2cb:  ff c9                           dec ecx
+ 2cd:  75 ee                           jne 0x2bd
+ 2cf:  49 b9 01 01 01 01 01 01 01 01   movabs r9, 0x101010101010101
+ 2d9:  4c 89 4c 24 08                  mov qword ptr [rsp + 0x8], r9
+ 2de:  4d 89 c8                        mov r8, r9
+ 2e1:  49 c1 e0 02                     shl r8, 0x2
+ 2e5:  31 c9                           xor ecx, ecx
+ 2e7:  4b 8d 34 2c                     lea rsi, [r12 + r13]
+ 2eb:  4d 89 04 ce                     mov qword ptr [r14 + 8*rcx], r8
+ 2ef:  4c 89 c0                        mov rax, r8
+ 2f2:  49 8d 96 00 08 00 00            lea rdx, [r14 + 0x800]
+ 2f9:  0f b6 f8                        movzx edi, al
+ 2fc:  88 0c 3a                        mov byte ptr [rdx + rdi], cl
+ 2ff:  0f b6 fc                        movzx edi, ah
+ 302:  88 8c 3a 00 01 00 00            mov byte ptr [rdx + rdi + 0x100], cl
+ 309:  48 c1 e8 10                     shr rax, 0x10
+ 30d:  48 81 c2 00 02 00 00            add rdx, 0x200
+ 314:  48 85 c0                        test rax, rax
+ 317:  75 e0                           jne 0x2f9
+ 319:  0f b6 04 0e                     movzx eax, byte ptr [rsi + rcx]
+ 31d:  f7 d0                           not eax
+ 31f:  c4 c2 fb f5 c1                  pdep rax, rax, r9
+ 324:  49 01 c0                        add r8, rax
+ 327:  ff c1                           inc ecx
+ 329:  81 f9 f0 00 00 00               cmp ecx, 0xf0
+ 32f:  75 ba                           jne 0x2eb
+ 331:  bb 04 00 00 00                  mov ebx, 0x4
+ 336:  ff c3                           inc ebx
+ 338:  41 0f b6 2c 1c                  movzx ebp, byte ptr [r12 + rbx]
+ 33d:  81 f5 ff 00 00 00               xor ebp, 0xff
+ 343:  74 f1                           je 0x336
+ 345:  f3 0f bc cd                     tzcnt ecx, ebp
+ 349:  c4 e2 50 f3 cd                  blsr ebp, ebp
+ 34e:  89 6c 24 10                     mov dword ptr [rsp + 0x10], ebp
+ 352:  41 0f b6 34 0f                  movzx esi, byte ptr [r15 + rcx]
+ 357:  6b c3 1e                        imul eax, ebx, 0x1e
+ 35a:  01 c6                           add esi, eax
+ 35c:  c1 e1 04                        shl ecx, 0x4
+ 35f:  49 8d ac 0f 88 00 00 00         lea rbp, [r15 + rcx + 0x88]
+ 367:  8b 44 24 20                     mov eax, dword ptr [rsp + 0x20]
+ 36b:  31 d2                           xor edx, edx
+ 36d:  f7 f6                           div esi
+ 36f:  39 f0                           cmp eax, esi
+ 371:  0f 82 e7 00 00 00               jb 0x45e
+ 377:  2b 44 24 1c                     sub eax, dword ptr [rsp + 0x1c]
+ 37b:  0f 82 dd 00 00 00               jb 0x45e
+ 381:  ba 1f 1c 00 00                  mov edx, 0x1c1f
+ 386:  39 d0                           cmp eax, edx
+ 388:  0f 47 c2                        cmova eax, edx
+ 38b:  69 c8 89 88 00 00               imul ecx, eax, 0x8889
+ 391:  c1 e9 14                        shr ecx, 0x14
+ 394:  6b d1 1e                        imul edx, ecx, 0x1e
+ 397:  29 d0                           sub eax, edx
+ 399:  62 f2 7d 48 7a c0               vpbroadcastb zmm0, eax
+ 39f:  62 d3 7d 48 3e 0f 05            vpcmpnltub k1, zmm0, zmmword ptr [r15]
+ 3a6:  c5 fb 93 d1                     kmovd edx, k1
+ 3aa:  42 8d 04 29                     lea eax, [rcx + r13]
+ 3ae:  41 0f b6 04 04                  movzx eax, byte ptr [r12 + rax]
+ 3b3:  f7 d0                           not eax
+ 3b5:  21 d0                           and eax, edx
+ 3b7:  c4 e2 fb f5 44 24 08            pdep rax, rax, qword ptr [rsp + 0x8]
+ 3be:  4d 8b 0c ce                     mov r9, qword ptr [r14 + 8*rcx]
+ 3c2:  49 01 c1                        add r9, rax
+ 3c5:  31 c0                           xor eax, eax
+ 3c7:  45 85 ed                        test r13d, r13d
+ 3ca:  0f 44 c3                        cmove eax, ebx
+ 3cd:  4d 8b 04 c6                     mov r8, qword ptr [r14 + 8*rax]
+ 3d1:  44 0f af ee                     imul r13d, esi
+ 3d5:  4d 01 e5                        add r13, r12
+ 3d8:  4d 8d 96 00 08 00 00            lea r10, [r14 + 0x800]
+ 3df:  31 c9                           xor ecx, ecx
+ 3e1:  45 0f b6 1c 0f                  movzx r11d, byte ptr [r15 + rcx]
+ 3e6:  44 0f af db                     imul r11d, ebx
+ 3ea:  0f b6 44 4d 00                  movzx eax, byte ptr [rbp + 2*rcx]
+ 3ef:  41 01 c3                        add r11d, eax
+ 3f2:  4d 01 eb                        add r11, r13
+ 3f5:  0f b6 7c 4d 01                  movzx edi, byte ptr [rbp + 2*rcx + 0x1]
+ 3fa:  41 0f b6 c1                     movzx eax, r9b
+ 3fe:  44 38 c0                        cmp al, r8b
+ 401:  76 2f                           jbe 0x432
+ 403:  41 0f b6 54 02 ff               movzx edx, byte ptr [r10 + rax - 0x1]
+ 409:  0f af d6                        imul edx, esi
+ 40c:  41 08 3c 13                     or byte ptr [r11 + rdx], dil
+ 410:  41 0f b6 54 02 fe               movzx edx, byte ptr [r10 + rax - 0x2]
+ 416:  0f af d6                        imul edx, esi
+ 419:  41 08 3c 13                     or byte ptr [r11 + rdx], dil
+ 41d:  41 0f b6 54 02 fd               movzx edx, byte ptr [r10 + rax - 0x3]
+ 423:  0f af d6                        imul edx, esi
+ 426:  41 08 3c 13                     or byte ptr [r11 + rdx], dil
+ 42a:  83 e8 03                        sub eax, 0x3
+ 42d:  44 38 c0                        cmp al, r8b
+ 430:  77 d1                           ja 0x403
+ 432:  49 c1 e8 08                     shr r8, 0x8
+ 436:  49 c1 e9 08                     shr r9, 0x8
+ 43a:  49 81 c2 00 01 00 00            add r10, 0x100
+ 441:  ff c1                           inc ecx
+ 443:  83 f9 08                        cmp ecx, 0x8
+ 446:  75 99                           jne 0x3e1
+ 448:  44 8b 6c 24 18                  mov r13d, dword ptr [rsp + 0x18]
+ 44d:  8b 6c 24 10                     mov ebp, dword ptr [rsp + 0x10]
+ 451:  85 ed                           test ebp, ebp
+ 453:  0f 85 ec fe ff ff               jne 0x345
+ 459:  e9 d8 fe ff ff                  jmp 0x336
+ 45e:  41 81 ed f0 00 00 00            sub r13d, 0xf0
+ 465:  0f 83 2c fe ff ff               jae 0x297
+ 46b:  c5 f8 77                        vzeroupper
+ 46e:  48 83 c4 28                     add rsp, 0x28
+ 472:  41 5f                           pop r15
+ 474:  41 5e                           pop r14
+ 476:  41 5d                           pop r13
+ 478:  41 5c                           pop r12
+ 47a:  5d                              pop rbp
+ 47b:  5b                              pop rbx
+ 47c:  c3                              ret
+ 47d:  89 c1                           mov ecx, eax
+ 47f:  c1 e9 03                        shr ecx, 0x3
+ 482:  83 e0 07                        and eax, 0x7
+ 485:  41 0f b6 34 07                  movzx esi, byte ptr [r15 + rax]
+ 48a:  6b d1 1e                        imul edx, ecx, 0x1e
+ 48d:  01 d6                           add esi, edx
+ 48f:  c1 e0 04                        shl eax, 0x4
+ 492:  49 8d 54 07 08                  lea rdx, [r15 + rax + 0x8]
+ 497:  81 c1 00 01 00 00               add ecx, 0x100
+ 49d:  c5 f9 6e c1                     vmovd xmm0, ecx
+ 4a1:  c4 e2 79 79 c0                  vpbroadcastw xmm0, xmm0
+ 4a6:  c4 e2 79 04 02                  vpmaddubsw xmm0, xmm0, xmmword ptr [rdx]
+ 4ab:  62 f1 75 48 ef c9               vpxord zmm1, zmm1, zmm1
+ 4b1:  62 f1 fd 48 7f 0f               vmovdqa64 zmmword ptr [rdi], zmm1
+ 4b7:  62 f1 fd 48 7f 4f 01            vmovdqa64 zmmword ptr [rdi + 0x40], zmm1
+ 4be:  62 f1 fd 48 7f 4f 02            vmovdqa64 zmmword ptr [rdi + 0x80], zmm1
+ 4c5:  62 f1 fd 48 7f 4f 03            vmovdqa64 zmmword ptr [rdi + 0xc0], zmm1
+ 4cc:  62 f1 fd 48 7f 4f 04            vmovdqa64 zmmword ptr [rdi + 0x100], zmm1
+ 4d3:  31 c0                           xor eax, eax
+ 4d5:  01 f0                           add eax, esi
+ 4d7:  83 f8 40                        cmp eax, 0x40
+ 4da:  72 f9                           jb 0x4d5
+ 4dc:  57                              push rdi
+ 4dd:  48 8d 4c 07 40                  lea rcx, [rdi + rax + 0x40]
+ 4e2:  c5 f9 c5 d0 00                  vpextrw edx, xmm0, 0x0
+ 4e7:  80 0c 17 01                     or byte ptr [rdi + rdx], 0x1
+ 4eb:  c5 f9 c5 d0 01                  vpextrw edx, xmm0, 0x1
+ 4f0:  80 0c 17 02                     or byte ptr [rdi + rdx], 0x2
+ 4f4:  c5 f9 c5 d0 02                  vpextrw edx, xmm0, 0x2
+ 4f9:  80 0c 17 04                     or byte ptr [rdi + rdx], 0x4
+ 4fd:  c5 f9 c5 d0 03                  vpextrw edx, xmm0, 0x3
+ 502:  80 0c 17 08                     or byte ptr [rdi + rdx], 0x8
+ 506:  c5 f9 c5 d0 04                  vpextrw edx, xmm0, 0x4
+ 50b:  80 0c 17 10                     or byte ptr [rdi + rdx], 0x10
+ 50f:  c5 f9 c5 d0 05                  vpextrw edx, xmm0, 0x5
+ 514:  80 0c 17 20                     or byte ptr [rdi + rdx], 0x20
+ 518:  c5 f9 c5 d0 06                  vpextrw edx, xmm0, 0x6
+ 51d:  80 0c 17 40                     or byte ptr [rdi + rdx], 0x40
+ 521:  c5 f9 c5 d0 07                  vpextrw edx, xmm0, 0x7
+ 526:  80 0c 17 80                     or byte ptr [rdi + rdx], -0x80
+ 52a:  48 01 f7                        add rdi, rsi
+ 52d:  48 39 cf                        cmp rdi, rcx
+ 530:  72 b0                           jb 0x4e2
+ 532:  5f                              pop rdi
+ 533:  c3                              ret

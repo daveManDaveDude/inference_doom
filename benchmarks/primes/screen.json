@@ -1,0 +1,306 @@
+{
+  "commit": "0bb2acaa5006a083af045c3f6462774bbd73387d",
+  "source_digest": "c59bdbd31c438b250e43612376038c63e19a80af64ae88201989462921a9a9fc",
+  "cpu": 0,
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "entries": {
+    "c2-wheel": {
+      "source": "PrimeC/solution_2/sieve_8of30_msubra_extend.c",
+      "flags": "-march=native -mtune=native -pthread -O3 -ffast-math -fno-math-errno -fno-trapping-math -std=c11 -D_GNU_SOURCE",
+      "args": "-t 1",
+      "exit": 0,
+      "output": [
+        "msubra_8of30_extend;164173;5.00326;1;algorithm=wheel,faithful=yes,bits=1",
+        "",
+        "Primes Benchmark (c) 2025 Dave's Garage - https://github.com/davepl/primes",
+        "--------------------------------------------------------------------------",
+        "Computing primes to 1000000 on 1 thread for 5 seconds.",
+        "Passes: 164173, Threads: 1, Time: 5.00326, Average: 3.04755e-05, Limit: 1000000, Counts: 78498/78498, Valid: Pass"
+      ],
+      "single": [
+        "msubra_8of30_extend;164173;5.00326;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c5-extend": {
+      "source": "PrimeC/solution_5/src/sieve_extend.c",
+      "flags": "-march=native -mtune=native -Ofast -flto=auto -fwhole-program -std=c11 -fno-common -ffreestanding -fno-ident -fno-asynchronous-unwind-tables -fno-exceptions -fdata-sections -ffunction-sections -Wno-psabi -DCOMPILE_TUNE -DCOMPILE_VERBOSE_LEVEL=2",
+      "args": "--verbose 1",
+      "exit": 0,
+      "output": [
+        "rogiervandam_extend;126702;5.000024;1;algorithm=other,faithful=yes,bits=1;s100-l190-b0262144-v512-a1 total 126702"
+      ],
+      "single": [
+        "rogiervandam_extend;126702;5.000024;1;algorithm=other,faithful=yes,bits=1;s100-l190-b0262144-v512-a1 total 126702"
+      ]
+    },
+    "c3-primes_words": {
+      "source": "PrimeC/solution_3/primes_words.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "Passes: 51447, Time: 5.000012, Avg: 0.000097, Limit: 1000000, Count: 78498, Valid: True",
+        "",
+        "fvbakel_Cwords;51447;5.000012;1;algorithm=other,faithful=yes,bits=1"
+      ],
+      "single": [
+        "fvbakel_Cwords;51447;5.000012;1;algorithm=other,faithful=yes,bits=1"
+      ]
+    },
+    "c3-primes_striped-block": {
+      "source": "PrimeC/solution_3/primes_striped-block.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "Passes: 29033, Time: 5.000152, Avg: 0.000172, Limit: 1000000, Count: 78498, Valid: True",
+        "",
+        "fvbakel_Cstriped-block;29033;5.000152;1;algorithm=base,faithful=yes,bits=1"
+      ],
+      "single": [
+        "fvbakel_Cstriped-block;29033;5.000152;1;algorithm=base,faithful=yes,bits=1"
+      ]
+    },
+    "cpp5": {
+      "source": "PrimeCPP/solution_5/PrimeCPP_array.cpp",
+      "flags": "-march=native -mtune=native -pthread -O3 -ffast-math -fno-math-errno -fno-trapping-math -flto -std=c++17",
+      "args": "-t 1",
+      "exit": 162,
+      "output": [
+        "davepl_array_optimized;88566;5.00288;1;algorithm=base,faithful=yes,bits=1",
+        "",
+        "Primes Benchmark (c) 2025 Dave's Garage - https://github.com/davepl/primes",
+        "--------------------------------------------------------------------------",
+        "Computing primes to 1000000 on 1 thread for 5 seconds.",
+        "Passes: 88566, Threads: 1, Time: 5.00288, Average: 5.64876e-05, Limit: 1000000, Counts: 78498/78498, Valid: Pass"
+      ],
+      "single": [
+        "davepl_array_optimized;88566;5.00288;1;algorithm=base,faithful=yes,bits=1"
+      ]
+    },
+    "c1": {
+      "source": "PrimeC/solution_1/sieve.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "--size 1000000",
+      "exit": 0,
+      "output": [
+        "mckoss-c830;41698;5.0;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "mckoss-c830;41698;5.0;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c4": {
+      "source": "PrimeC/solution_4/sieve.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-loops",
+      "args": "--size 1000000",
+      "exit": 0,
+      "output": [
+        "merriam;31208;5.0;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "merriam;31208;5.0;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c2-1of2": {
+      "source": "PrimeC/solution_2/sieve_1of2.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "danielspaangberg_1of2;16939;5.000234;1;algorithm=base,faithful=yes,bits=1"
+      ],
+      "single": [
+        "danielspaangberg_1of2;16939;5.000234;1;algorithm=base,faithful=yes,bits=1"
+      ]
+    },
+    "c2-8of30": {
+      "source": "PrimeC/solution_2/sieve_8of30.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "danielspaangberg_8of30;26685;5.000090;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "danielspaangberg_8of30;26685;5.000090;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c2-8of30_only_write_read_bits": {
+      "source": "PrimeC/solution_2/sieve_8of30_only_write_read_bits.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "danielspaangberg_8of30_owrb;32473;5.000083;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "danielspaangberg_8of30_owrb;32473;5.000083;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c2-48of210": {
+      "source": "PrimeC/solution_2/sieve_48of210.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "danielspaangberg_48of210;32180;5.000092;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "danielspaangberg_48of210;32180;5.000092;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c2-48of210_only_write_read_bits": {
+      "source": "PrimeC/solution_2/sieve_48of210_only_write_read_bits.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "danielspaangberg_48of210_owrb;44083;5.000079;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "danielspaangberg_48of210_owrb;44083;5.000079;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c2-480of2310_only_write_read_bits": {
+      "source": "PrimeC/solution_2/sieve_480of2310_only_write_read_bits.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "danielspaangberg_480of2310_owrb;54846;5.000086;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "danielspaangberg_480of2310_owrb;54846;5.000086;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c2-5760of30030_only_write_read_bits": {
+      "source": "PrimeC/solution_2/sieve_5760of30030_only_write_read_bits.c",
+      "flags": "-march=native -mtune=native -Ofast -funroll-all-loops",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "danielspaangberg_5760of30030_owrb;65125;5.000061;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "danielspaangberg_5760of30030_owrb;65125;5.000061;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    },
+    "c5-base": {
+      "source": "PrimeC/solution_5/src/sieve_base.c",
+      "flags": "-march=native -mtune=native -Ofast -flto=auto -fwhole-program -std=c11 -fno-common -ffreestanding -fno-ident -fno-asynchronous-unwind-tables -fno-exceptions -fdata-sections -ffunction-sections -Wno-psabi -DCOMPILE_TUNE -DCOMPILE_VERBOSE_LEVEL=2",
+      "args": "--verbose 1",
+      "exit": 0,
+      "output": [
+        "rogiervandam_other;28928;5.000018;1;algorithm=other,faithful=yes,bits=1;s288-l176-b0196608-v256-a2 total 28928"
+      ],
+      "single": [
+        "rogiervandam_other;28928;5.000018;1;algorithm=other,faithful=yes,bits=1;s288-l176-b0196608-v256-a2 total 28928"
+      ]
+    },
+    "c5-classic64": {
+      "source": "PrimeC/solution_5/src/sieve_classic64.c",
+      "flags": "-march=native -mtune=native -Ofast -flto=auto -fwhole-program -std=c11 -fno-common -ffreestanding -fno-ident -fno-asynchronous-unwind-tables -fno-exceptions -fdata-sections -ffunction-sections -Wno-psabi -DCOMPILE_TUNE -DCOMPILE_VERBOSE_LEVEL=2",
+      "args": "--verbose 1",
+      "exit": 0,
+      "output": [
+        "rogiervandam_classic64bit;11994;5.000062;1;algorithm=base,faithful=yes,bits=1;s064-l128-b0262144-v256-a1 total 11994"
+      ],
+      "single": [
+        "rogiervandam_classic64bit;11994;5.000062;1;algorithm=base,faithful=yes,bits=1;s064-l128-b0262144-v256-a1 total 11994"
+      ]
+    },
+    "c5-classic8": {
+      "source": "PrimeC/solution_5/src/sieve_classic8.c",
+      "flags": "-march=native -mtune=native -Ofast -flto=auto -fwhole-program -std=c11 -fno-common -ffreestanding -fno-ident -fno-asynchronous-unwind-tables -fno-exceptions -fdata-sections -ffunction-sections -Wno-psabi -DCOMPILE_TUNE -DCOMPILE_VERBOSE_LEVEL=2",
+      "args": "--verbose 1",
+      "exit": 0,
+      "output": [
+        "rogiervandam_classic8bit;14914;5.000250;1;algorithm=base,faithful=yes,bits=1;s064-l128-b0262144-v256-a1 total 14914"
+      ],
+      "single": [
+        "rogiervandam_classic8bit;14914;5.000250;1;algorithm=base,faithful=yes,bits=1;s064-l128-b0262144-v256-a1 total 14914"
+      ]
+    },
+    "cpp1": {
+      "source": "PrimeCPP/solution_1/PrimeCPP.cpp",
+      "flags": "-march=native -mtune=native -Ofast -pthread -std=c++17",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "Passes: 19304, Time: 5.000039, Avg: 0.000259, Limit: 1000000, Count1: 78498, Count2: 78498, Valid: 1",
+        "",
+        "davepl_pol;19304;5.000039;1;algorithm=base,faithful=yes,bits=1"
+      ],
+      "single": [
+        "davepl_pol;19304;5.000039;1;algorithm=base,faithful=yes,bits=1"
+      ]
+    },
+    "cpp2-array": {
+      "source": "PrimeCPP/solution_2/PrimeCPP_array.cpp",
+      "flags": "-march=native -mtune=native -Ofast -pthread -std=c++17",
+      "args": "-t 1 -l 1000000",
+      "exit": 162,
+      "output": [
+        "Primes Benchmark (c) 2021 Dave's Garage - http://github.com/davepl/primes",
+        "-------------------------------------------------------------------------",
+        "Computing primes to 1000000 on 1 thread for 5 seconds.",
+        "Passes: 14792, Threads: 1, Time: 5.00025, Average: 0.000338038, Limit: 1000000, Counts: 78498/78498, Valid: Pass",
+        "",
+        "davepl_array;14792;5.00025;1;algorithm=base,faithful=yes,bits=1"
+      ],
+      "single": [
+        "davepl_array;14792;5.00025;1;algorithm=base,faithful=yes,bits=1"
+      ]
+    },
+    "cpp2-mask": {
+      "source": "PrimeCPP/solution_2/PrimeCPP_mask.cpp",
+      "flags": "-march=native -mtune=native -Ofast -pthread -std=c++17",
+      "args": "-t 1 -l 1000000",
+      "exit": 162,
+      "output": [
+        "Primes Benchmark (c) 2021 Dave's Garage - http://github.com/davepl/primes",
+        "-------------------------------------------------------------------------",
+        "Computing primes to 1000000 on 1 thread for 5 seconds.",
+        "Passes: 13414, Threads: 1, Time: 5.00033, Average: 0.000372769, Limit: 1000000, Counts: 78498/78498, Valid : Pass",
+        "",
+        "davepl_mask;13414;5.00033;1;algorithm=base,faithful=yes,bits=1"
+      ],
+      "single": [
+        "davepl_mask;13414;5.00033;1;algorithm=base,faithful=yes,bits=1"
+      ]
+    },
+    "cpp4-BASE": {
+      "source": "PrimeCPP/solution_4/prime_cpp.cpp",
+      "flags": "-march=native -mtune=native -O3 -std=c++20 -pthread -funroll-all-loops -fconstexpr-loop-limit=10000000 -fconstexpr-ops-limit=1000000000 -DRUN_BASE",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "BlackMark-1of2-cs-hs-inv_stridedbits<u8>-gcc;14995;5.00028;1;algorithm=base,faithful=yes,bits=1",
+        "BlackMark-1of2-bs-hs-vec<u8>-gcc;21587;5.00008;1;algorithm=base,faithful=yes,bits=8",
+        "BlackMark-1of2-cs-hs-inv_arr<bool>-gcc;21510;5.00006;1;algorithm=base,faithful=yes,bits=8"
+      ],
+      "single": [
+        "BlackMark-1of2-cs-hs-inv_stridedbits<u8>-gcc;14995;5.00028;1;algorithm=base,faithful=yes,bits=1",
+        "BlackMark-1of2-bs-hs-vec<u8>-gcc;21587;5.00008;1;algorithm=base,faithful=yes,bits=8",
+        "BlackMark-1of2-cs-hs-inv_arr<bool>-gcc;21510;5.00006;1;algorithm=base,faithful=yes,bits=8"
+      ]
+    },
+    "cpp4-WHEEL": {
+      "source": "PrimeCPP/solution_4/prime_cpp.cpp",
+      "flags": "-march=native -mtune=native -O3 -std=c++20 -pthread -funroll-all-loops -fconstexpr-loop-limit=10000000 -fconstexpr-ops-limit=1000000000 -DRUN_WHEEL",
+      "args": "",
+      "exit": 0,
+      "output": [
+        "BlackMark-5760of30030-os-hs-inv_bits<u32>-gcc;39989;5;1;algorithm=wheel,faithful=yes,bits=1",
+        "BlackMark-5760of30030-os-hs-inv_vec<u8>-gcc;35098;5.00014;1;algorithm=wheel,faithful=yes,bits=8",
+        "BlackMark-5760of30030-os-hs-maskedbits<u32>-gcc;39700;5.00001;1;algorithm=wheel,faithful=yes,bits=1"
+      ],
+      "single": [
+        "BlackMark-5760of30030-os-hs-inv_bits<u32>-gcc;39989;5;1;algorithm=wheel,faithful=yes,bits=1",
+        "BlackMark-5760of30030-os-hs-inv_vec<u8>-gcc;35098;5.00014;1;algorithm=wheel,faithful=yes,bits=8",
+        "BlackMark-5760of30030-os-hs-maskedbits<u32>-gcc;39700;5.00001;1;algorithm=wheel,faithful=yes,bits=1"
+      ]
+    }
+  }
+}

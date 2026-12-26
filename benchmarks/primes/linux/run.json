@@ -1,0 +1,108 @@
+{
+  "commit": "0bb2acaa5006a083af045c3f6462774bbd73387d",
+  "sha256": "3ed6668dc25ca876ed638df4158dcb6bbe32ba074001bee0f04c751eb8e42205",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "host": "Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux",
+  "cpu": "AMD Ryzen 7 8700F 8-Core Processor",
+  "labels": {
+    "@entry": 0,
+    "@factor": 74,
+    "@scatter": 241,
+    "@partial": 286,
+    "@advance": 358,
+    "@resume": 360,
+    "@scan": 375,
+    "@project": 395,
+    "@copy": 409,
+    "@done": 453,
+    "@tile": 471,
+    "@double": 546,
+    "@fill": 666,
+    "@empty": 673,
+    "@flush": 713,
+    "@wide": 790,
+    "@short": 1055,
+    "@tail": 1059,
+    "@finish": 1141,
+    "@wheel": 1166
+  },
+  "builds": {
+    "astra": {
+      "source": "astra.hex",
+      "flags": [],
+      "code": 1166,
+      "constants": 136,
+      "file": 22592,
+      "sha256": "df2edcd76a2e4f86abbe4d04f7fe125605a96dfb7d384d9eb122f2adc291af32",
+      "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    },
+    "gcc": {
+      "source": "upstream.c",
+      "flags": [
+        "-march=native",
+        "-mtune=native",
+        "-pthread",
+        "-O3",
+        "-ffast-math",
+        "-fno-math-errno",
+        "-fno-trapping-math",
+        "-std=c11",
+        "-D_GNU_SOURCE"
+      ],
+      "code": 5445,
+      "constants": 104,
+      "file": 26760,
+      "sha256": "c0dd2dee17ab28070b433437d63a26376641805b8d7e82d1599bbfc2acb74f2f",
+      "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    },
+    "gcc256": {
+      "source": "upstream.c",
+      "flags": [
+        "-march=native",
+        "-mtune=native",
+        "-pthread",
+        "-O3",
+        "-ffast-math",
+        "-fno-math-errno",
+        "-fno-trapping-math",
+        "-std=c11",
+        "-D_GNU_SOURCE",
+        "-mprefer-vector-width=256",
+        "-fno-tree-slp-vectorize"
+      ],
+      "code": 6344,
+      "constants": 104,
+      "file": 26760,
+      "sha256": "1513055221a3351f19d417c4bcbbb8e420825b2f6adaee024640848c3a883b79",
+      "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    },
+    "tuned": {
+      "source": "tuned.c",
+      "flags": [
+        "-march=native",
+        "-mtune=native",
+        "-pthread",
+        "-O3",
+        "-ffast-math",
+        "-fno-math-errno",
+        "-fno-trapping-math",
+        "-std=c11",
+        "-D_GNU_SOURCE"
+      ],
+      "code": 4287,
+      "constants": 160,
+      "file": 26760,
+      "sha256": "f14e5c7628e7112699bb7c84e55dd8140c7ba94ad17053e016032a3facfe6ddd",
+      "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    }
+  },
+  "settings": {
+    "rounds": 16,
+    "ms": 5000,
+    "cpu": 6,
+    "seed": 8700,
+    "additional": true
+  },
+  "started_utc": "2026-12-26T11:42:18.041317+00:00",
+  "finished_utc": "2026-12-26T11:48:33.558015+00:00"
+}

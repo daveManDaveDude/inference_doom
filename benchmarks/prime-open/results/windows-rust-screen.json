@@ -1,0 +1,282 @@
+{
+  "cpu": 6,
+  "options": {
+    "release": "-C target-cpu=native",
+    "opt2": "-C target-cpu=native -C opt-level=2",
+    "no-slp": "-C target-cpu=native -C no-vectorize-slp",
+    "zen3": "-C target-cpu=znver3",
+    "zen3-no-slp": "-C target-cpu=znver3 -C no-vectorize-slp",
+    "zen3-opt2": "-C target-cpu=znver3 -C opt-level=2",
+    "zen3-unroll50": "-C target-cpu=znver3 -C llvm-args=-unroll-threshold=50",
+    "zen3-unroll600": "-C target-cpu=znver3 -C llvm-args=-unroll-threshold=600"
+  },
+  "sha256": {
+    "release": "8205b651cb34f658b0c36b3640ce68f11ed0d2607b5dec0013c3f880f93cea4b",
+    "opt2": "3cc3d4964ad1b5227ea97f17e60ea92814c491149eb4ba7eb8d0e54310f60907",
+    "no-slp": "af4e1ae537f6aeaf84957b2d20b55393aab845b232808cb809fc86e9b3680345",
+    "zen3": "d96637af14eda82ce7877f22f2acd6a42b0a34f6608eba940cb6342888e046c7",
+    "zen3-no-slp": "a72bca1ec9994ec26fea7e095de2d88cf590ed0620ce512aabc8d0cd41b82e3f",
+    "zen3-opt2": "9c8b0a809a2010b4e272607184f9a70e593b183c2bdcdeb2defa1e7de4958c8d",
+    "zen3-unroll50": "8c485fb8e0f4b90d6e08515fd6af6d560ecbca67b3da05f664ddd450e91afd1c",
+    "zen3-unroll600": "e504354cc1dd65b5c1a10134a92f352c6932dd5170bebca2c21da97ef825e600"
+  },
+  "rows": [
+    {
+      "round": 0,
+      "variant": "zen3-unroll50",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39981;1.000001900;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39981, time=1.000002s, threads=1, validated=yes",
+      "wall_s": 1.007911
+    },
+    {
+      "round": 0,
+      "variant": "no-slp",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;38238;1.000071200;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=38238, time=1.000071s, threads=1, validated=yes",
+      "wall_s": 1.007122
+    },
+    {
+      "round": 0,
+      "variant": "release",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;33731;1.000002900;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=33731, time=1.000003s, threads=1, validated=yes",
+      "wall_s": 1.00731
+    },
+    {
+      "round": 0,
+      "variant": "zen3-opt2",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39747;1.000019100;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39747, time=1.000019s, threads=1, validated=yes",
+      "wall_s": 1.007471
+    },
+    {
+      "round": 0,
+      "variant": "zen3-no-slp",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39995;1.000003400;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39995, time=1.000003s, threads=1, validated=yes",
+      "wall_s": 1.007252
+    },
+    {
+      "round": 0,
+      "variant": "zen3-unroll600",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39027;1.000000200;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39027, time=1.000000s, threads=1, validated=yes",
+      "wall_s": 1.007573
+    },
+    {
+      "round": 0,
+      "variant": "zen3",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39965;1.000024100;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39965, time=1.000024s, threads=1, validated=yes",
+      "wall_s": 1.00874
+    },
+    {
+      "round": 0,
+      "variant": "opt2",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;38406;1.000015700;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=38406, time=1.000016s, threads=1, validated=yes",
+      "wall_s": 1.00766
+    },
+    {
+      "round": 1,
+      "variant": "no-slp",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;37695;1.000013200;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=37695, time=1.000013s, threads=1, validated=yes",
+      "wall_s": 1.006404
+    },
+    {
+      "round": 1,
+      "variant": "zen3",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39412;1.000018100;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39412, time=1.000018s, threads=1, validated=yes",
+      "wall_s": 1.006165
+    },
+    {
+      "round": 1,
+      "variant": "zen3-unroll600",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39780;1.000010900;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39780, time=1.000011s, threads=1, validated=yes",
+      "wall_s": 1.006076
+    },
+    {
+      "round": 1,
+      "variant": "zen3-unroll50",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39617;1.000021700;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39617, time=1.000022s, threads=1, validated=yes",
+      "wall_s": 1.006046
+    },
+    {
+      "round": 1,
+      "variant": "zen3-no-slp",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39931;1.000006100;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39931, time=1.000006s, threads=1, validated=yes",
+      "wall_s": 1.005893
+    },
+    {
+      "round": 1,
+      "variant": "release",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;34835;1.000003400;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=34835, time=1.000003s, threads=1, validated=yes",
+      "wall_s": 1.006224
+    },
+    {
+      "round": 1,
+      "variant": "zen3-opt2",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;40017;1.000002300;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=40017, time=1.000002s, threads=1, validated=yes",
+      "wall_s": 1.00618
+    },
+    {
+      "round": 1,
+      "variant": "opt2",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;38381;1.000040000;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=38381, time=1.000040s, threads=1, validated=yes",
+      "wall_s": 1.00596
+    },
+    {
+      "round": 2,
+      "variant": "no-slp",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;38567;1.000023700;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=38567, time=1.000024s, threads=1, validated=yes",
+      "wall_s": 1.005898
+    },
+    {
+      "round": 2,
+      "variant": "zen3-unroll50",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39995;1.000017200;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39995, time=1.000017s, threads=1, validated=yes",
+      "wall_s": 1.00596
+    },
+    {
+      "round": 2,
+      "variant": "opt2",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;38405;1.000016600;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=38405, time=1.000017s, threads=1, validated=yes",
+      "wall_s": 1.006034
+    },
+    {
+      "round": 2,
+      "variant": "zen3-unroll600",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39929;1.000022200;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39929, time=1.000022s, threads=1, validated=yes",
+      "wall_s": 1.005924
+    },
+    {
+      "round": 2,
+      "variant": "zen3",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39435;1.000013400;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39435, time=1.000013s, threads=1, validated=yes",
+      "wall_s": 1.00676
+    },
+    {
+      "round": 2,
+      "variant": "zen3-opt2",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39774;1.000016700;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39774, time=1.000017s, threads=1, validated=yes",
+      "wall_s": 1.00626
+    },
+    {
+      "round": 2,
+      "variant": "release",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;35349;1.000026100;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=35349, time=1.000026s, threads=1, validated=yes",
+      "wall_s": 1.006741
+    },
+    {
+      "round": 2,
+      "variant": "zen3-no-slp",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;40158;1.000021700;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=40158, time=1.000022s, threads=1, validated=yes",
+      "wall_s": 1.006542
+    },
+    {
+      "round": 3,
+      "variant": "release",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;34885;1.000015300;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=34885, time=1.000015s, threads=1, validated=yes",
+      "wall_s": 1.006292
+    },
+    {
+      "round": 3,
+      "variant": "zen3-opt2",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39553;1.000016300;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39553, time=1.000016s, threads=1, validated=yes",
+      "wall_s": 1.005994
+    },
+    {
+      "round": 3,
+      "variant": "zen3-unroll600",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39833;1.000014600;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39833, time=1.000015s, threads=1, validated=yes",
+      "wall_s": 1.005851
+    },
+    {
+      "round": 3,
+      "variant": "zen3-unroll50",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39958;1.000012500;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39958, time=1.000012s, threads=1, validated=yes",
+      "wall_s": 1.006178
+    },
+    {
+      "round": 3,
+      "variant": "no-slp",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;38114;1.000009500;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=38114, time=1.000009s, threads=1, validated=yes",
+      "wall_s": 1.006017
+    },
+    {
+      "round": 3,
+      "variant": "zen3-no-slp",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39716;1.000011100;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39716, time=1.000011s, threads=1, validated=yes",
+      "wall_s": 1.006137
+    },
+    {
+      "round": 3,
+      "variant": "opt2",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;38287;1.000007900;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=38287, time=1.000008s, threads=1, validated=yes",
+      "wall_s": 1.005913
+    },
+    {
+      "round": 3,
+      "variant": "zen3",
+      "name": "cokieminer-sieve",
+      "result": "CokieMiner_rust_w30;39955;1.000022300;1;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33334 bytes, passes=39955, time=1.000022s, threads=1, validated=yes",
+      "wall_s": 1.005767
+    }
+  ],
+  "selected": "zen3-unroll50"
+}

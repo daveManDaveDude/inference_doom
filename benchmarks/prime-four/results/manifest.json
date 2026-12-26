@@ -1,0 +1,98 @@
+{
+  "cpu": "AMD Ryzen 7 8700F 8-Core Processor",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-pc-windows-msvc\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "commit": "0bb2acaa5006a083af045c3f6462774bbd73387d",
+  "race_rs": "c4ec3766a197141bd5a3cfdcdc2af408c1c2930720fb70bc7697fbc888147e12",
+  "runner": {
+    "astra_main.rs": "53f6db46ef8817009530f2cd2c78fc2eb53be8ea1c6209ddb33ddd6823c32953",
+    "astra.rs": "72e4a436fc49ba0dc8aecdcb2cf1d282a329e7c187a5b0a251bcb38a9eb6a839",
+    "cli.rs": "0b183ca1b1d479ebe8885a59d9060eb5be4d590c524393ff84365bfed0004327"
+  },
+  "canaries": [
+    "Verified 9368 passes against Eratosthenes with canaries and two fills"
+  ],
+  "boundaries": [
+    "Verified 40192 extra passes at prefix, square, triple product and slab boundaries",
+    "Verified 10416 additional passes with inaccessible guard pages"
+  ],
+  "verified": [
+    "limit=1000000 count=78498 sum=37550402023 last=999983",
+    "Both sieves agree with Eratosthenes at every integer for 523 limits."
+  ],
+  "sha256": {
+    "astra4": "a5d741a0ae314aea22433e0dd1dafa4440debd7980a6240aa647a8ba13e842f3",
+    "verify-astra4": "65e928f60bad092f8fd279cb26eb0aa6ea245e2059ff5fe5328609f20d3b03ad",
+    "astra4-clock": "c04cf7dbffbb19d7b0e8deebb87c0cdd61e86b5b2d089c9595dab31548ac57bc",
+    "clang4": "e40496bb0bd1e9cf6f0ae8c94a17ea6b66d5e20015d712cc52cd38dae9fa7bd1",
+    "verify-clang4": "075ae30bdd1817fed524d4cea04478d4e0b88ac4ee35b09f38c503867c77d993",
+    "clang4-clock": "232b5a9fca4dc3088244fe3cf1193db7536c14ed01154f6054f3a6f1bef9e323",
+    "astra3": "90cc6f2db81e8189e0187893239011db2ad96d13f924fda1c786253e8587d392",
+    "clang3": "58319b138b6271ca2c29db452404c9708e5349836f6a794c7bb779b49172d843",
+    "verify-astra3": "e391b04f17f9deee2486772e712ed3887047098fdaf747d6a3531362a51f2c5c",
+    "verify-clang3": "5dd6d6c0c98c922e7dae74dc9e8f9c3d46d64c9c9d112ff03e49a903ad9eec73"
+  },
+  "kernels": {
+    "astra3": "3d9095b3dcc4c45de7da1f88ab072eb615073a4bf7ed16cf120570a466438a43",
+    "astra4": "64bf5095e54b718df82a661a1a02c34461cd83e4b9dd5ce8676c195399061363"
+  },
+  "clang3": {
+    "reused": true,
+    "object": "22fc99022d9969f7d6fbb504a0c1eaf287eefe606e3289cdac5bb6ff4c6aa460",
+    "name": "unroll50",
+    "options": [
+      "-std=c11",
+      "-march=native",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O3",
+      "-mllvm",
+      "-unroll-threshold=50"
+    ],
+    "source": "a21daeda1d34a196c0ecf7fc8c32d11fb63d70eba8e5cafa7aeed36775a8583f",
+    "code": 4814
+  },
+  "clang4": {
+    "flags": [
+      "-std=c11",
+      "-march=native",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O3",
+      "-fno-slp-vectorize"
+    ],
+    "code": 30203,
+    "constants": 1220,
+    "sha256": "232b5a9fca4dc3088244fe3cf1193db7536c14ed01154f6054f3a6f1bef9e323",
+    "object": "ed132d77babe1b416190590db92f20cb7c92cc845fdc9407606b273af8f13368",
+    "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+  },
+  "selected": "noSLP",
+  "compiler": "clang version 22.1.3 (https://github.com/llvm/llvm-project e9846648fd6183ee6d8cbdb4502213fcf902a211)",
+  "adapter4": "10a166ba350af0e03d3e73468f7f924363b266c7d650657d2c27be37bce3672b",
+  "work": 33984,
+  "hand": "9b98bb9901b8c8fa12b371d3e8c84090734e073371c902cfe90c706c0946da03",
+  "qualification": "0de3782e805d51395317fff3480a3db5a00054ab0860883f1c3f9cfe58e0c946",
+  "checked": {
+    "verified": [
+      "limit=1000000 count=78498 sum=37550402023 last=999983",
+      "Both sieves agree with Eratosthenes at every integer for 523 limits."
+    ],
+    "canaries": [
+      "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    ],
+    "boundaries": [
+      "Verified 40192 extra passes at prefix, square, triple product and slab boundaries",
+      "Verified 10416 additional passes with inaccessible guard pages"
+    ],
+    "object": "ed132d77babe1b416190590db92f20cb7c92cc845fdc9407606b273af8f13368",
+    "sha256": {
+      "clang4": "e40496bb0bd1e9cf6f0ae8c94a17ea6b66d5e20015d712cc52cd38dae9fa7bd1",
+      "verify-clang4": "075ae30bdd1817fed524d4cea04478d4e0b88ac4ee35b09f38c503867c77d993",
+      "clang4-clock": "232b5a9fca4dc3088244fe3cf1193db7536c14ed01154f6054f3a6f1bef9e323"
+    }
+  }
+}

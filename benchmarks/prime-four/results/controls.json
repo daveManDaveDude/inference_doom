@@ -1,0 +1,67 @@
+{
+  "start": "2026-12-26T18:00:04.961424+00:00",
+  "manifest": "f99d03b0ebdc0ecc2e717862dade1c58413420c18493c8c7aba498fe12cd227e",
+  "index4": {
+    "source": "30d8a3606828e08d2b12224ebd3a1fac09515a2b2781f24f15725e6bed4780e6",
+    "flags": [
+      "-std=c11",
+      "-march=native",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O3",
+      "-fno-slp-vectorize"
+    ],
+    "code": 30313,
+    "constants": 1220,
+    "verified": [
+      "limit=1000000 count=78498 sum=37550402023 last=999983",
+      "Both sieves agree with Eratosthenes at every integer for 523 limits."
+    ],
+    "canaries": [
+      "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    ],
+    "boundaries": [
+      "Verified 40192 extra passes at prefix, square, triple product and slab boundaries",
+      "Verified 10416 additional passes with inaccessible guard pages"
+    ],
+    "object": "846ba0fd81dfbb087b725706308ff69465f3c8e1a2a567659a69673cb450e3db",
+    "sha256": {
+      "index4": "d49170f1bf7b9f68659caaaab2e732515a40ad142f19fb1dda70869e47ed9271",
+      "verify-index4": "7322073998bc93800f40a9fc427f9dbca63395a1210e19243e2ad22db3e5c864",
+      "index4-clock": "c84df34a2f253568c2fc974684ea8e507327c59390b4f2527c9a6ba32698095b"
+    }
+  },
+  "size4": {
+    "name": "compact",
+    "flags": [
+      "-std=c11",
+      "-march=native",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Os",
+      "-DAUTO_ROWS",
+      "-DAUTO_GAPS"
+    ],
+    "code": 7028,
+    "constants": 568,
+    "verified": [
+      "limit=1000000 count=78498 sum=37550402023 last=999983",
+      "Both sieves agree with Eratosthenes at every integer for 523 limits."
+    ],
+    "canaries": [
+      "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    ],
+    "boundaries": [
+      "Verified 40192 extra passes at prefix, square, triple product and slab boundaries",
+      "Verified 10416 additional passes with inaccessible guard pages"
+    ],
+    "object": "865aa8de0a9507fbb8c17a76b29823e2aa690b702ca4a80a5de240bd2cdb82f0",
+    "sha256": {
+      "size4": "2ce4940ecb50d88896ac462fd272b59cea82c9645dd6c60c354811b2259ef6a9",
+      "verify-size4": "b97264f16b15d8a82e80adc867bf2ffcdf46b93bc5371d810944fcbeb33e5b4d",
+      "size4-clock": "60a1b95ea608412ce1364c3442c6a4b846578c3143277c62a2934b7a1ae124c5"
+    }
+  }
+}

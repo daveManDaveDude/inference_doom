@@ -1,0 +1,92 @@
+{
+  "commit": "0bb2acaa5006a083af045c3f6462774bbd73387d",
+  "sha256": "3ed6668dc25ca876ed638df4158dcb6bbe32ba074001bee0f04c751eb8e42205",
+  "compiler": "clang version 22.1.3 (https://github.com/llvm/llvm-project e9846648fd6183ee6d8cbdb4502213fcf902a211)",
+  "host": "Windows build 26300",
+  "cpu": "AMD Ryzen 7 8700F 8-Core Processor",
+  "labels": {
+    "@entry": 0,
+    "@factor": 74,
+    "@scatter": 241,
+    "@partial": 286,
+    "@advance": 358,
+    "@resume": 360,
+    "@scan": 375,
+    "@project": 395,
+    "@copy": 409,
+    "@done": 453,
+    "@tile": 471,
+    "@double": 546,
+    "@fill": 666,
+    "@empty": 673,
+    "@flush": 713,
+    "@wide": 790,
+    "@short": 1055,
+    "@tail": 1059,
+    "@finish": 1141,
+    "@wheel": 1166
+  },
+  "builds": {
+    "astra": {
+      "source": "astra.hex",
+      "flags": [],
+      "code": 1166,
+      "constants": 136,
+      "file": 163328,
+      "sha256": "04bd40a2cc566933d92a9d6118a849a4ee841d73c69f43b30d1d71a9a4b9798b",
+      "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    },
+    "clang": {
+      "source": "upstream.c",
+      "flags": [
+        "-std=c11",
+        "-O3",
+        "-march=native",
+        "-ffast-math"
+      ],
+      "code": 6671,
+      "constants": 110,
+      "file": 168448,
+      "sha256": "d3dbba7ff2357c1bf61148d696bf3ed9532a770eddcfa40a9713b5e226f9ffde",
+      "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    },
+    "clang256": {
+      "source": "upstream.c",
+      "flags": [
+        "-std=c11",
+        "-O3",
+        "-march=native",
+        "-ffast-math",
+        "-mprefer-vector-width=256"
+      ],
+      "code": 7055,
+      "constants": 110,
+      "file": 168960,
+      "sha256": "89a6537ed35eb87345b2f2fd352ad57cf69f376a5b30e9debfd5eee97fda0bae",
+      "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    },
+    "tuned": {
+      "source": "tuned.c",
+      "flags": [
+        "-std=c11",
+        "-O3",
+        "-march=native",
+        "-ffast-math"
+      ],
+      "code": 3805,
+      "constants": 148,
+      "file": 165888,
+      "sha256": "c31e474cb3503be8ab28f04b4b6788949b2f1c1373e70e20ece6f71895365187",
+      "verification": "Verified 9368 passes against Eratosthenes with canaries and two fills"
+    }
+  },
+  "settings": {
+    "rounds": 8,
+    "ms": 5000,
+    "cpu": 8,
+    "seed": 233,
+    "additional": false
+  },
+  "started_utc": "2026-12-26T11:54:55.845410+00:00",
+  "finished_utc": "2026-12-26T11:57:46.337813+00:00"
+}

@@ -1,0 +1,212 @@
+# Astra 2, SysV x86-64. RDI output, ESI inclusive limit, EDX bytes,
+# RCX private scratch. Output and scratch aligned to 64.
+# @entry
+53 55 4154 4155 4156 4157 56 4883ec20
+4989fc 4189d5 4989ce             # r12=out, r13d=bytes, r14=work
+4c8d3d15050000                   # r15 = >@wheel
+498dbe004a0000                   # first short period buffer at +18944
+# Accumulate the first eight bytes from multiples of 7, 11 and 13.
+31db 4531c9
+# @tiny
+ffc3 89d8
+e849040000                       # >@tile
+4c0b0f 83fb03
+75ef                             # >@tiny
+4983f10f                         # clear the three seed primes, mark one
+4c894c2410 4183fd08
+7712                             # >@plan
+# Tiny output fits inside the prefix.
+488d742410 4c89e7 4489e9 f3a4
+e90e040000                       # >@done
+
+# @plan
+49f7d1 31db                      # discover the next factors from 64 live bits
+# @select
+f3490fbcc1 c4c2b0f3c9
+# Save 32 selected wheel positions starting at work + 19968.
+4188841e004e0000 ffc3 83fb20
+75e7                             # >@select
+c4e1ec47d2 31db                  # k2=0 disables reads of fresh output in the first sweep
+
+# @group
+4c89f5 4531db                    # four paired periods per sweep
+# @pair
+# Pair position i with 31-i. Each sweep takes every fourth pair.
+410fb6841e004e0000 498dbe004a0000
+e8e0030000                       # >@tile
+4189c0 4189f2                    # save expanded period and prime
+b81f000000 29d8 410fb68406004e0000 4881c700020000
+e8be030000                       # >@tile
+4189c1 410faff2 4289349c         # store product period
+81c680000000 4889e8 31d2 31c9    # include a 128-byte look-ahead
+# @merge
+# Combine 64-byte slices, then reduce each phase modulo its period.
+62f1fe486f4417f8 62f17d48eb040f 62f1fd487f00
+83c240 4189d2 4429c2 410f42d2
+83c140 4189ca 4429c9 410f42ca
+4883c040 83ee40
+77c8                             # >@merge
+83c304 4881c500120000 41ffc3 4183fb04
+0f8562ffffff                     # >@pair
+# Centre four buffers spaced 4608 bytes apart at RBP.
+83eb0f 53 4155 498dae001b0000 4c89e7 4489ee
+448b442410 448b4c2414 448b542418 448b5c241c 31c0 31c9 31d2 31db
+81fe80000000
+0f82a6000000                     # >@short
+# @wide
+# OR four paired periods with the prior output, two cache lines at a time.
+62f1fe486f440594 62f1fe486f4c0ddc 62f3754825441524fe 62f17d48eb441d6c 62f17d4aeb07 62f1fd487f07
+62f1fe486f440595 62f1fe486f4c0ddd 62f3754825441525fe 62f17d48eb441d6d 62f17d4aeb4701 62f1fd487f4701
+# Subtracting -128 advances a phase by 128. Restore it on borrow.
+83e880 4189c5 4429c0 410f42c5
+83e980 4189cd 4429c9 410f42cd
+83ea80 4189d5 4429d2 410f42d5
+83eb80 4189dd 4429db 410f42dd
+4883ef80 81ee80000000 81fe80000000
+0f835affffff                     # >@wide
+# @short
+85f6
+7450                             # >@finish
+# @tail
+# BZHI truncates the all-ones mask for the last short line.
+49c7c3ffffffff c442c8f5db c4c1fb92cb
+c4e1f441da 62f17fcb6f07 62f17d48eb440594 62f1fe486f4c0ddc 62f17548eb4c1524 62f3754825441d6cfe 62f17f497f07
+4883c540 4883c740 83ee40
+77b0                             # >@tail
+# @finish
+415d 5b
+# Enable output loads for all remaining groups.
+c4e1ec46d2
+83fb04
+0f8516feffff                     # >@group
+488b442410 49890424              # restore correct flags for the first 240 numbers
+817c2420e4570000                 # below 150 squared, all work is complete
+0f82e8010000                     # >@done
+# Partition the surviving cofactors into slabs of 240 wheel bytes.
+# Process from high to low. Earlier products must not erase needed cofactors.
+8b442420 31d2 b9c07a1000 f7f1 4469e8f0000000
+
+# @slab
+44896c2418 416bc51e 8944241c     # base byte and its integer value
+# Four lower padding entries per list. Choose b=1 in slab zero, else b=0.
+4531c0 4585ed 410f94c0 4569c001010101
+4c89f7 b908000000
+# @pad
+44898700080000 4881c700010000 ffc9
+75ee                             # >@pad
+49b90101010101010101 4c894c2408
+4d89c8 49c1e002 31c9 4b8d342c
+# @compact
+# Eight byte-sized live counts before this column. Each starts at four.
+4d8904ce 4c89c0
+498d9600080000
+# @list
+# Append this column tentatively to two lists at a time.
+0fb6f8 880c3a 0fb6fc 888c3a00010000 48c1e810
+4881c200020000 4885c0
+75e0                             # >@list
+# PDEP distributes the eight live bits into byte increments.
+0fb6040e f7d0 c4c2fbf5c1 4901c0
+ffc1 81f9f0000000
+75ba                             # >@compact
+# Start the search in byte five. All earlier factors are covered.
+bb04000000
+# @scan
+ffc3 410fb62c1c 81f5ff000000
+74f1                             # >@scan
+# @factor
+f30fbccd c4e250f3cd 896c2410     # take the next factor, save scan state
+410fb6340f 6bc31e 01c6 c1e104 498dac0f88000000
+# Stop when floor(limit/p) < p or when the selected slab is too high.
+8b442420 31d2 f7f6 39f0
+0f82e7000000                     # >@next
+2b44241c
+0f82dd000000                     # >@next
+ba1f1c0000 39d0 0f47c2           # min(7199, floor(n/p)-30*base)
+# Exact quotient by 30 for 0..7199, then the remainder.
+69c889880000 c1e914 6bd11e 29d0
+# Select live residues no higher than the remainder.
+62f27d487ac0 62d37d483e0f05 c5fb93d1
+428d0429 410fb60404 f7d0 21d0
+# r9 = eight exclusive upper ranks, including the partial column.
+c4e2fbf5442408 4d8b0cce 4901c1
+# r8 = lower ranks at column floor(p/30) or the start of a higher slab.
+31c0 4585ed 0f44c3 4d8b04c6
+440fafee 4d01e5 4d8d9600080000 31c9
+
+# @stream
+# One mask per multiplier residue. Fold the product carry into the base.
+450fb61c0f 440fafdb 0fb6444d00 4101c3 4d01eb 0fb67c4d01
+410fb6c1 4438c0
+762f                             # >@advance
+# @mark
+# Three multipliers at a time, walking backwards from the high end.
+410fb65402ff 0fafd6 41083c13
+410fb65402fe 0fafd6 41083c13
+410fb65402fd 0fafd6 41083c13
+83e803 4438c0
+77d1                             # >@mark
+# @advance
+49c1e808 49c1e908 4981c200010000 ffc1
+83f908
+7599                             # >@stream
+448b6c2418 8b6c2410 85ed
+0f85ecfeffff                     # >@factor
+e9d8feffff                       # >@scan
+# @next
+# Move down 240 wheel bytes, stopping on unsigned underflow.
+4181edf0000000
+0f832cfeffff                     # >@slab
+
+# @done
+c5f877 4883c428 415f 415e 415d 415c 5d 5b c3
+
+# @tile
+# EAX = wheel position. RDI = short tile. Return ESI=p, EAX=longer period.
+89c1 c1e903 83e007 410fb63407 6bd11e 01d6
+c1e004 498d540708 81c100010000
+# Broadcast (b,1) and compute eight starting offsets with VPMADDUBSW.
+c5f96ec1 c4e27979c0 c4e2790402
+# Clear 320 bytes, enough for the last full set of eight writes.
+62f17548efc9 62f1fd487f0f 62f1fd487f4f01 62f1fd487f4f02
+62f1fd487f4f03 62f1fd487f4f04
+31c0
+# @extend
+# Choose the shortest multiple of p at least 64 bytes long.
+01f0 83f840
+72f9                             # >@extend
+57 488d4c0740
+# @seed
+# Repeat complete periods through one extra cache line.
+c5f9c5d000 800c1701
+c5f9c5d001 800c1702
+c5f9c5d002 800c1704
+c5f9c5d003 800c1708
+c5f9c5d004 800c1710
+c5f9c5d005 800c1720
+c5f9c5d006 800c1740
+c5f9c5d007 800c1780
+4801f7 4839cf
+72b0                             # >@seed
+5f c3
+
+# @wheel
+01070b0d1113171d                 # residues
+# (multiplier residue, carry) for each destination bit
+010007000b000d001100130017001d00
+0d030100170513040b0207011d061103
+0b0411060100170807021d0a0d041306
+07031308110701001d0c0d050b041709
+170d0b060d071d1001001109130a0703
+130c0d081d120704170e0100110a0b06
+110d1d1607050b08130e171101000d09
+1d1c1716131211100d0c0b0a07060100
+# (carry, destination mask) for each multiplier residue
+00010002000400080010002000400080
+00020120021003010380040805040640
+00040210040104400602068008080a20
+00080301044005200704080209800c10
+001003800602070409200a400d011008
+00200408068008020a400c010e101204
+00400504080809800d010e1011201602
+008006400a200c101008120416021c01

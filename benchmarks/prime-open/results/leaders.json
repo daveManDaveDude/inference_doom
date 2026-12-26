@@ -1,0 +1,247 @@
+[
+  {
+    "id": 10101,
+    "source": "https://primes.marghidanu.com/v1/sessions/10101/results",
+    "date": "2026-12-25 19:34:53",
+    "cpu": "Ryzen Threadripper PRO 9995WX 96-Cores",
+    "rows": 501,
+    "categories": 99,
+    "ranking_input_sha256": "35d93709727feaa2546346a5c87994c7ef9e07ed38b56e658be3076d75dcf7bf",
+    "all_single": {
+      "implementation": "lisp",
+      "solution": "2",
+      "label": "mayerrobert-cl-hashdot",
+      "threads": 1,
+      "passes": 899020572,
+      "duration": 5.00011,
+      "faithful": false,
+      "total_per_sec": 179800158.797
+    },
+    "all_multi": {
+      "implementation": "d",
+      "solution": "2",
+      "label": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit",
+      "threads": 192,
+      "passes": 3476998572,
+      "duration": 5.00523,
+      "faithful": false,
+      "total_per_sec": 694673086.352
+    },
+    "faithful_single": {
+      "implementation": "rust",
+      "solution": "8",
+      "label": "CokieMiner_rust_w30",
+      "threads": 1,
+      "passes": 179647,
+      "duration": 5.00002,
+      "faithful": true,
+      "total_per_sec": 35929.256
+    },
+    "faithful_multi": {
+      "implementation": "rust",
+      "solution": "8",
+      "label": "CokieMiner_rust_w30",
+      "threads": 192,
+      "passes": 12462128,
+      "duration": 5.01016,
+      "faithful": true,
+      "total_per_sec": 2487371.262
+    }
+  },
+  {
+    "id": 10098,
+    "source": "https://primes.marghidanu.com/v1/sessions/10098/results",
+    "date": "2026-12-24 19:33:02",
+    "cpu": "Ryzen Threadripper PRO 9995WX 96-Cores",
+    "rows": 501,
+    "categories": 99,
+    "ranking_input_sha256": "6649f9b16090d7483e278d6066f2350417626d957ef77c20049716b76b086055",
+    "all_single": {
+      "implementation": "lisp",
+      "solution": "2",
+      "label": "mayerrobert-cl-hashdot",
+      "threads": 1,
+      "passes": 963061799,
+      "duration": 5.0001,
+      "faithful": false,
+      "total_per_sec": 192608507.63
+    },
+    "all_multi": {
+      "implementation": "d",
+      "solution": "2",
+      "label": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit",
+      "threads": 192,
+      "passes": 3503060947,
+      "duration": 5.00059,
+      "faithful": false,
+      "total_per_sec": 700529526.916
+    },
+    "faithful_single": {
+      "implementation": "rust",
+      "solution": "8",
+      "label": "CokieMiner_rust_w30",
+      "threads": 1,
+      "passes": 179868,
+      "duration": 5,
+      "faithful": true,
+      "total_per_sec": 35973.6
+    },
+    "faithful_multi": {
+      "implementation": "rust",
+      "solution": "8",
+      "label": "CokieMiner_rust_w30",
+      "threads": 192,
+      "passes": 13822405,
+      "duration": 5.00787,
+      "faithful": true,
+      "total_per_sec": 2760136.545
+    }
+  },
+  {
+    "id": 10095,
+    "source": "https://primes.marghidanu.com/v1/sessions/10095/results",
+    "date": "2026-12-23 19:30:45",
+    "cpu": "Ryzen Threadripper PRO 9995WX 96-Cores",
+    "rows": 500,
+    "categories": 99,
+    "ranking_input_sha256": "34d2b95f20660c008424f3a06f2e09a3f742b335065e34b621113b1c4400eee7",
+    "all_single": {
+      "implementation": "lisp",
+      "solution": "2",
+      "label": "mayerrobert-cl-hashdot",
+      "threads": 1,
+      "passes": 1194928191,
+      "duration": 5.00009,
+      "faithful": false,
+      "total_per_sec": 238981336.536
+    },
+    "all_multi": {
+      "implementation": "d",
+      "solution": "2",
+      "label": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit",
+      "threads": 192,
+      "passes": 3366521650,
+      "duration": 5.00065,
+      "faithful": false,
+      "total_per_sec": 673216811.814
+    },
+    "faithful_single": {
+      "implementation": "rust",
+      "solution": "8",
+      "label": "CokieMiner_rust_w30",
+      "threads": 1,
+      "passes": 207755,
+      "duration": 5.00001,
+      "faithful": true,
+      "total_per_sec": 41550.917
+    },
+    "faithful_multi": {
+      "implementation": "rust",
+      "solution": "8",
+      "label": "CokieMiner_rust_w30",
+      "threads": 192,
+      "passes": 14509036,
+      "duration": 5.00778,
+      "faithful": true,
+      "total_per_sec": 2897299.003
+    }
+  },
+  {
+    "id": 10103,
+    "source": "https://primes.marghidanu.com/v1/sessions/10103/results",
+    "date": "2026-12-26 10:55:41",
+    "cpu": "EPYC Processor",
+    "rows": 500,
+    "categories": 99,
+    "ranking_input_sha256": "3e0cfc7251a59b368c29cfc08e55fa65372cbaaf9411094da945e6d02f48ac49",
+    "all_single": {
+      "implementation": "lisp",
+      "solution": "2",
+      "label": "mayerrobert-cl-hashdot",
+      "threads": 1,
+      "passes": 467966775,
+      "duration": 5.00011,
+      "faithful": false,
+      "total_per_sec": 93591295.991
+    },
+    "all_multi": {
+      "implementation": "d",
+      "solution": "2",
+      "label": "BradleyChatha-MultistaticThreads-SieveRTCT_Cheatiness-1bit",
+      "threads": 128,
+      "passes": 4229664401,
+      "duration": 5.00035,
+      "faithful": false,
+      "total_per_sec": 845873669.043
+    },
+    "faithful_single": {
+      "implementation": "rust",
+      "solution": "8",
+      "label": "CokieMiner_rust_w30",
+      "threads": 1,
+      "passes": 109891,
+      "duration": 5,
+      "faithful": true,
+      "total_per_sec": 21978.2
+    },
+    "faithful_multi": {
+      "implementation": "c",
+      "solution": "2",
+      "label": "msubra_8of30_extend",
+      "threads": 128,
+      "passes": 4801407,
+      "duration": 5.01005,
+      "faithful": true,
+      "total_per_sec": 958355.106
+    }
+  },
+  {
+    "id": 10102,
+    "source": "https://primes.marghidanu.com/v1/sessions/10102/results",
+    "date": "2026-12-26 08:46:08",
+    "cpu": "BCM2711",
+    "rows": 460,
+    "categories": 83,
+    "ranking_input_sha256": "bfa2c88f93617abc7b6d4d45e1df121f8081a237f1e1b5cd0dd6ca282f59d0c7",
+    "all_single": {
+      "implementation": "lisp",
+      "solution": "2",
+      "label": "mayerrobert-cl-hashdot",
+      "threads": 1,
+      "passes": 129014215,
+      "duration": 5.00096,
+      "faithful": false,
+      "total_per_sec": 25797889.805
+    },
+    "all_multi": {
+      "implementation": "cpp",
+      "solution": "3",
+      "label": "flo80_pol_constexpr",
+      "threads": 4,
+      "passes": 245584101,
+      "duration": 5.00063,
+      "faithful": false,
+      "total_per_sec": 49110632.26
+    },
+    "faithful_single": {
+      "implementation": "rust",
+      "solution": "8",
+      "label": "CokieMiner_rust_w30",
+      "threads": 1,
+      "passes": 18757,
+      "duration": 5.00021,
+      "faithful": true,
+      "total_per_sec": 3751.242
+    },
+    "faithful_multi": {
+      "implementation": "c",
+      "solution": "2",
+      "label": "msubra_8of30_extend",
+      "threads": 4,
+      "passes": 50852,
+      "duration": 5.00191,
+      "faithful": true,
+      "total_per_sec": 10166.516
+    }
+  }
+]

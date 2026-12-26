@@ -1,0 +1,463 @@
+{
+  "limit": 1000000,
+  "seconds": 5,
+  "builds": {
+    "rev": {
+      "work_bytes": 30720,
+      "kernel": "fcc668131bf27843fd659980df042127610e0934f8fe41a41a60864965e55c7e",
+      "executable": "5bcdaf82f1106df38d16888947400e891cf38cfcc2c278d47d852e36dc0a5810"
+    },
+    "pair4": {
+      "work_bytes": 30720,
+      "kernel": "c0c1724c8fcdea33cdc3efebf04da8b83e5c4bec1b91dcd9c082a97ddbd06b86",
+      "executable": "2e74bdb018fb4fd40e02a825c0b20ddb93df87aac29560cac6b350cf8c6f2464"
+    },
+    "pair3": {
+      "work_bytes": 30720,
+      "kernel": "fbdffe80ad72fcb4e8f072e437e158b14c70ebe070744030b6aa38c86f6e82b9",
+      "executable": "8b6a2dceb1673cfc4d3e9e387c1799e70f011deb2c01d6e67b7efaaac81cc544"
+    },
+    "tbase": {
+      "work_bytes": 30720,
+      "kernel": "3d76a49be3712e8141b398b94eb413558e081d74a7dd5035bb4676dae85f001a",
+      "executable": "71c741c0e3f63ce31187758cffd51992bb286178777062b65d983c8758030b74"
+    },
+    "tsmall": {
+      "work_bytes": 30720,
+      "kernel": "d86ca46602eedaa41da81658aa2f9673f667f0d9b76b238464795c15b2d74665",
+      "executable": "b70af93232aa593c6043a92a42f0f9d60cc7d9d418b24a21e7de7ed5d6eb1a27"
+    },
+    "splitwide": {
+      "work_bytes": 30720,
+      "kernel": "8a41da7e154f8ddd814993fcb62b71777831a962ac98b3972bb592da459d6512",
+      "executable": "c865b6c3ef195b66087b323530b26a71b8b59bf865343509a2daf7a224310132"
+    },
+    "splitlogic": {
+      "work_bytes": 30720,
+      "kernel": "7082feeeaff04f597248365742a3b08a50614b8012333c45a729a74c2da96646",
+      "executable": "21e7c485b40ecc7e353750696bbd69a776f2584c5e667c2f252d113e9c0e7c3a"
+    },
+    "wave": {
+      "work_bytes": 47296,
+      "kernel": "f91ce16cc5f0933c672503c80238ddb27038c59ea1875efbba997c65fb7aca7b",
+      "executable": "cb5ceb991861060848325ce37523472e62850c44bf16673c39240b9f90d67d2b"
+    },
+    "sm": {
+      "work_bytes": 33984,
+      "kernel": "64bf5095e54b718df82a661a1a02c34461cd83e4b9dd5ce8676c195399061363",
+      "executable": "8b87487ef6868755cef6b6459db8d5727db652d4c855ff9a50dd604a98bdde05"
+    },
+    "sm8": {
+      "work_bytes": 33984,
+      "kernel": "8a32e81006f9da7c0b8be42419fff2fd6b3c7eda55b8ee2b773f89d93ac10037",
+      "executable": "e1d96741b90be2273102ac82649293eb5cf2f2248d04187b3bcb73ed4e89a5d3"
+    },
+    "smalt": {
+      "work_bytes": 33984,
+      "kernel": "5874c7025fb078f899ba4f065bfec3c94b2708372cc8b58067de19563f47e71a",
+      "executable": "737e6422542a91bdded84133d532d6a12ae9abed7719fc2ccdad7dd446f5ea1d"
+    }
+  },
+  "runs": [
+    {
+      "name": "rev",
+      "result": "Astra_w30;2745483;5.000196900;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2745483, time=5.000197s, threads=8, validated=yes",
+      "wall_s": 5.017552,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "rev",
+      "result": "Astra_w30;2732457;5.000174400;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2732457, time=5.000174s, threads=8, validated=yes",
+      "wall_s": 5.015702,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "rev",
+      "result": "Astra_w30;2756293;5.000186700;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2756293, time=5.000187s, threads=8, validated=yes",
+      "wall_s": 5.015525,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "pair4",
+      "result": "Astra_w30;2921225;5.000182000;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2921225, time=5.000182s, threads=8, validated=yes",
+      "wall_s": 5.016856,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "pair3",
+      "result": "Astra_w30;2913948;5.000175800;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2913948, time=5.000176s, threads=8, validated=yes",
+      "wall_s": 5.033651,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "pair3",
+      "result": "Astra_w30;2894125;5.000200500;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2894125, time=5.000201s, threads=8, validated=yes",
+      "wall_s": 5.015597,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "pair4",
+      "result": "Astra_w30;2935970;5.000170000;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2935970, time=5.000170s, threads=8, validated=yes",
+      "wall_s": 5.015773,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "tbase",
+      "result": "Astra_w30;2922736;5.000185600;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2922736, time=5.000186s, threads=8, validated=yes",
+      "wall_s": 5.016893,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "tsmall",
+      "result": "Astra_w30;2907993;5.000173100;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2907993, time=5.000173s, threads=8, validated=yes",
+      "wall_s": 5.037554,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "tsmall",
+      "result": "Astra_w30;2946761;5.000179700;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2946761, time=5.000180s, threads=8, validated=yes",
+      "wall_s": 5.015436,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "tbase",
+      "result": "Astra_w30;2968480;5.000164900;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2968480, time=5.000165s, threads=8, validated=yes",
+      "wall_s": 5.015469,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "splitwide",
+      "result": "Astra_w30;2969030;5.000214000;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2969030, time=5.000214s, threads=8, validated=yes",
+      "wall_s": 5.017376,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "splitlogic",
+      "result": "Astra_w30;2983921;5.000159600;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2983921, time=5.000160s, threads=8, validated=yes",
+      "wall_s": 5.033647,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "splitlogic",
+      "result": "Astra_w30;2968371;5.000184200;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2968371, time=5.000184s, threads=8, validated=yes",
+      "wall_s": 5.017203,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "splitwide",
+      "result": "Astra_w30;2995594;5.000170100;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2995594, time=5.000170s, threads=8, validated=yes",
+      "wall_s": 5.015251,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "wave",
+      "result": "Astra_w30;2992108;5.000216000;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2992108, time=5.000216s, threads=8, validated=yes",
+      "wall_s": 5.016874,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "wave",
+      "result": "Astra_w30;2987137;5.000200200;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2987137, time=5.000200s, threads=8, validated=yes",
+      "wall_s": 5.016155,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "wave",
+      "result": "Astra_w30;3005761;5.000199900;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=3005761, time=5.000200s, threads=8, validated=yes",
+      "wall_s": 5.01537,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "wave",
+      "result": "Astra_w30;2951492;5.000196300;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2951492, time=5.000196s, threads=8, validated=yes",
+      "wall_s": 5.01571,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "sm",
+      "result": "Astra_w30;3043489;5.000181000;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=3043489, time=5.000181s, threads=8, validated=yes",
+      "wall_s": 5.017735,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "sm8",
+      "result": "Astra_w30;3000761;5.000173000;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=3000761, time=5.000173s, threads=8, validated=yes",
+      "wall_s": 5.034834,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "smalt",
+      "result": "Astra_w30;3013034;5.000187400;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=3013034, time=5.000187s, threads=8, validated=yes",
+      "wall_s": 5.03403,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "smalt",
+      "result": "Astra_w30;3000051;5.000192400;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=3000051, time=5.000192s, threads=8, validated=yes",
+      "wall_s": 5.015903,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "sm8",
+      "result": "Astra_w30;2998476;5.000198700;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=2998476, time=5.000199s, threads=8, validated=yes",
+      "wall_s": 5.015826,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "sm",
+      "result": "Astra_w30;3030856;5.000221500;8;algorithm=wheel,faithful=yes,bits=1",
+      "validation": "limit=1000000, primes=78498, bitmap=33335 bytes, passes=3030856, time=5.000222s, threads=8, validated=yes",
+      "wall_s": 5.01559,
+      "mask": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    }
+  ]
+}

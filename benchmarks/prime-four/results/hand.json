@@ -1,0 +1,36 @@
+{
+  "verified": [
+    "limit=1000000 count=78498 sum=37550402023 last=999983",
+    "Both sieves agree with Eratosthenes at every integer for 523 limits."
+  ],
+  "canaries": [
+    "Verified 9368 passes against Eratosthenes with canaries and two fills"
+  ],
+  "boundaries": [
+    "Verified 40192 extra passes at prefix, square, triple product and slab boundaries",
+    "Verified 10416 additional passes with inaccessible guard pages"
+  ],
+  "object": "9fbb5200d0f95eae06dfd0e9bffb44f693b1990a8f3e5d858759f96c2787e097",
+  "sha256": {
+    "astra4": "a5d741a0ae314aea22433e0dd1dafa4440debd7980a6240aa647a8ba13e842f3",
+    "verify-astra4": "65e928f60bad092f8fd279cb26eb0aa6ea245e2059ff5fe5328609f20d3b03ad",
+    "astra4-clock": "c04cf7dbffbb19d7b0e8deebb87c0cdd61e86b5b2d089c9595dab31548ac57bc"
+  },
+  "start": "2026-12-26T17:53:50.793613+00:00",
+  "kernel": "64bf5095e54b718df82a661a1a02c34461cd83e4b9dd5ce8676c195399061363",
+  "code_bytes": 12065,
+  "kernel_bytes": 12543,
+  "work": 33984,
+  "adapter": "10a166ba350af0e03d3e73468f7f924363b266c7d650657d2c27be37bce3672b",
+  "race_rs": "c4ec3766a197141bd5a3cfdcdc2af408c1c2930720fb70bc7697fbc888147e12",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-pc-windows-msvc\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "compiler": "clang version 22.1.3 (https://github.com/llvm/llvm-project e9846648fd6183ee6d8cbdb4502213fcf902a211)",
+  "commit": "0bb2acaa5006a083af045c3f6462774bbd73387d",
+  "source": {
+    "edges.c": "d4ae93cac4a25b127b7fe16c6c2f781a93ab832a9e1a17a6626a41cd0d9d86ea",
+    "limits.c": "3471fd1c6a0d165b3ceb5a63c6c53016f54cc9bbcd2004353084a55ee7fd255c",
+    "race.c": "eba82e42450ba82131e0cac33337b48a4155f0d1d3a07cd694dd2830bff68af7",
+    "race.h": "789dbfe9eca7916f32ce567ff7436c531dcc2cf7e4fef8a870a7142f29658a24",
+    "shared.h": "2fe832441619208ddf0f8a680979fb9508713ff39ae0304bae87c7046774c372"
+  }
+}

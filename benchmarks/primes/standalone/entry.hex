@@ -1,0 +1,51 @@
+# Single-pass Windows x64 console entry at RVA 0x1520
+# @entry
+4883ec38                     # 32 bytes home space, 5th argument and bytes written
+4c8d25d50a0000               # R12 = >@data
+b801000000 0fa2 0fbae11b      # OSXSAVE
+0f83e5000000                 # >@unsupported
+31c9 0f01d0 24e6 3ce6        # XGETBV, OS supports ZMM state
+0f85d6000000                 # >@unsupported
+b807000000 31c9 0fa2 81e328010140 81fb28010140 # BMI, AVX2, BMI2, AVX512F/BW
+0f85bb000000                 # >@unsupported
+498dbc2400020000 be40420f00 ba37820000 498d8c2480840000
+e87bfaffff                   # >@sieve
+# Count primes, sum their values and remember the largest.
+498dbc2400020000 4d8dac248ef4ffff # output, wheel at 148e
+31f6 bd03000000 bb0a000000   # account for 2, 3 and 5
+# @byte
+0fb607 48ffc7 34ff
+7425                         # >@next
+# @bit
+f30fbcc8 c4e278f3c8          # locate and remove the next set bit
+410fb64c0d00 01f1 81f940420f00
+7717                         # >@format
+ffc5 4801cb 4189ca 85c0
+75db                         # >@bit
+# @next
+83c61e 81fe40420f00
+76c6                         # >@byte
+# @format
+41bb0a000000
+89e8 498d8c24ea000000
+e880000000                   # >@decimal
+4489d0 498d8c24fe000000
+e870000000                   # >@decimal
+4889d8 498d8c241a010000
+e860000000                   # >@decimal
+31ed 498db424c0000000 bf5c000000
+eb12                         # >@write
+# @unsupported
+bd02000000 498db42420010000 bf2e000000
+# @write
+b9f5ffffff 41ff542450         # GetStdHandle(STD_OUTPUT_HANDLE)
+4889c1 4889f2 4189f8 4c8d4c2428 48c744242000000000
+41ff542458                   # WriteFile
+85c0 7406 397c2428 7405
+bd01000000                   # nonzero on a failed or short write
+89e9 41ff542460              # ExitProcess
+cc
+# @decimal
+31d2 49f7f3 80c230 48ffc9 8811 4885c0
+75ee                         # >@decimal
+c3
